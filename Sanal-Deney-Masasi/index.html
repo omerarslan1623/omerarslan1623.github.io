@@ -234,6 +234,11 @@ svg.selecting .parts .hit{pointer-events:stroke;cursor:grab}svg.selecting .parts
 .hit{stroke:transparent;stroke-width:16;fill:none}
 .sel:not(.focus) .lead{stroke:#ff8a00!important}.focus .lead{stroke-width:6px}
 .danger .glowring{animation:pulse .8s ease-in-out infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin 1s linear infinite}
+.buzw{animation:buzw .5s ease-in-out infinite alternate}
+@keyframes buzw{from{opacity:.35}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.spin,.buzw{animation:none}}
 @keyframes pulse{from{opacity:.25}to{opacity:.95}}
 .pfwarn{animation:pulse .8s ease-in-out infinite alternate}
 .shortglow{animation:pulse .55s ease-in-out infinite alternate;pointer-events:none}
@@ -441,10 +446,32 @@ body.lsorting{user-select:none;-webkit-user-select:none}
 .homeart{width:min(100%,300px);margin:0 auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
 .home h1{margin:6px 0 0;font-size:clamp(30px,8vw,42px)}
 .home p{margin:0;color:var(--mute)}
+.ogbar,.ogsh[hidden],.ogcard[hidden]{display:none}
+body.ders .ogbar{display:flex;align-items:center;gap:12px;position:sticky;top:var(--sat);z-index:42;background:var(--bg);padding:10px 14px;max-width:680px;margin:0 auto;box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
+body.ders .ogbar b{font-size:17px;line-height:1.25}
+body.ders #v-masa>header,body.ders #v-masa>footer,body.ders .boardwrap>.opts,body.ders .left>:not(.tools),body.ders .right>div:not(.inst),body.ders #foldScope,body.ders .psu .row,body.ders .psu .badges,body.ders #modeSeg,body.ders #dmmBtns,body.ders:not(.ogdmm) #foldDmm{display:none!important}
+body.ders main{display:flex;flex-direction:column;align-items:stretch;max-width:680px;padding-top:6px;padding-bottom:calc(var(--ogh,220px) + 24px)}
+body.ders .boardwrap{width:min(100%,max(340px,64vh));margin:0 auto}
+body.ogdmm .right,body.ogdmm .inst{display:contents}body.ogdmm #foldDmm{order:1}body.ogdmm .left{order:2}body.ogdmm .psu{order:3}
+body.ders #bb{touch-action:manipulation}body.ders .hhit{cursor:default}
+.ogsh{position:fixed;inset:0;width:100%;height:100%;z-index:41;pointer-events:none}.ogsh path{fill:rgba(4,14,23,.5)}
+.ogcard{position:fixed;z-index:43;left:50%;transform:translateX(-50%);bottom:calc(10px + var(--sab));width:min(660px,calc(100vw - 20px));background:#fff;color:#123047;border-radius:18px;padding:14px 16px;box-shadow:0 10px 34px rgba(0,0,0,.5);max-height:60vh;overflow:auto}
+.ogcard.sars{animation:ogsars .35s}@keyframes ogsars{25%{margin-left:-7px}75%{margin-left:7px}}
+.ogtop{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:#466173;white-space:nowrap}
+.ogtop i{flex:1;height:7px;border-radius:9px;background:#dfe8ee;overflow:hidden}.ogtop i::before{content:"";display:block;height:100%;width:var(--p);background:#1f9d57;border-radius:9px;transition:width .3s}
+.ogcard h2{margin:8px 0 2px;font-size:19px}.ogcard p{margin:8px 0 0;font-size:16.5px;line-height:1.45}
+.ogcard .oguy{background:#fff1d6;color:#7a4300;border-radius:10px;padding:8px 11px;font-size:15px}.ogcard .ogiy{background:#dff6e8;color:#0d5a30;border-radius:10px;padding:8px 11px;font-size:15px}
+.ogact{display:flex;gap:10px;margin-top:12px}.ogact .btn{color:#123047;border-color:#b9c8d3;background:#f2f6f8}.ogact .btn.pri{flex:1;background:#123047;color:#fff;border-color:#123047}
+.oghl{animation:oghl 1s ease-in-out infinite alternate}@keyframes oghl{from{opacity:.25}to{opacity:1}}
+.ogpul{outline:3px solid #ffd34d;outline-offset:2px;animation:ogpul .9s ease-in-out infinite alternate}@keyframes ogpul{from{outline-color:#ffd34d}to{outline-color:rgba(255,211,77,.25)}}
+@media (prefers-reduced-motion:reduce){.oghl,.ogpul,.ogcard.sars{animation:none}}
+.ogl{display:grid;gap:10px}.ogl .hbtn{grid-template-columns:44px 1fr;align-items:center;column-gap:12px}.ogl .hbtn em{grid-row:1/3;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);font-style:normal;font-weight:800;font-size:17px}
+.ogl .hbtn.tam em{background:#1f9d57;color:#fff}.ogl .hbtn.pri em{background:#123047;color:#fff}
 .homenav{display:grid;gap:10px;margin-top:10px}
 .hbtn{display:grid;gap:2px;text-align:left;padding:14px 18px;border-radius:16px;border:1px solid var(--line);background:var(--chip);cursor:pointer;min-height:64px}
 .hbtn b{font-size:18px}.hbtn span{color:var(--mute);font-size:14px}
 .hbtn.pri{background:#fff;color:#123047;border-color:#fff}.hbtn.pri span{color:#466173}
+@media(max-width:760px){.home{padding-top:68px;padding-bottom:16px}.homein{gap:10px}.homeart{width:min(70%,230px)}.home .homenav{gap:8px;margin-top:4px}.home .hbtn{padding:10px 16px;min-height:58px}}
 .page{max-width:760px;margin:0 auto;padding:20px 16px 40px}
 .pagehd h1{margin:0 0 14px;font-size:clamp(26px,6vw,34px)}
 .setlist{display:grid;gap:10px}
@@ -512,11 +539,17 @@ ${ln('dim',yol)}${ln('dim',don)}${ln('cu c1',yol)}${ln('cu c2',don)}${ln('sp s1'
     <p>Devreni önce burada kur, sonra gerçek masada dene.</p>
     <nav class="homenav">
       <button class="hbtn pri" data-go="masa"><b>Deney masası</b><span>Breadboard, güç kaynağı, multimetre, osiloskop</span></button>
+      <button class="hbtn" data-go="ogren"><b>Öğren</b><span>Breadboard’u ve ilk devrelerini adım adım öğren</span></button>
       <button class="hbtn" data-go="araclar"><b>Araçlar</b><span>Sadeleştirme makinesi, entegre kataloğu, şema çiz, renk kodu, direnç hesapları</span></button>
       <button class="hbtn" data-go="yardim"><b>Yardım rehberi</b><span>Ölçümler nasıl yapılır, adım adım</span></button>
       <button class="hbtn" data-go="ayarlar"><b>Ayarlar</b><span>Dil, ses ve kablo rengi</span></button>
     </nav>
   </div>
+</section>
+<section class="view page" id="v-ogren" hidden>
+  <div class="pagehd"><button class="btn back" data-back>‹ Menü</button><h1>Öğren</h1></div>
+  <p class="hint" style="margin-top:0">Hiç bilmiyorsan baştan başla. Nereye dokunacağını ekranda göstereceğim. Masandaki kendi devren olduğu gibi kalır.</p>
+  <div id="ogList"></div>
 </section>
 <section class="view page" id="v-araclar" hidden>
   <div class="pagehd"><button class="btn back" data-back>‹ Menü</button><h1>Araçlar</h1></div>
@@ -612,7 +645,7 @@ ${ln('dim',yol)}${ln('dim',don)}${ln('cu c1',yol)}${ln('cu c2',don)}${ln('sp s1'
   <div class="pagehd"><button class="btn back" data-back>‹ Araçlar</button><h1>Entegre kataloğu</h1></div>
   <p class="hint" style="margin-bottom:10px">Hangi entegre ne iş yapıyor, buradan bak. Birine dokun, bağlantı şeması, doğruluk tablosu ve sınır değerleri açılır.</p>
   <input type="search" id="ktQ" class="sdin" autocomplete="off" spellcheck="false" placeholder="Ara: NOR, 7402, flip-flop…" style="font-family:inherit;font-size:17px">
-  <div class="seg" id="ktF" style="margin:10px 0;flex-wrap:wrap"><button data-kf="" aria-pressed="true">Hepsi</button><button data-kf="gates">Kapılar</button><button data-kf="ff">Flip-flop</button><button data-kf="comb">Kod çözücü / seçici</button><button data-kf="555">Zamanlayıcı</button><button data-kf="opamp">Op-amp</button></div>
+  <div class="seg" id="ktF" style="margin:10px 0;flex-wrap:wrap"><button data-kf="" aria-pressed="true">Hepsi</button><button data-kf="gates">Kapılar</button><button data-kf="ff">Flip-flop</button><button data-kf="seq">Sayıcı / yazmaç</button><button data-kf="arit">Toplayıcı / karşılaştırıcı</button><button data-kf="comb">Kod çözücü / seçici</button><button data-kf="555">Zamanlayıcı</button><button data-kf="opamp">Op-amp</button></div>
   <div id="ktList" class="ktlist"></div>
 </section>
 <section class="view page" id="v-sema" hidden>
@@ -772,6 +805,7 @@ ${ln('dim',yol)}${ln('dim',don)}${ln('cu c1',yol)}${ln('cu c2',don)}${ln('sp s1'
   </article>
 </section>
 <div class="view" id="v-masa" hidden>
+<div class="ogbar" id="ogBar"><button class="btn back" data-back>‹ Dersler</button><b id="ogAd"></b></div>
 <header>
   <div class="hdtext">
     <button class="btn back" data-back>‹ Menü</button>
@@ -845,6 +879,8 @@ ${ln('dim',yol)}${ln('dim',don)}${ln('cu c1',yol)}${ln('cu c2',don)}${ln('sp s1'
 </main>
 <footer>Basit bir eğitim modeli: LED'ler ideal diyot gibi hesaplanır, direnç gücü 1/4 W kabul edilir, multimetrenin mA sigortası 200 mA'dir. Entegreler 74LS (TTL) gibi davranır: 5 V ile beslenir, boştaki giriş 1 sayılır, 1 çıkışı yaklaşık 3,4 V'tur. 555 ve kondansatörlü devreler gerçek zamanlı hesaplanır. Sinyal jeneratörlü devrelerde sinüzoidal kalıcı durum (fazör) çözümü yapılır, jeneratörün iç direnci 50 Ω’dur, bobin idealdir. kondansatörün kutbu dikkate alınmaz. Gerçek deneyin yerini tutmaz, ona hazırlık içindir.</footer>
 </div>
+<svg class="ogsh" id="ogSh" aria-hidden="true" hidden><path fill-rule="evenodd"/></svg>
+<div class="ogcard" id="ogCard" role="region" aria-label="Ders anlatımı" hidden></div>
 <div class="v3d" id="v3d" hidden role="dialog" aria-label="3D görünüm">
   <canvas aria-label="Devrenin 3 boyutlu görünümü"></canvas>
   <div class="v3d-top"><div class="v3d-lt"><b>3D görünüm</b><div class="v3d-mode" role="group" aria-label="Dokunma modu">
@@ -989,11 +1025,11 @@ I18N.applyStatic();
 const homeV=()=>{const e=document.getElementById('homeV');if(e)e.textContent='7'+dsep()+'0 V'};homeV();document.addEventListener('sdm-lang',homeV);
 // ---- devre çözücü (MNA) + 74LS / 555 modelleri + zaman adımı ----
 let COLS=30;
-function setCols(n){COLS=n===60?60:30}
+function setCols(n){COLS=n===60?60:n===15?15:30} // 15: yalnız derslerdeki küçük breadboard
 function netOf(r,c){if(r===0||r===12)return 1;if(r===1||r===13)return 0;return r<=6?2+c:2+COLS+c}
 const RW=0.05,RSH=1,RD=15,GMIN=1e-9,FUSE=0.2,PMAX=0.25,LEDMAX=0.02,LEDBURN=0.035;
 const RPU=50000,RQ=2500,RSW=100,RINT=0.02,RSIG=50,RL0=0.5;
-const NONLIN=['led','ic','seg','sw','diode','bjt'];
+const NONLIN=['led','ic','seg','sw','diode','bjt','fet','buz','rly'];
 // Transistör (BJT) parçalı doğrusal: B-E arası diyot (V = v0 + rbe·IB), aktif bölgede IC = β·IB,
 // doyumda C-E arası VCEsat'lik küçük dirençli kaynak. legs: soldan sağa bacak sırası (düz yüz sana bakarken).
 const BJTS={bc547:{name:'BC547',desc:nx('NPN, küçük sinyal, 100 mA'),pnp:false,beta:200,icmax:0.1,pmax:0.5,vceo:45,legs:'CBE'},
@@ -1005,7 +1041,7 @@ const BJT_V0=0.65,BJT_RBE=40,BJT_VSAT=0.1,BJT_RSAT=5,BJT_GO=1e-8,BJT_GOFF=1e-6,B
 // kesimdeyken baz-emiter arası 1 MΩ sayılır: bağlantısız (boşta) baz emitere çekilir, transistör kendiliğinden iletime geçmez
 const bjtOf=p=>{const T=BJTS[p.model]||BJTS.bc547;return p.rev?{...T,legs:[...T.legs].reverse().join('')}:T};
 // p.rev sadece hata tanısındaki denemelerde kullanılır: transistör ters çevrilmiş takılmış gibi
-const THREE=['pot','bjt'];
+const THREE=['pot','bjt','fet'];
 const legNode=(p,k)=>netOf(p.a.r,p.a.c+k);
 const bjtNode=(p,role)=>legNode(p,bjtOf(p).legs.indexOf(role));
 // bacak gerilimlerinden sonuç: NPN için VBE = VB − VE, PNP için VEB = VE − VB (hep artı yönde gösterilir)
@@ -1021,6 +1057,29 @@ function bjtRes(p,V,st){
   const ie=ib+ic;
   return {full:true,v:vce,vbe,vce,vbc,vec,ib,ic,it,i:ic,p:vce*ic+vbe*ib,st,ie};
 }
+// MOSFET (N kanal) parçalı doğrusal: V_GS eşiği (vth) geçince iletir; akım gm·(V_GS − vth) ile sınırlıdır, tam açıkken D-S arası küçük bir dirençtir (ron).
+// durumlar: 0 kesim, 1 akım gate ile sınırlı, 2 tam iletim, -1 içindeki gövde diyodu (kaynaktan drain'e) iletiyor
+const FETS={'2n7000':{name:'2N7000',desc:nx('N kanal, küçük sinyal, 200 mA'),vth:2.1,gm:0.1,ron:2,idmax:0.2,pmax:0.4,legs:'SGD'},
+  irlz44n:{name:'IRLZ44N',desc:nx('N kanal, güç, 5 V ile tam açılır'),vth:1.6,gm:5,ron:0.025,idmax:10,pmax:2,legs:'GDS'}};
+const fetOf=p=>FETS[p.model]||FETS['2n7000'],fetNode=(p,role)=>legNode(p,fetOf(p).legs.indexOf(role));
+const FET_GG=1e-8,FET_VD=0.8,FET_RD=0.5,VGSMAX=16;
+function fetRes(p,V,st){
+  const T=fetOf(p),vs=V(fetNode(p,'S')),vgs=V(fetNode(p,'G'))-vs,vds=V(fetNode(p,'D'))-vs;
+  if(p.burnt)return {full:true,v:vds,vgs,vds,id:0,i:0,p:0,st:0};
+  const id=(st===1?T.gm*(vgs-T.vth):st===2?vds/T.ron:st===-1?(vds+FET_VD)/FET_RD:0)+vds*GMIN;
+  return {full:true,v:vds,vgs,vds,id,i:id,p:vds*id,st};
+}
+// LDR: pos ışık miktarıdır (0 karanlık, 1 çok parlak); direnci 1 MΩ'dan 200 Ω'a logaritmik iner. Motor burada sabit dirençli bir yük sayılır, hızı gerilimle orantılıdır.
+const LDRMAX=1e6,LDRMIN=200,LDRP=0.1,ldrR=p=>LDRMAX*Math.pow(LDRMIN/LDRMAX,potPos(p));
+const MOT={r:80,vmin:0.8,vnom:6,vwarn:7.5,vmax:12},motSpd=d=>{const v=Math.abs(d&&d.v||0);return v<MOT.vmin?0:Math.sign(d.v)*Math.min(2,v/MOT.vnom)};
+const isR=p=>p.type==='res'||p.type==='ldr'||p.type==='mot',ohmOf=p=>p.type==='ldr'?ldrR(p):p.type==='mot'?MOT.r:p.value;
+// aktif buzzer: içinde kendi osilatörü var, DC verilince öter; ters bağlanınca çalışmaz (diyot gibi hesaplanır)
+const BUZ={name:'Buzzer',v0:1.5,rd:140,imax:1,vwarn:9,vmax:15,von:2.5},buzOn=d=>!!d&&d.st===1&&d.v>=BUZ.von;
+const isD=p=>p.type==='diode'||p.type==='buz';
+// röle: 5 V'luk bobin, bir ortak uç; bobin çekince ortak uç NK'dan NA'ya geçer. Kanalın üstüne oturur.
+const RLY={r:125,von:3.5,voff:1,rc:0.05,vwarn:7.5,vmax:12,pins:{NK:[6,0],COM:[6,2],NA:[6,4],B1:[7,0],B2:[7,4]}};
+const rlyNode=(p,k)=>netOf(RLY.pins[k][0],p.a.c+RLY.pins[k][1]),rlyOn=p=>!p.burnt&&!!(p.st&&p.st.on);
+const MID=['ic','seg','rly']; // orta kanalın üstüne oturanlar
 // Potansiyometre: 3 bacak yan yana (1 = a, 2 = sürgü, 3 = b). pos 0 iken sürgü 1. bacakta, 1 iken 3. bacakta.
 // Pist en fazla POTP güç taşır, bu yüzden pistin herhangi bir yerinden geçebilecek akım √(POTP/R)'dir.
 // Sinyal jeneratörünün dalga şekilleri. Hepsi sıfırdan başlayıp yükselir; kare ve üçgen zaman içinde örneklenerek çözülür.
@@ -1056,7 +1115,7 @@ const DIODES={
   'z9v1':{name:nx('Zener 9,1 V'),desc:nx('Zener diyot, 9,1 V, 0,5 W'),v0:0.7,rd:1,vz:9.1,rz:8,pmax:0.5},
   'z12':{name:nx('Zener 12 V'),desc:nx('Zener diyot, 12 V, 0,5 W'),v0:0.7,rd:1,vz:12,rz:12,pmax:0.5}
 };
-const IZT=0.005,isZener=p=>!!DIODES[p.model]&&DIODES[p.model].vz>0,dioOf=p=>DIODES[p.model]||DIODES['1n4001'];
+const IZT=0.005,isZener=p=>!!DIODES[p.model]&&DIODES[p.model].vz>0,dioOf=p=>p.type==='buz'?BUZ:DIODES[p.model]||DIODES['1n4001'];
 const zv0=D=>D.vz-D.rz*IZT,zvs=D=>String(D.vz).replace('.',dsep())+' V';
 const SEGVF=1.8;
 const Q2=[[1,2,3],[4,5,6],[9,10,8],[12,13,11]];
@@ -1067,6 +1126,11 @@ const SEG47=['abcdef','bc','abdeg','abcdg','bcfg','acdfg','cdefg','abc','abcdefg
 const HIDDEN_ICS=['7410','7411','7433'];
 // listelerde sıra: lojik entegreler numarasına göre, sonra 555, en sonda op-amp'lar
 const icSort=(x,y)=>(x[1].kind==='opamp')-(y[1].kind==='opamp')||(x[0]==='555')-(y[0]==='555')||+x[0].slice(2)-+y[0].slice(2);
+const qOf=n=>({QA:!!(n&1),QB:!!(n&2),QC:!!(n&4),QD:!!(n&8)});
+// 7490 ve 7493: QA tek başına 2'ye, QB QC QD birlikte m'ye (5 ya da 8) böler
+function ripple(q,e,m){let a=q.QA,n=+q.QB+2*q.QC+4*q.QD;if(e.CKA)a=!a;if(e.CKB)n=n+1>=m?0:n+1;return {QA:a,QB:!!(n&1),QC:!!(n&2),QD:!!(n&4)}}
+const EDGED=['jk','dff','rs','seq'];
+const pinLab=(C,k)=>C.lab&&C.lab[k]||k;
 const ICS={
   '7400':{...T14,name:'74LS00',desc:nx('4 adet 2 girişli VE DEĞİL (NAND)'),kind:'gates',f:(a,b)=>!(a&&b),gates:Q2},
   '7402':{...T14,name:'74LS02',desc:nx('4 adet 2 girişli VEYA DEĞİL (NOR)'),kind:'gates',f:(a,b)=>!(a||b),gates:NOR},
@@ -1094,6 +1158,23 @@ const ICS={
     ins:{D0:4,D1:3,D2:2,D3:1,D4:15,D5:14,D6:13,D7:12,A:11,B:10,C:9,G:7},outs:{Y:5,W:6},
     sel:['A','B','C'],
     fn:v=>{const y=!v.G&&v['D'+(v.A+2*v.B+4*v.C)];return {Y:y,W:!y}}},
+  '7483':{n:16,vcc:5,gnd:12,vmin:4.5,vmax:5.5,vabs:7,iomax:0.03,name:'74LS83',desc:nx('4 bitlik tam toplayıcı: A + B + C0'),kind:'comb',grp:'arit',
+    ins:{A1:10,A2:8,A3:3,A4:1,B1:11,B2:7,B3:4,B4:16,C0:13},outs:{'Σ1':9,'Σ2':6,'Σ3':2,'Σ4':15,C4:14},
+    fn:v=>{const t=v.A1+v.B1+2*(v.A2+v.B2)+4*(v.A3+v.B3)+8*(v.A4+v.B4)+v.C0;return {'Σ1':!!(t&1),'Σ2':!!(t&2),'Σ3':!!(t&4),'Σ4':!!(t&8),C4:t>15}}},
+  '7485':{n:16,vcc:16,gnd:8,vmin:4.5,vmax:5.5,vabs:7,iomax:0.03,name:'74LS85',desc:nx('4 bitlik karşılaştırıcı: A büyük, eşit ya da küçük'),kind:'comb',grp:'arit',
+    ins:{A0:10,A1:12,A2:13,A3:15,B0:9,B1:11,B2:14,B3:1,'IA>B':4,'IA=B':3,'IA<B':2},outs:{'OA>B':5,'OA=B':6,'OA<B':7},
+    fn:v=>{const a=v.A0+2*v.A1+4*v.A2+8*v.A3,b=v.B0+2*v.B1+4*v.B2+8*v.B3,g=v['IA>B'],e=v['IA=B'],l=v['IA<B'];
+      return a!==b?{'OA>B':a>b,'OA=B':false,'OA<B':a<b}:e?{'OA>B':false,'OA=B':true,'OA<B':false}:{'OA>B':!l,'OA=B':false,'OA<B':!g}}},
+  // sayıcı ve yazmaçlar: ck saat girişleri (edge 0: düşen, 1: yükselen kenar), fn(q,v,e) yeni çıkışları verir; e[saat] o saatin kenarının geldiğini söyler
+  '7490':{n:14,vcc:5,gnd:10,vmin:4.5,vmax:5.5,vabs:7,iomax:0.03,name:'74LS90',desc:nx('Onlu sayıcı (0–9), 2’ye ve 5’e bölücü, düşen kenarda sayar'),kind:'seq',ck:['CKA','CKB'],edge:0,
+    ins:{CKA:14,CKB:1,R01:2,R02:3,R91:6,R92:7},outs:{QA:12,QB:9,QC:8,QD:11},lab:{R01:'R0(1)',R02:'R0(2)',R91:'R9(1)',R92:'R9(2)'},
+    fn:(q,v,e)=>v.R91&&v.R92?qOf(9):v.R01&&v.R02?qOf(0):ripple(q,e,5)},
+  '7493':{n:14,vcc:5,gnd:10,vmin:4.5,vmax:5.5,vabs:7,iomax:0.03,name:'74LS93',desc:nx('4 bitlik ikili sayıcı (0–15), 2’ye ve 8’e bölücü, düşen kenarda sayar'),kind:'seq',ck:['CKA','CKB'],edge:0,
+    ins:{CKA:14,CKB:1,R01:2,R02:3},outs:{QA:12,QB:9,QC:8,QD:11},lab:{R01:'R0(1)',R02:'R0(2)'},
+    fn:(q,v,e)=>v.R01&&v.R02?qOf(0):ripple(q,e,8)},
+  '74194':{n:16,vcc:16,gnd:8,vmin:4.5,vmax:5.5,vabs:7,iomax:0.03,name:'74LS194',desc:nx('4 bitlik kaydırmalı yazmaç (sağa, sola, paralel yükleme), yükselen kenarda çalışır'),kind:'seq',ck:['CK'],edge:1,low:{CLR:1},
+    ins:{CK:11,CLR:1,S1:10,S0:9,SR:2,SL:7,A:3,B:4,C:5,D:6},outs:{QA:15,QB:14,QC:13,QD:12},
+    fn:(q,v,e)=>!v.CLR?qOf(0):!e.CK||(!v.S1&&!v.S0)?q:v.S1&&v.S0?{QA:!!v.A,QB:!!v.B,QC:!!v.C,QD:!!v.D}:v.S0?{QA:!!v.SR,QB:q.QA,QC:q.QB,QD:q.QC}:{QA:q.QB,QB:q.QC,QC:q.QD,QD:!!v.SL}},
   '555':{n:8,vcc:8,gnd:1,vmin:4.5,vmax:16,vabs:18,iomax:0.2,name:'NE555',desc:nx('Zamanlayıcı (kare dalga üreteci)'),kind:'555'},
   // op-amp'lar: A açık çevrim kazancı, dh/dl çıkışın + ve − beslemeye en fazla ne kadar yaklaşabildiği, iomax kısa devre akımı (çıkış bununla sınırlanır, yanmaz)
   '741':{n:8,vcc:7,gnd:4,vmin:6,vmax:36,vabs:36,iomax:0.025,name:'LM741',desc:nx('1 adet op-amp (işlemsel yükselteç), simetrik besleme (±) ister'),kind:'opamp',amps:[{inn:2,inp:3,out:6}],A:2e5,dh:1.5,dl:1.5,rq:9000},
@@ -1111,7 +1192,7 @@ function opOut(C,N,V,st){
 function chipInputs(C){
   if(C.kind==='gates')return C.gates.flatMap(g=>g.slice(0,-1));
   if(C.kind==='jk')return C.ffs.flatMap(f=>[f.ck,f.pr,f.clr,f.j,f.k]);
-  if(C.kind==='dec'||C.kind==='comb')return Object.values(C.ins);
+  if(C.kind==='dec'||C.kind==='comb'||C.kind==='seq')return Object.values(C.ins);
   if(C.kind==='dff')return C.ffs.flatMap(f=>[f.ck,f.pr,f.clr,f.d]);
   if(C.kind==='rs')return C.ffs.flatMap(f=>[f.ck,f.pr,f.clr,f.s1,f.s2,f.s3,f.r1,f.r2,f.r3]);
   return [];
@@ -1120,7 +1201,7 @@ function chipGroups(C){
   if(C.kind==='gates')return C.gates.map(g=>({ins:g.slice(0,-1),outs:[g[g.length-1]]}));
   if(C.kind==='jk')return C.ffs.map(f=>({ins:[f.ck,f.j,f.k],outs:[f.q,f.qn]}));
   if(C.kind==='dec')return [{ins:[7,1,2,6],outs:Object.values(C.segs)}];
-  if(C.kind==='comb')return [{ins:Object.values(C.ins),outs:Object.values(C.outs)}];
+  if(C.kind==='comb'||C.kind==='seq')return [{ins:Object.values(C.ins),outs:Object.values(C.outs)}];
   if(C.kind==='dff')return C.ffs.map(f=>({ins:[f.ck,f.d],outs:[f.q,f.qn]}));
   if(C.kind==='rs')return C.ffs.map(f=>({ins:[f.ck,f.s1,f.s2,f.s3,f.r1,f.r2,f.r3],outs:[f.q,f.qn]}));
   return [];
@@ -1131,6 +1212,7 @@ function initSt(p){
   if(C.kind==='gates')p.st={kind:'gates',out:Array.isArray(p.out)&&p.out.length===C.gates.length?p.out.slice():C.gates.map(()=>false)};
   else if(C.kind==='jk'||C.kind==='dff'||C.kind==='rs')p.st={kind:C.kind,ff:C.ffs.map(()=>({q:false,both:false,ck:null}))};
   else if(C.kind==='comb')p.st={kind:'comb',out:C.fn(Object.fromEntries(Object.keys(C.ins).map(k=>[k,1])))};
+  else if(C.kind==='seq')p.st={kind:'seq',out:qOf(0),ck:{}};
   else if(C.kind==='dec')p.st={kind:'dec',seg:''};
   else if(C.kind==='opamp')p.st={kind:'opamp'};
   else p.st={kind:'555',q:false};
@@ -1144,17 +1226,19 @@ const segNode=(p,s)=>netOf(SEGP[s][0],p.a.c+SEGP[s][1]);
 function pinsOf(p){
   if(p.type==='ic'){const a=[];for(let k=1;k<=ICS[p.chip].n;k++)a.push(icPin(p,k));return a}
   if(p.type==='seg')return Object.values(SEGP).map(q=>({r:q[0],c:p.a.c+q[1]}));
+  if(p.type==='rly')return Object.values(RLY.pins).map(q=>({r:q[0],c:p.a.c+q[1]}));
   if(p.type==='sw')return [p.a];
-  if(p.type==='pot'||p.type==='bjt')return [p.a,{r:p.a.r,c:p.a.c+1},p.b];
+  if(THREE.includes(p.type))return [p.a,{r:p.a.r,c:p.a.c+1},p.b];
   return [p.a,p.b];
 }
-const holesOf=pinsOf;
+// gövdenin örttüğü delikler: rölenin altında kalan boş delikler de dolu sayılır
+const holesOf=p=>p.type==='rly'?[6,7].flatMap(r=>[0,1,2,3,4].map(j=>({r,c:p.a.c+j}))):pinsOf(p);
 const nodeA=p=>netOf(p.a.r,p.a.c), nodeB=p=>netOf(p.b.r,p.b.c);
 function outputsOf(p,C,ctx){
   const st=p.st;
   if(C.kind==='gates')return C.gates.map((g,gi)=>({k:g[g.length-1],level:st.out[gi],oc:!!C.oc,...TTL}));
   if(C.kind==='jk'||C.kind==='dff'||C.kind==='rs')return C.ffs.flatMap((f,i)=>{const s=st.ff[i];return [{k:f.q,level:s.q,...TTL},{k:f.qn,level:s.both?true:!s.q,...TTL}]});
-  if(C.kind==='comb')return Object.entries(C.outs).map(([n,k])=>({k,level:!!st.out[n],...TTL}));
+  if(C.kind==='comb'||C.kind==='seq')return Object.entries(C.outs).map(([n,k])=>({k,level:!!st.out[n],...TTL}));
   if(C.kind==='dec')return Object.entries(C.segs).map(([s,k])=>({k,level:!st.seg.includes(s),oc:true,...TTL,rlo:15}));
   if(C.kind==='opamp')return [];
   const vr=ctx.vcc[p.id]||0;
@@ -1173,6 +1257,7 @@ function updateChip(p,C,read,readV){
   }
   if(C.kind==='rs'){
     // ana-bağımlı (master-slave): çıkış saat 1'den 0'a inerken değişir; S = S1·S2·S3, R = R1·R2·R3 (boştaki giriş 1)
+    let ch=false;
     for(let i=0;i<C.ffs.length;i++){
       const f=C.ffs[i],s=st.ff[i],pr=read(f.pr),clr=read(f.clr),ck=read(f.ck);
       let q=s.q,both=false;
@@ -1181,11 +1266,12 @@ function updateChip(p,C,read,readV){
       else if(clr===false)q=false;
       else if(ck===false&&s.ck===true){const S1=[f.s1,f.s2,f.s3].every(k=>read(k)!==false),R1=[f.r1,f.r2,f.r3].every(k=>read(k)!==false);if(S1&&!R1)q=true;else if(R1&&!S1)q=false}
       if(ck!==null)s.ck=ck;
-      if(q!==s.q||both!==!!s.both){s.q=q;s.both=both;return true}
+      if(q!==s.q||both!==!!s.both){s.q=q;s.both=both;ch=true}
     }
-    return false;
+    return ch;
   }
   if(C.kind==='jk'){
+    let ch=false;
     for(let i=0;i<C.ffs.length;i++){
       const f=C.ffs[i],s=st.ff[i],pr=read(f.pr),clr=read(f.clr),ck=read(f.ck);
       let q=s.q,both=false;
@@ -1194,11 +1280,12 @@ function updateChip(p,C,read,readV){
       else if(clr===false)q=false;
       else if(ck===false&&s.ck===true){const j=read(f.j)!==false,k=read(f.k)!==false;if(j&&k)q=!q;else if(j)q=true;else if(k)q=false}
       if(ck!==null)s.ck=ck;
-      if(q!==s.q||both!==!!s.both){s.q=q;s.both=both;return true}
+      if(q!==s.q||both!==!!s.both){s.q=q;s.both=both;ch=true}
     }
-    return false;
+    return ch;
   }
   if(C.kind==='dff'){
+    let ch=false;
     for(let i=0;i<C.ffs.length;i++){
       const f=C.ffs[i],s=st.ff[i],pr=read(f.pr),clr=read(f.clr),ck=read(f.ck);
       let q=s.q,both=false;
@@ -1207,9 +1294,15 @@ function updateChip(p,C,read,readV){
       else if(clr===false)q=false;
       else if(ck===true&&s.ck===false)q=read(f.d)!==false; // yükselen kenar
       if(ck!==null)s.ck=ck;
-      if(q!==s.q||both!==!!s.both){s.q=q;s.both=both;return true}
+      if(q!==s.q||both!==!!s.both){s.q=q;s.both=both;ch=true}
     }
-    return false;
+    return ch;
+  }
+  if(C.kind==='seq'){
+    const v={},e={};for(const [n,k] of Object.entries(C.ins))v[n]=read(k)===false?0:1;
+    for(const c of C.ck){const l=read(C.ins[c]);if(l===null)continue;e[c]=st.ck[c]===!C.edge&&l===!!C.edge;st.ck[c]=l}
+    const o=C.fn(st.out,v,e);let ch=false;for(const n in o)if(o[n]!==st.out[n])ch=true;
+    if(ch)st.out={...o};return ch;
   }
   if(C.kind==='comb'){
     // boşta kalan TTL girişi 1 sayılır
@@ -1309,16 +1402,25 @@ function build(S,ledOn,mode,ohmTest,ctx,dt){
       junc(c,e,T.beta,st>0?st:0,BJT_GOFF);junc(e,c,BJT_BR,st<0?-st:0,BJT_GOFFC);
       continue;
     }
+    if(p.type==='fet'){
+      const T=fetOf(p),g=fetNode(p,'G'),dr=fetNode(p,'D'),sr=fetNode(p,'S'),st=ohmTest?0:ledOn[p.id]||0;
+      G(g,sr,FET_GG);G(dr,sr,GMIN);
+      if(st===1){E.push({k:'c',a:dr,b:sr,c:g,d:sr,g:T.gm});I(sr,dr,T.gm*T.vth)}
+      else if(st===2)G(dr,sr,1/T.ron);
+      else if(st===-1){G(dr,sr,1/FET_RD);I(dr,sr,FET_VD/FET_RD)}
+      continue;
+    }
+    if(p.type==='rly'){G(rlyNode(p,'B1'),rlyNode(p,'B2'),1/RLY.r);const on=rlyOn(p);G(rlyNode(p,'COM'),rlyNode(p,'NA'),on?1/RLY.rc:GMIN);G(rlyNode(p,'COM'),rlyNode(p,'NK'),on?GMIN:1/RLY.rc);continue}
     const a=nodeA(p),b=nodeB(p);
     if(p.type==='wire')G(a,b,1/RW);
     else if(p.type==='btn')G(a,b,p.on?1/RW:GMIN);
-    else if(p.type==='res')G(a,b,1/p.value);
+    else if(isR(p))G(a,b,1/ohmOf(p));
     else if(p.type==='cap'){if(dt&&!ohmTest){const g=p.value/dt;G(a,b,g);I(b,a,g*(p.vc||0))}else G(a,b,GMIN)}
     else if(p.type==='led'){
       if(!ohmTest&&ledOn[p.id]){G(a,b,1/RD);I(b,a,LEDS[p.color].vf/RD)}
       else G(a,b,GMIN);
     }
-    else if(p.type==='diode'){
+    else if(isD(p)){
       const D=dioOf(p),st=ohmTest?0:ledOn[p.id]||0;
       if(st===1){G(a,b,1/D.rd);I(b,a,D.v0/D.rd)}
       else if(st===-1){G(a,b,1/D.rz);I(a,b,zv0(D)/D.rz)}
@@ -1364,7 +1466,15 @@ function analog(S,ctx,dt,init){
         if(p.type==='led'){
           const vak=sol.V(nodeA(p))-sol.V(nodeB(p)),vf=LEDS[p.color].vf,on=!!ledOn[p.id];
           if(!on&&vak>vf){ledOn[p.id]=true;ch=true}else if(on&&vak<vf){ledOn[p.id]=false;ch=true}
-        }else if(p.type==='diode'){
+        }else if(p.type==='fet'){
+          const q=fetRes(p,sol.V,ledOn[p.id]||0),T=fetOf(p),st=q.st,on=q.vgs>T.vth;let n=st;
+          if(st===0)n=on?2:q.vds<-FET_VD?-1:0;
+          else if(st===-1)n=on?2:q.vds>-FET_VD?0:-1;
+          else if(!on)n=0;
+          else if(st===1&&q.vds<q.id*T.ron)n=2;
+          else if(st===2&&q.vds/T.ron>T.gm*(q.vgs-T.vth))n=1;
+          if(n!==st){ledOn[p.id]=n;ch=true}
+        }else if(isD(p)){
           const D=dioOf(p),vak=sol.V(nodeA(p))-sol.V(nodeB(p)),st=ledOn[p.id]||0;
           const zt=D.vz>0?zv0(D):Infinity;
           const nst=vak>D.v0?1:-vak>zt?-1:0;
@@ -1413,7 +1523,8 @@ function analog(S,ctx,dt,init){
 function simulate(S,opt){
   const dt=opt&&opt.dt||0;
   const ics=S.parts.filter(p=>p.type==='ic'&&!p.burnt);
-  for(const p of S.parts)if(p.type==='ic')initSt(p);
+  const rls=S.parts.filter(p=>p.type==='rly'&&!p.burnt);
+  for(const p of S.parts)if(p.type==='ic')initSt(p);else if(p.type==='rly'&&(!p.st||p.st.kind!=='rly'||p.burnt))p.st={kind:'rly',on:false};
   const ctx={vg:{},vcc:{},powered:{}};
   let sol,mode,ledOn,lit=0;const LMAX=200;
   for(;lit<LMAX;lit++){
@@ -1427,13 +1538,17 @@ function simulate(S,opt){
     }
     if(ch)continue;
     let upd=false;
-    for(const p of ics){
-      if(!ctx.powered[p.id])continue;
+    const step=p=>{
+      if(!ctx.powered[p.id])return false;
       const C=ICS[p.chip],vg=ctx.vg[p.id]||0;
       const readV=k=>sol.V(icNode(p,k))-vg;
       const read=k=>{const v=readV(k);return v>=2?true:v<=0.8?false:null};
-      if(updateChip(p,C,read,readV)){upd=true;break}
-    }
+      return updateChip(p,C,read,readV);
+    };
+    // Önce saatle çalışanlar, hepsi aynı gerilimlere bakarak: aynı saate bağlı flip-flop'lar birbirinin eski çıkışını okur
+    for(const p of ics)if(EDGED.includes(ICS[p.chip].kind)&&step(p))upd=true;
+    for(const p of rls){const v=Math.abs(sol.V(rlyNode(p,'B1'))-sol.V(rlyNode(p,'B2'))),on=p.st.on?v>RLY.voff:v>RLY.von;if(on!==p.st.on){p.st.on=on;upd=true}}
+    if(!upd)for(const p of ics)if(!EDGED.includes(ICS[p.chip].kind)&&step(p)){upd=true;break}
     if(!upd)break;
   }
   const osc=lit>=LMAX;
@@ -1462,16 +1577,19 @@ function simulate(S,opt){
       parts[p.id]={v,i,p:v*i};continue;
     }
     if(p.type==='bjt'){parts[p.id]=bjtRes(p,sol.V,ledOn[p.id]||0);continue}
+    if(p.type==='fet'){parts[p.id]=fetRes(p,sol.V,ledOn[p.id]||0);continue}
+    if(p.type==='rly'){const v=sol.V(rlyNode(p,'B1'))-sol.V(rlyNode(p,'B2')),on=rlyOn(p),i=p.burnt?0:v/RLY.r,vc=sol.V(rlyNode(p,'COM'))-sol.V(rlyNode(p,on?'NA':'NK'));
+      parts[p.id]={v,i,p:v*i,on,ic:p.burnt?0:vc/RLY.rc};continue}
     if(p.type==='pot'){const va=sol.V(nodeA(p)),vw=sol.V(potNode(p)),vb=sol.V(nodeB(p));parts[p.id]=potRes(p,va-vw,vw-vb);continue}
     const v=sol.V(nodeA(p))-sol.V(nodeB(p));let i=0;
     if(!p.burnt){
-      if(p.type==='wire')i=v/RW;else if(p.type==='res')i=v/p.value;else if(p.type==='btn')i=p.on?v/RW:v*GMIN;
+      if(p.type==='wire')i=v/RW;else if(isR(p))i=v/ohmOf(p);else if(p.type==='btn')i=p.on?v/RW:v*GMIN;
       else if(p.type==='cap')i=dt?p.value/dt*(v-(p.vc||0)):0;
-      else if(p.type==='diode'){const D=dioOf(p),st=ledOn[p.id]||0;i=st===1?(v-D.v0)/D.rd:st===-1?(v+zv0(D))/D.rz:v*GMIN}
+      else if(isD(p)){const D=dioOf(p),st=ledOn[p.id]||0;i=st===1?(v-D.v0)/D.rd:st===-1?(v+zv0(D))/D.rz:v*GMIN}
       else i=ledOn[p.id]?(v-LEDS[p.color].vf)/RD:v*GMIN;
     }
     parts[p.id]={v,i,p:v*i,on:!!ledOn[p.id]};
-    if(p.type==='diode')parts[p.id].st=p.burnt?0:ledOn[p.id]||0;
+    if(isD(p))parts[p.id].st=p.burnt?0:ledOn[p.id]||0;
   }
   if(dt)for(const p of S.parts){if(p.burnt)continue;if(p.type==='cap')p.vc=parts[p.id].v;else if(p.type==='ind')p.il=parts[p.id].i}
   const meter={},m=S.meter;
@@ -1508,12 +1626,12 @@ function simulate(S,opt){
         const va=A.V(nodeA(p)),vb=A.V(nodeB(p)),v=[va[0]-vb[0],va[1]-vb[1]];let i=[0,0];
         if(p.type==='wire')i=sc_(v,1/RW);
         else if(p.type==='btn')i=sc_(v,p.on?1/RW:GMIN);
-        else if(p.type==='res')i=sc_(v,1/p.value);
+        else if(isR(p))i=sc_(v,1/ohmOf(p));
         else if(p.type==='cap')i=cm(v,[0,w*p.value]);
         else if(p.type==='ind')i=cm(v,[0,-1/(w*p.value)]);
         else if(p.type==='vdc')i=sc_(v,-1/RINT);
         else if(p.type==='sig')i=[((p.freq===f?p.amp:0)-v[0])/RSIG,-v[1]/RSIG];
-        if(parts[p.id]){parts[p.id].ac={v,i};if(p.type==='res')parts[p.id].p+=(i[0]*i[0]+i[1]*i[1])/2*p.value}
+        if(parts[p.id]){parts[p.id].ac={v,i};if(isR(p))parts[p.id].p+=(i[0]*i[0]+i[1]*i[1])/2*ohmOf(p)}
       }
       if(m.red&&m.black){const vr=A.V(netOf(m.red.r,m.red.c)),vk=A.V(netOf(m.black.r,m.black.c)),d=[vr[0]-vk[0],vr[1]-vk[1]],mag=Math.hypot(d[0],d[1]);
         meter.vac=mag/Math.SQRT2;meter.iac=m.mode==='Aac'&&m.fuse?mag/RSH/Math.SQRT2:0}
@@ -1524,12 +1642,12 @@ function simulate(S,opt){
 }
 // Tek bir iki uçlu parçanın akımı (a'dan b'ye), zaman örneklemesinde kullanılır
 function partCur(S,p,v,ledOn,dt,sv){
-  if(p.type==='wire')return v/RW;if(p.type==='res')return v/p.value;if(p.type==='btn')return p.on?v/RW:v*GMIN;
+  if(p.type==='wire')return v/RW;if(isR(p))return v/ohmOf(p);if(p.type==='btn')return p.on?v/RW:v*GMIN;
   if(p.type==='cap')return dt?p.value/dt*(v-(p.vc||0)):v*GMIN;
   if(p.type==='ind')return dt?(p.il||0)+dt/p.value*v:v/RL0;
   if(p.type==='vdc')return S.supply.on?(p.value-v)/RINT:0;
   if(p.type==='sig')return ((sv||0)-v)/RSIG;
-  if(p.type==='diode'){const D=dioOf(p),st=ledOn[p.id]||0;return st===1?(v-D.v0)/D.rd:st===-1?(v+zv0(D))/D.rz:v*GMIN}
+  if(isD(p)){const D=dioOf(p),st=ledOn[p.id]||0;return st===1?(v-D.v0)/D.rd:st===-1?(v+zv0(D))/D.rz:v*GMIN}
   if(p.type==='led')return ledOn[p.id]?(v-LEDS[p.color].vf)/RD:v*GMIN;
   return 0;
 }
@@ -1546,9 +1664,10 @@ function acTime(S,f,ctx){
   const sigs=S.parts.filter(p=>p.type==='sig'&&!p.burnt);
   const dyn=S.parts.some(p=>!p.burnt&&(p.type==='cap'||p.type==='ind'));
   const N=dyn?100:160,per=dyn?20:1,dt=1/f/N;
-  const two=S.parts.filter(p=>!p.burnt&&['wire','btn','res','cap','ind','vdc','sig','diode','led'].includes(p.type));
+  const two=S.parts.filter(p=>!p.burnt&&['wire','btn','res','ldr','mot','buz','cap','ind','vdc','sig','diode','led'].includes(p.type));
   const pots=S.parts.filter(p=>!p.burnt&&p.type==='pot'),pacc={};pots.forEach(p=>pacc[p.id]={v12:[],v23:[]});
   const bjts=S.parts.filter(p=>!p.burnt&&p.type==='bjt'),bacc={};bjts.forEach(p=>bacc[p.id]=[]);
+  const fets=S.parts.filter(p=>!p.burnt&&p.type==='fet'),facc={};fets.forEach(p=>facc[p.id]=[]);
   // kondansatör ve bobinler devrenin DC çalışma noktasından başlar (bağlama kondansatörleri hemen oturur)
   if(dyn){ctx.sigV={};const r0=analog(S,ctx,0,null);for(const p of S.parts){if(p.burnt)continue;if(p.type==='cap')p.vc=r0.sol.V(nodeA(p))-r0.sol.V(nodeB(p));else if(p.type==='ind')p.il=(r0.sol.V(nodeA(p))-r0.sol.V(nodeB(p)))/RL0}}
   const save=S.parts.map(p=>[p,p.vc,p.il]);
@@ -1567,6 +1686,7 @@ function acTime(S,f,ctx){
       const a=acc[p.id];a.v.push(v);a.i.push(i);const st=r.ledOn[p.id];
       if(st)a.on=true;if(st===1||st===true)a.fw=true;if(st===-1)a.rv=true;
     }
+    if(rec)for(const p of fets)facc[p.id].push(fetRes(p,sol.V,r.ledOn[p.id]||0));
     if(rec)for(const p of bjts)bacc[p.id].push(bjtRes(p,sol.V,r.ledOn[p.id]||0));
     if(rec)for(const p of pots){const w=sol.V(potNode(p));pacc[p.id].v12.push(sol.V(nodeA(p))-w);pacc[p.id].v23.push(w-sol.V(nodeB(p)))}
     if(rec){for(const c in wave)wave[c].push(sol.V(netOf(sc[c].r,sc[c].c)));if(nr!==null)mv.push(sol.V(nr)-sol.V(nk))}
@@ -1577,10 +1697,13 @@ function acTime(S,f,ctx){
   const parts={};
   for(const p of two){const a=acc[p.id],vm=mean(a.v),im=mean(a.i);
     parts[p.id]={v:vm,i:im,p:mean(a.v.map((v,j)=>v*a.i[j])),vac:acr(a.v,vm),iac:acr(a.i,im),vmin:Math.min(...a.v),vmax:Math.max(...a.v),ipk:Math.max(...a.i.map(Math.abs)),on:a.on};
-    if(p.type==='diode')parts[p.id].st=a.fw?1:a.rv?-1:0}
+    if(isD(p))parts[p.id].st=a.fw?1:a.rv?-1:0}
   for(const p of pots){const a=pacc[p.id],[r1,r2]=potR(p),v12=mean(a.v12),v23=mean(a.v23),q=potRes(p,v12,v23),vt=a.v12.map((x,j)=>x+a.v23[j]);
     q.p=mean(a.v12.map((x,j)=>x*x/r1+a.v23[j]**2/r2));q.vac=acr(vt,mean(vt));q.vmin=Math.min(...vt);q.vmax=Math.max(...vt);
     q.ipk=Math.max(...a.v12.map(x=>Math.abs(x)/r1),...a.v23.map(x=>Math.abs(x)/r2));q.ac={v:[q.vac*Math.SQRT2,0],i:[acr(a.v12,v12)/r1*Math.SQRT2,0]};parts[p.id]=q}
+  for(const p of fets){const a=facc[p.id],m=k=>mean(a.map(x=>x[k])),vt=a.map(x=>x.vds),ii=a.map(x=>x.id),sts=new Set(a.map(x=>x.st));
+    const q={full:true,vgs:m('vgs'),vds:m('vds'),id:m('id'),p:m('p'),st:sts.size===1?[...sts][0]:'mix'};q.v=q.vds;q.i=q.id;
+    q.vac=acr(vt,q.vds);q.vmin=Math.min(...vt);q.vmax=Math.max(...vt);q.ipk=Math.max(...ii.map(Math.abs));q.ac={v:[q.vac*Math.SQRT2,0],i:[acr(ii,q.id)*Math.SQRT2,0]};parts[p.id]=q}
   for(const p of bjts){const a=bacc[p.id],m=k=>mean(a.map(x=>x[k])),vt=a.map(x=>x.vce);
     const q={full:true,vbe:m('vbe'),vce:m('vce'),ib:m('ib'),ic:m('ic'),p:m('p')};q.v=q.vce;q.i=q.ic;
     const sts=new Set(a.map(x=>x.st));q.st=sts.size===1?[...sts][0]:[...sts].some(x=>x<0)?-1:sts.has(2)?(sts.has(0)?'02':'12'):'01';
@@ -1597,7 +1720,7 @@ function acSolve(S,f){
     const a=nodeA(p),b=nodeB(p);
     if(p.type==='wire')Y(a,b,1/RW,0);
     else if(p.type==='btn')Y(a,b,p.on?1/RW:GMIN,0);
-    else if(p.type==='res')Y(a,b,1/p.value,0);
+    else if(isR(p))Y(a,b,1/ohmOf(p),0);
     else if(p.type==='cap')Y(a,b,0,w*p.value);
     else if(p.type==='ind')Y(a,b,0,-1/(w*p.value));
     else if(p.type==='vdc')Y(a,b,1/RINT,0);
@@ -1683,13 +1806,15 @@ function autoLogic(spec){
   const nIn=spec.ins.length,parts=[],used=new Set(),hk=(r,c)=>r+','+c;
   const COL=[ '#1f6fd1',GRN,ORG,PUR,'#e0452b','#2b2b2b'];
   const inCol={};spec.ins.forEach((n,i)=>{const c=1+2*i;inCol[n]=c;parts.push(_SW(11,c,false,n),_W([7,c],[6,c],'#2b2b2b'));[11,7,6].forEach(r=>used.add(hk(r,c)))});
+  const railOf=(q,hi)=>q.r===6?[[2,q.c],[hi?0:1,q.c]]:[[11,q.c],[hi?12:13,q.c]];
   const icx=[];let x=2*nIn+2;
-  spec.ics.forEach(ch=>{icx.push(x);parts.push(_IC(ch,x),_W([2,x],[0,x],RED),_W([11,x+6],[13,x+6],BLK));used.add(hk(2,x));used.add(hk(11,x+6));x+=ICS[ch].n/2+3});
+  spec.ics.forEach(ch=>{icx.push(x);parts.push(_IC(ch,x));[[ICS[ch].vcc,RED],[ICS[ch].gnd,BLK]].forEach(([k,cl])=>{const q=icPin({chip:ch,a:{c:x}},k),h=railOf(q,cl===RED);parts.push(_W(...h,cl));used.add(hk(...h[0]))});x+=ICS[ch].n/2+3});
   const holes=e=>{if(typeof e==='string'){const c=inCol[e];return [2,3,4,5,8,9,10].map(r=>[r,c])}
     const q=icPin({chip:spec.ics[e[0]],a:{c:icx[e[0]]}},e[1]);return (q.r===6?[2,3,4,5]:[8,9,10,11]).map(r=>[r,q.c])};
   const take=e=>{const h=holes(e).find(([r,c])=>!used.has(hk(r,c)));if(!h)throw new Error(tx('yer yok'));used.add(hk(...h));return h};
   const ci={};let k=0;const col=src=>{const key=JSON.stringify(src);if(!(key in ci))ci[key]=COL[k++%COL.length];return ci[key]};
-  for(const [s2,d] of spec.conns)parts.push(_W(take(s2),take(d),col(s2)));
+  for(const [s2,d] of spec.conns)if(s2==='0'||s2==='1'){const q=icPin({chip:spec.ics[d[0]],a:{c:icx[d[0]]}},d[1]),h=railOf(q,s2==='1');parts.push(_W(...h,s2==='1'?RED:BLK));used.add(hk(...h[0]))}
+  else parts.push(_W(take(s2),take(d),col(s2)));
   spec.outs.forEach(([src,lab],j)=>{const c=x+1+2*j;parts.push(_L(take(src),[8,c],'red',lab),_R([10,c],[13,c],330))});
   const cols=x+2*spec.outs.length+1>30?60:30;
   return {cols,parts};
@@ -1734,6 +1859,13 @@ const DENEY2=[
     _W([8,3],[8,8],ORG),_W([8,5],[9,9],PUR),_W([8,10],[8,18],GRN),
     _L([8,19],[8,27],'red','Q'),_R([9,27],[13,27],330)]})]
 ];
+// 74LS90 + 74LS47 + display: saat girişi 23. sütunun üst sırası
+const _SAY90=()=>[_IC('7447',14),_SEG(2),_IC('7490',23),
+  _R([2,18],[2,6],390),_R([3,17],[3,5],390),_R([4,16],[4,2],390),_R([5,15],[5,3],390),
+  _W([2,19],[8,11],GRN),_R([9,11],[9,5],390),_W([3,20],[8,12],GRN),_R([10,12],[10,3],390),_W([4,21],[8,13],GRN),_R([11,13],[11,2],390),
+  _W([8,4],[12,4],RED),_W([2,14],[0,14],RED),_W([11,21],[13,21],BLK),
+  _W([11,27],[12,27],RED),_W([2,27],[1,27],BLK),_W([11,24],[13,24],BLK),_W([11,25],[13,25],BLK),_W([11,28],[13,28],BLK),_W([11,29],[13,29],BLK),
+  _W([2,25],[8,23],ORG),_W([3,25],[8,20],'#1f6fd1'),_W([3,28],[8,14],ORG),_W([3,29],[8,15],PUR),_W([3,26],[8,19],'#1f6fd1')];
 const DENEYLER=[...DENEY2,...DENEY3,
   ...DENEY5,
   // Föyde 74LS33 (açık kollektör) var ama labda yok; aynı bacak dizilişli 74LS02 kullanılır, pull-up direnci gerekmez.
@@ -1801,7 +1933,26 @@ const DENEYLER=[...DENEY2,...DENEY3,
     _W([3,20],[8,12],GRN),_R([10,12],[10,3],390),
     _W([4,21],[8,13],GRN),_R([11,13],[11,2],390),
     _W([8,4],[12,4],RED),_W([2,14],[0,14],RED),_W([11,21],[13,21],BLK),
-    _SW(10,14,false,'B'),_SW(10,15,false,'C'),_SW(10,19,false,'D'),_SW(10,20,false,'A')]})]
+    _SW(10,14,false,'B'),_SW(10,15,false,'C'),_SW(10,19,false,'D'),_SW(10,20,false,'A')]})],
+  [nx('0–9 sayıcı (74LS90 + 74LS47 + display)'),()=>({parts:[..._SAY90(),_SW(3,23,false,'CLK')]})],
+  [nx('Kendi sayan 0–9 sayıcı (555 + 74LS90)'),()=>({cols:60,parts:[..._SAY90(),
+    _IC('555',41),_W([0,41],[2,41],RED),_W([11,41],[13,41],BLK),_W([11,44],[12,44],RED),
+    _W([3,42],[3,46],GRN),_W([0,49],[2,49],RED),_R([4,46],[4,49],10000),
+    _R([5,43],[5,46],330000),_W([2,43],[2,39],PUR),_W([8,42],[8,39],PUR),_W([6,39],[7,39],PUR),
+    _C([9,39],[9,37],1e-6),_W([11,37],[13,37],BLK),_C([4,44],[1,44],10e-9),
+    _W([8,43],[4,23],PUR),_R([10,43],[10,47],390),_L([8,47],[8,50],'green',tx('SAAT')),_W([11,50],[13,50],BLK)]})],
+  [nx('0–15 ikili sayıcı (74LS93)'),()=>autoLogic({ics:['7493'],ins:['CLK',tx('SIFIRLA')],
+    conns:[['CLK',[0,14]],[[0,12],[0,1]],[tx('SIFIRLA'),[0,2]],[tx('SIFIRLA'),[0,3]]],
+    outs:[[[0,11],'QD'],[[0,8],'QC'],[[0,9],'QB'],[[0,12],'QA']]})],
+  [nx('Kaydırmalı yazmaç (74LS194)'),()=>autoLogic({ics:['74194'],ins:['CLK',tx('VERİ')],
+    conns:[['CLK',[0,11]],[tx('VERİ'),[0,2]],['1',[0,1]],['1',[0,9]],['0',[0,10]],['0',[0,3]],['0',[0,4]],['0',[0,5]],['0',[0,6]],['0',[0,7]]],
+    outs:[[[0,15],'QA'],[[0,14],'QB'],[[0,13],'QC'],[[0,12],'QD']]})],
+  [nx('2 bitlik toplayıcı (74LS83)'),()=>autoLogic({ics:['7483'],ins:['A2','A1','B2','B1'],
+    conns:[['A1',[0,10]],['B1',[0,11]],['A2',[0,8]],['B2',[0,7]],['0',[0,3]],['0',[0,4]],['0',[0,1]],['0',[0,16]],['0',[0,13]]],
+    outs:[[[0,2],'Σ3'],[[0,6],'Σ2'],[[0,9],'Σ1']]})],
+  [nx('2 bitlik karşılaştırıcı (74LS85)'),()=>autoLogic({ics:['7485'],ins:['A1','A0','B1','B0'],
+    conns:[['A0',[0,10]],['B0',[0,9]],['A1',[0,12]],['B1',[0,11]],['0',[0,13]],['0',[0,14]],['0',[0,15]],['0',[0,1]],['1',[0,3]],['0',[0,2]],['0',[0,4]]],
+    outs:[[[0,5],'A>B'],[[0,6],'A=B'],[[0,7],'A<B']]})]
 ];
 if(typeof module!=='undefined')module.exports={DENEYLER};
 // ---- genel elektrik devreleri: Ohm, Kirchhoff, süperpozisyon, Thevenin, iki kapılı devre, rezonans ----
@@ -1875,16 +2026,21 @@ const fmtL=v=>t2(v*1e3)+' mH';
 const fmtF=f=>f>=1e3?t2(f/1e3)+' kHz':t2(f)+' Hz';
 const mag=z=>Math.hypot(z[0],z[1]),deg=z=>Math.atan2(z[1],z[0])*180/Math.PI;
 const fmtT=t=>t>=1?t2(t)+' s':t2(t*1000)+' ms';
-const pname=p=>p.type==='bjt'?tx`${bjtOf(p).name} transistör`:p.type==='pot'?tx`${fmtR(p.value)} potansiyometre`:p.type==='btn'?tx('Buton'):p.type==='vdc'?tx`${t2(p.value)} V DC kaynak`:p.type==='sig'?tx('Sinyal jeneratörü'):p.type==='ind'?tx`${fmtL(p.value)} bobin`:p.type==='cap'?tx`${fmtC(p.value)} kondansatör`:p.type==='seg'?tx('7 segment display'):p.type==='res'?tx`${fmtR(p.value)} direnç`:p.type==='led'?tx`${tx(LEDS[p.color].name)} LED`:p.type==='diode'?(isZener(p)?tx`${tx(dioOf(p).name)} diyot`:tx`${tx(dioOf(p).name)} diyot`):p.type==='ic'?ICS[p.chip].name:p.type==='sw'?tx('Giriş anahtarı'):tx('Kablo');
+const pname=p=>p.type==='fet'?`${fetOf(p).name} MOSFET`:p.type==='ldr'?'LDR':p.type==='buz'?tx('Buzzer'):p.type==='mot'?tx('Motor'):p.type==='rly'?tx('Röle'):p.type==='bjt'?tx`${bjtOf(p).name} transistör`:p.type==='pot'?tx`${fmtR(p.value)} potansiyometre`:p.type==='btn'?tx('Buton'):p.type==='vdc'?tx`${t2(p.value)} V DC kaynak`:p.type==='sig'?tx('Sinyal jeneratörü'):p.type==='ind'?tx`${fmtL(p.value)} bobin`:p.type==='cap'?tx`${fmtC(p.value)} kondansatör`:p.type==='seg'?tx('7 segment display'):p.type==='res'?tx`${fmtR(p.value)} direnç`:p.type==='led'?tx`${tx(LEDS[p.color].name)} LED`:p.type==='diode'?(isZener(p)?tx`${tx(dioOf(p).name)} diyot`:tx`${tx(dioOf(p).name)} diyot`):p.type==='ic'?ICS[p.chip].name:p.type==='sw'?tx('Giriş anahtarı'):tx('Kablo');
 
 const DEF=()=>({parts:[],supply:{on:false,v:5,ilim:0.5},meter:{mode:'off',red:null,black:null,fuse:true},scope:{ch1:null,ch2:null,td:13,vd:4},cols:30,protect:true,nid:1});
-let S=DEF();
+let S=DEF(),OG={on:false}; // OG: "Öğren" dersi açıkken on olur
 try{const s=JSON.parse(localStorage.getItem('sanal-deney-v1'));if(s&&s.parts)S=Object.assign(DEF(),s)}catch(e){}
 setCols(S.cols);
-const ui={ss:new Set(),multi:false,tool:'select',resVal:330,capVal:100e-9,vdcVal:5,indVal:4.7e-3,sigAmp:5,sigF:1000,ledColor:'red',dioModel:'1n4001',potVal:10000,bjtModel:'bc547',wireCol:'auto',chip:'7408',pending:null,sel:null,strip:null,msgs:[],danger:[],res:null};
+const ui={ss:new Set(),multi:false,tool:'select',resVal:330,capVal:100e-9,vdcVal:5,indVal:4.7e-3,sigAmp:5,sigF:1000,ledColor:'red',dioModel:'1n4001',potVal:10000,bjtModel:'bc547',fetModel:'2n7000',wireCol:'auto',chip:'7408',pending:null,sel:null,strip:null,msgs:[],danger:[],res:null};
 
 const FINE=matchMedia('(pointer:fine)').matches;
 const TICON={
+  ldr:'<path d="M9 12v6M15 12v6" stroke="#b7bcc2" stroke-width="1.6"/><circle cx="12" cy="8" r="7" fill="#e9d3a6" stroke="#a5743a"/><path d="M8 5h7.5M15.5 5v2.4H8.5v2.4h7v2.2H9" stroke="#b5482a" stroke-width="1.5" fill="none"/>',
+  fet:'<path d="M7 18v-5M12 18v-5M17 18v-5" stroke="#b7bcc2" stroke-width="1.6"/><rect x="5" y="1" width="14" height="4" fill="#b9c0c7"/><rect x="5" y="4" width="14" height="10" rx="1" fill="#1f1f1f"/>',
+  buz:'<circle cx="9" cy="9" r="7.5" fill="#1f1f1f" stroke="#555"/><circle cx="9" cy="9" r="2" fill="#8b8f96"/><path d="M18.5 5.5a5 5 0 0 1 0 7M21 3.5a8 8 0 0 1 0 11" stroke="#ffd34d" stroke-width="1.5" fill="none" stroke-linecap="round"/>',
+  mot:'<path d="M0 6h5M0 12h5" stroke="#b7bcc2" stroke-width="1.6"/><rect x="4" y="2.5" width="13" height="13" rx="3" fill="#b9c0c7"/><path d="M17 9h4" stroke="#e8edf2" stroke-width="2"/><path d="M21 1.5v15" stroke="#ffb020" stroke-width="2.6" stroke-linecap="round"/>',
+  rly:'<rect x="2" y="2" width="20" height="14" rx="1.6" fill="#1f5fd6"/><path d="M5 5v3h3M19 5v3h-3M12 5v2l-3.4 2.6" stroke="#fff" stroke-width="1.4" fill="none"/><path d="M6 13c0-2 2-2 2 0s2 2 2 0 2-2 2 0 2 2 2 0 2-2 2 0" stroke="#ffd34d" stroke-width="1.3" fill="none"/>',
   bjt:'<path d="M7 18v-6M12 18v-6M17 18v-6" stroke="#b7bcc2" stroke-width="1.6"/><path d="M4 13V7a8 6 0 0 1 16 0v6z" fill="#1f1f1f"/><rect x="4" y="11" width="16" height="2" fill="#3a3a3a"/>',
   pot:'<path d="M5 18v-4M12 18v-4M19 18v-4" stroke="#b7bcc2" stroke-width="1.6"/><rect x="2" y="2" width="20" height="12" rx="2" fill="#2f6fd6"/><circle cx="12" cy="8" r="4.6" fill="#f4f4f0"/><path d="M12 8l2.6-3" stroke="#2c3e50" stroke-width="1.8" stroke-linecap="round"/>',
   btn:'<path d="M0 12h4M20 12h4" stroke="#b7bcc2" stroke-width="1.6"/><rect x="4" y="5" width="16" height="12" rx="2" fill="#2b2b2b"/><circle cx="12" cy="11" r="4.4" fill="#e0452b"/>',
@@ -1907,17 +2063,21 @@ const TICON={
   clear:'<path d="M5 5h14M10 5V3h4v2M7 5l1 12h8l1-12M10.5 8v6M13.5 8v6" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
 };
 const tIcon=k=>`<svg class="ticon" viewBox="0 0 24 18" aria-hidden="true">${TICON[k]||''}</svg>`;
-const TOOLS=[['select',nx('Seç')],['wire',nx('Kablo')],['res',nx('Direnç')],['led','LED'],['diode',nx('Diyot')],['pot',nx('Potansiyometre')],['bjt',nx('Transistör')],['cap',nx('Kondansatör')],['ind',nx('Bobin')],['vdc',nx('DC kaynak')],['sig',nx('Sinyal jeneratörü')],['ic',nx('Entegre')],['seg',nx('Display')],['sw',nx('Giriş anahtarı')],['btn',nx('Buton')],['red',nx('Kırmızı uç'),'#e0452b'],['black',nx('Siyah uç'),'#222'],['ch1','CH1','#f2c230'],['ch2','CH2','#22c3e6']];
-const TGROUPS=[[nx('Seçim'),['select']],[nx('Parçalar'),['wire','res','led','diode','pot','bjt','cap','ind']],[nx('Kaynaklar ve girişler'),['vdc','sig','sw','btn']],[nx('Entegre ve display'),['ic','seg']],[nx('Ölçü uçları'),['red','black','ch1','ch2']]];
+const TOOLS=[['select',nx('Seç')],['wire',nx('Kablo')],['res',nx('Direnç')],['led','LED'],['diode',nx('Diyot')],['pot',nx('Potansiyometre')],['ldr',nx('Işık sensörü (LDR)')],['bjt',nx('Transistör')],['fet','MOSFET'],['cap',nx('Kondansatör')],['ind',nx('Bobin')],['buz',nx('Buzzer')],['mot',nx('Motor')],['rly',nx('Röle')],['vdc',nx('DC kaynak')],['sig',nx('Sinyal jeneratörü')],['ic',nx('Entegre')],['seg',nx('Display')],['sw',nx('Giriş anahtarı')],['btn',nx('Buton')],['red',nx('Kırmızı uç'),'#e0452b'],['black',nx('Siyah uç'),'#222'],['ch1','CH1','#f2c230'],['ch2','CH2','#22c3e6']];
+const TGROUPS=[[nx('Seçim'),['select']],[nx('Parçalar'),['wire','res','led','diode','pot','ldr','bjt','fet','cap','ind']],[nx('Ses, hareket ve röle'),['buz','mot','rly']],[nx('Kaynaklar ve girişler'),['vdc','sig','sw','btn']],[nx('Entegre ve display'),['ic','seg']],[nx('Ölçü uçları'),['red','black','ch1','ch2']]];
 const PROBES={red:['#d8321f','+'],black:['#1c1c1c','COM'],ch1:['#d9a400','CH1'],ch2:['#139fc0','CH2']};
 const probeObj=k=>k==='ch1'||k==='ch2'?S.scope:S.meter;
 const getProbe=k=>probeObj(k)[k];
 const setProbe=(k,v)=>{probeObj(k)[k]=v};
-const HINTS={bjt:nx('Bir deliğe dokun: transistörün orta bacağı (baz, B) oraya, iki yan bacağı sağına ve soluna takılır. BC547 ve BC557’de bacaklar soldan C B E, 2N2222’de E B C sırasındadır.'),pot:nx('Bir deliğe dokun: potansiyometrenin orta bacağı (sürgü) oraya, iki yan bacağı sağına ve soluna takılır. Ayarlamak için Seç aracıyla üstüne dokun, kaydırıcıyı çek.'),btn:nx('Butonun iki bacağı için sırayla iki deliğe dokun. Sonra Seç aracıyla butona dokununca basılı kalır, tekrar dokununca bırakılır.'),select:FINE?nx('Parçaya tıkla, değerleri görünür. Tutup sürükleyerek taşı. Birden fazla parça için Shift ile tıkla ya da boş yerden sürükleyip çerçeve çiz. Delete tuşu seçilenleri siler.'):nx('Parçaya dokun, değerleri görünür. Taşımak için yarım saniye basılı tut, sonra sürükle. Birden fazla parça seçmek için Çoklu seçim’i aç.'),wire:nx('Kablonun iki ucu için sırayla iki deliğe dokun.'),res:nx('Direncin iki bacağı için sırayla iki deliğe dokun.'),led:nx('Önce uzun bacak (+, anot), sonra kısa bacak (−, katot) için deliğe dokun.'),diode:nx('Önce anot için, sonra bantlı uç (katot) için deliğe dokun. Diyot akımı anottan katoda geçirir. Zener’i gerilim sabitlemek için ters bağla: bantlı uç + tarafa.'),ic:nx('Entegre ortadaki kanalın üstüne oturur. Sol ucunun geleceği sütundaki bir deliğe dokun. Çentik solda, 1. bacak sol altta. Besleme bacakları: 14 bacaklılarda 14 (VCC) ve 7 (GND), 74LS76’da 5 ve 13, 74LS47’de 16 ve 8, 555’te 8 ve 1. Op-amp’larda LM741: 7 (V+) ve 4 (V−), LM358: 8 (V+) ve 4 (GND).'),cap:nx('Kondansatörün iki bacağı için sırayla iki deliğe dokun.'),ind:nx('Bobinin iki bacağı için sırayla iki deliğe dokun.'),vdc:nx('İkinci güç kaynağı. Önce + ucu, sonra − ucu için deliğe dokun. Ana güç kaynağının AÇIK/KAPALI düğmesiyle birlikte çalışır.'),sig:nx('Sinüs, kare ya da üçgen dalga veren sinyal jeneratörü. Önce sinyal ucu (+), sonra toprak ucu (−) için deliğe dokun. Dalga şeklini, frekansı ve genliği parçaya dokunarak değiştirebilirsin.'),seg:nx('Display ortadaki kanalın üstüne oturur. Sol ucunun geleceği sütundaki bir deliğe dokun. Üst sıra: g, f, ortak anot (+), a, b. Alt sıra: e, d, ortak anot (+), c, nokta.'),ch1:nx('Osiloskobun CH1 ucunu takacağın deliğe dokun. Toprak ucu − raya bağlı sayılır.'),ch2:nx('Osiloskobun CH2 ucunu takacağın deliğe dokun. Toprak ucu − raya bağlı sayılır.'),sw:nx('Anahtarı takacağın deliğe dokun. 0 V ya da 5 V verir. Seç aracıyla üstüne dokununca 0 ile 1 arasında değişir.'),red:nx('Multimetrenin kırmızı ucunu takacağın deliğe dokun.'),black:nx('Multimetrenin siyah (COM) ucunu takacağın deliğe dokun.')};
+const HINTS={ldr:nx('LDR’nin iki bacağı için sırayla iki deliğe dokun, yönü fark etmez. Işığı ayarlamak için Seç aracıyla üstüne dokun, kaydırıcıyı çek.'),
+  buz:nx('Önce + bacak, sonra − bacak için deliğe dokun. Buzzer’a en az 3 V gelince öter.'),
+  mot:nx('Motorun iki kablosu için sırayla iki deliğe dokun. Uçları ters takarsan ters yöne döner.'),
+  rly:nx('Röle ortadaki kanalın üstüne oturur. Sol ucunun geleceği sütundaki bir deliğe dokun. Altta bobinin iki ucu, üstte NK, ORTAK ve NA uçları vardır.'),
+  fet:nx('Bir deliğe dokun: MOSFET’in orta bacağı oraya, iki yan bacağı sağına ve soluna takılır. 2N7000’de bacaklar soldan S G D, IRLZ44N’de G D S sırasındadır.'),bjt:nx('Bir deliğe dokun: transistörün orta bacağı (baz, B) oraya, iki yan bacağı sağına ve soluna takılır. BC547 ve BC557’de bacaklar soldan C B E, 2N2222’de E B C sırasındadır.'),pot:nx('Bir deliğe dokun: potansiyometrenin orta bacağı (sürgü) oraya, iki yan bacağı sağına ve soluna takılır. Ayarlamak için Seç aracıyla üstüne dokun, kaydırıcıyı çek.'),btn:nx('Butonun iki bacağı için sırayla iki deliğe dokun. Sonra Seç aracıyla butona dokununca basılı kalır, tekrar dokununca bırakılır.'),select:FINE?nx('Parçaya tıkla, değerleri görünür. Tutup sürükleyerek taşı. Birden fazla parça için Shift ile tıkla ya da boş yerden sürükleyip çerçeve çiz. Delete tuşu seçilenleri siler.'):nx('Parçaya dokun, değerleri görünür. Taşımak için yarım saniye basılı tut, sonra sürükle. Birden fazla parça seçmek için Çoklu seçim’i aç.'),wire:nx('Kablonun iki ucu için sırayla iki deliğe dokun.'),res:nx('Direncin iki bacağı için sırayla iki deliğe dokun.'),led:nx('Önce uzun bacak (+, anot), sonra kısa bacak (−, katot) için deliğe dokun.'),diode:nx('Önce anot için, sonra bantlı uç (katot) için deliğe dokun. Diyot akımı anottan katoda geçirir. Zener’i gerilim sabitlemek için ters bağla: bantlı uç + tarafa.'),ic:nx('Entegre ortadaki kanalın üstüne oturur. Sol ucunun geleceği sütundaki bir deliğe dokun. Çentik solda, 1. bacak sol altta. Besleme bacakları: 14 bacaklılarda 14 (VCC) ve 7 (GND), 74LS76’da 5 ve 13, 74LS47’de 16 ve 8, 555’te 8 ve 1. Op-amp’larda LM741: 7 (V+) ve 4 (V−), LM358: 8 (V+) ve 4 (GND).'),cap:nx('Kondansatörün iki bacağı için sırayla iki deliğe dokun.'),ind:nx('Bobinin iki bacağı için sırayla iki deliğe dokun.'),vdc:nx('İkinci güç kaynağı. Önce + ucu, sonra − ucu için deliğe dokun. Ana güç kaynağının AÇIK/KAPALI düğmesiyle birlikte çalışır.'),sig:nx('Sinüs, kare ya da üçgen dalga veren sinyal jeneratörü. Önce sinyal ucu (+), sonra toprak ucu (−) için deliğe dokun. Dalga şeklini, frekansı ve genliği parçaya dokunarak değiştirebilirsin.'),seg:nx('Display ortadaki kanalın üstüne oturur. Sol ucunun geleceği sütundaki bir deliğe dokun. Üst sıra: g, f, ortak anot (+), a, b. Alt sıra: e, d, ortak anot (+), c, nokta.'),ch1:nx('Osiloskobun CH1 ucunu takacağın deliğe dokun. Toprak ucu − raya bağlı sayılır.'),ch2:nx('Osiloskobun CH2 ucunu takacağın deliğe dokun. Toprak ucu − raya bağlı sayılır.'),sw:nx('Anahtarı takacağın deliğe dokun. 0 V ya da 5 V verir. Seç aracıyla üstüne dokununca 0 ile 1 arasında değişir.'),red:nx('Multimetrenin kırmızı ucunu takacağın deliğe dokun.'),black:nx('Multimetrenin siyah (COM) ucunu takacağın deliğe dokun.')};
 
 function setSel(ids){ui.ss=new Set(ids);ui.sel=ui.ss.size===1?[...ui.ss][0]:null}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),2200)}
-function save(){try{localStorage.setItem('sanal-deney-v1',JSON.stringify(S))}catch(e){}}
+function save(){if(OG.on)return;try{localStorage.setItem('sanal-deney-v1',JSON.stringify(S))}catch(e){}}
 
 function problems(r){
   const P=[],pr=S.protect,yan=pr?tx('yanacaktı'):tx('yandı');
@@ -1946,6 +2106,22 @@ function problems(r){
       else if(d.st<0)P.push({sev:'info',id:p.id,title:tx`${pname(p)} ters takılmış olabilir`,body:tx`Kollektör ile emiter yer değiştirmiş görünüyor. ${T.name}’de bacaklar soldan ${T.legs.split('').join(' ')} sırasındadır (düz yüz sana bakarken).`});
       continue;
     }
+    if(p.type==='fet'){
+      const T=fetOf(p),id=Math.abs(d.id||0),pw=Math.abs(d.p||0),gn=fetNode(p,'G');
+      if(Math.abs(d.vgs)>VGSMAX)P.push({sev:'burn',fatal:true,id:p.id,title:tx`${pname(p)} ${yan}`,body:tx`Gate ile source arasında ${fmtV(Math.abs(d.vgs))} var. Gate çok ince bir yalıtkandır, yaklaşık ${VGSMAX} V’un üstünde delinir. Gate’i en fazla 5–10 V ile sür.`,apply:()=>p.burnt=true});
+      else if(id>2*T.idmax||pw>1.5*T.pmax)P.push({sev:'burn',fatal:true,id:p.id,title:tx`${pname(p)} ${yan}`,body:tx`Drain’den ${fmtI(id)} geçiyor, ${fmtP(pw)} güç harcanıyor. ${T.name} en fazla ${fmtI(T.idmax)} ve ${t2(T.pmax)} W’a dayanır. Drain’e seri bir yük bağla.`,apply:()=>p.burnt=true});
+      else if(id>T.idmax||pw>T.pmax)P.push({sev:'warn',id:p.id,title:tx`${pname(p)} ısınıyor`,body:tx`${fmtI(id)} geçiyor ve ${fmtP(pw)} harcıyor; sınırlar ${fmtI(T.idmax)} ve ${t2(T.pmax)} W.`});
+      else if(S.supply.on&&gn>=2&&(netCount()[gn]||0)<=1)P.push({sev:'info',id:p.id,title:tx('MOSFET’in gate bacağı boşta'),body:tx('Boşta kalan gate gerçekte üzerindeki yükü tutar; MOSFET rastgele açılıp kapanabilir. Gate ile GND arasına 10 kΩ bağla.')});
+      else if(d.st===-1)P.push({sev:'info',id:p.id,title:tx`${pname(p)} ters takılmış olabilir`,body:tx`Akım içteki gövde diyodundan, source’tan drain’e geçiyor. ${T.name}’de bacaklar soldan ${T.legs.split('').join(' ')} sırasındadır; yük drain’e, source GND’ye bağlanır.`});
+      continue;
+    }
+    if(p.type==='rly'){
+      const v=Math.abs(d.v||0);
+      if(v>RLY.vmax)P.push({sev:'burn',fatal:true,id:p.id,title:tx`Röle ${yan}`,body:tx`Bobine ${fmtV(v)} geliyor. Bu röle 5 V’luktur, 12 V’un üstünde bobini yanar.`,apply:()=>p.burnt=true});
+      else if(v>RLY.vwarn)P.push({sev:'warn',id:p.id,title:tx('Röle bobini ısınıyor'),body:tx`Bobine ${fmtV(v)} geliyor. Bu röle 5 V’luktur, kaynağı 5 V’a indir.`});
+      else if(S.supply.on&&!d.on&&v>1)P.push({sev:'info',id:p.id,title:tx('Röle çekmiyor'),body:tx`Bobinde sadece ${fmtV(v)} var. Rölenin çekmesi için en az 3,5 V gerekir.`});
+      kickInfo(p,rlyNode(p,'B1'),rlyNode(p,'B2'),P);continue;
+    }
     if(p.type==='btn'){
       if(netOf(p.a.r,p.a.c)===netOf(p.b.r,p.b.c))P.push({sev:'info',title:tx('Buton devre dışı'),body:tx('İki bacağı aynı sıraya takılmış, bu yüzden butona basmak bir şey değiştirmez. Bacakları iki ayrı sıraya tak.'),id:p.id});
       else if(Math.abs(d.i)>BTNMAX)P.push({sev:'warn',id:p.id,title:tx('Butondan çok akım geçiyor'),body:tx`Butondan ${fmtI(d.i)} geçiyor. Breadboard butonları küçük akımlar için yapılır (genelde 50 mA). Devreye seri bir direnç ekle.`});
@@ -1956,6 +2132,21 @@ function problems(r){
     if(p.type==='res'){
       if(d.p>2*PMAX)P.push({sev:'burn',fatal:true,id:p.id,title:tx`${pname(p)} ${yan}`,body:tx`Üzerine ${fmtV(Math.abs(d.v))} düşüyor ve ${fmtP(d.p)} güç harcıyor. Bu direnç en fazla 0,25 W’a dayanır. Daha büyük bir direnç seç ya da gerilimi düşür.`,apply:()=>p.burnt=true});
       else if(d.p>PMAX)P.push({sev:'warn',id:p.id,title:tx`${pname(p)} ısınıyor`,body:tx`${fmtP(d.p)} harcıyor, sınırı 0,25 W. Uzun süre böyle kalırsa yanabilir.`});
+    }else if(p.type==='ldr'){
+      if(d.p>2*LDRP)P.push({sev:'burn',fatal:true,id:p.id,title:tx`LDR ${yan}`,body:tx`${fmtP(d.p)} güç harcıyor, LDR en fazla 0,1 W’a dayanır. Aydınlıkta direnci çok küçülür; LDR’ye seri bir direnç bağla (örneğin 1 kΩ).`,apply:()=>p.burnt=true});
+      else if(d.p>LDRP)P.push({sev:'warn',id:p.id,title:tx('LDR ısınıyor'),body:tx`${fmtP(d.p)} harcıyor, sınırı 0,1 W. Seri direnci büyüt.`});
+    }else if(p.type==='mot'){
+      const v=Math.max(Math.abs(d.v||0),Math.abs(d.vmax||0),Math.abs(d.vmin||0));
+      if(v>MOT.vmax)P.push({sev:'burn',fatal:true,id:p.id,title:tx`Motor ${yan}`,body:tx`Motora ${fmtV(v)} geliyor. Bu küçük motor 3–6 V ile çalışır, 12 V’un üstünde yanar.`,apply:()=>p.burnt=true});
+      else if(v>MOT.vwarn)P.push({sev:'warn',id:p.id,title:tx('Motor zorlanıyor'),body:tx`Motora ${fmtV(v)} geliyor. Bu küçük motor 3–6 V ile çalışır, gerilimi düşür.`});
+      else if(S.supply.on&&v>0.1&&v<MOT.vmin)P.push({sev:'info',id:p.id,title:tx('Motor dönmüyor'),body:tx`Motorda sadece ${fmtV(v)} var. Dönmeye başlaması için yaklaşık 1 V, iyi dönmesi için 3 V gerekir.`});
+      kickInfo(p,nodeA(p),nodeB(p),P);
+    }else if(p.type==='buz'){
+      const v=Math.max(d.v||0,d.vmax||0);
+      if(v>BUZ.vmax)P.push({sev:'burn',fatal:true,id:p.id,title:tx`Buzzer ${yan}`,body:tx`Buzzer’a ${fmtV(v)} geliyor. 5 V’luk buzzer 15 V’un üstünde yanar.`,apply:()=>p.burnt=true});
+      else if(v>BUZ.vwarn)P.push({sev:'warn',id:p.id,title:tx('Buzzer zorlanıyor'),body:tx`Buzzer’a ${fmtV(v)} geliyor. 5 V’luk buzzer en fazla 9 V ile kullanılmalı.`});
+      else if(-d.v>1)P.push({sev:'info',id:p.id,title:tx('Buzzer ters takılmış'),body:tx('Bu yüzden ötmüyor. Üzerinde + yazan bacak kaynağın + tarafına bakmalı.')});
+      else if(S.supply.on&&d.st===1&&!buzOn(d))P.push({sev:'info',id:p.id,title:tx('Buzzer ötmüyor'),body:tx`Buzzer’da sadece ${fmtV(d.v)} var, ötmesi için yaklaşık 3 V gerekir.`});
     }else if(p.type==='led'){
       const L=LEDS[p.color],sug=nextStd(Math.max(S.supply.v-L.vf,0.1)/0.015);
       if(d.i>LEDBURN)P.push({sev:'burn',fatal:true,id:p.id,title:tx`${pname(p)} ${yan}`,body:tx`Üzerinden ${fmtI(d.i)} akım geçiyor, LED’ler genelde en fazla 20 mA ister. LED’e seri bir direnç bağla, ${t2(S.supply.v)} V için yaklaşık ${fmtR(sug)} uygun olur.`,apply:()=>p.burnt=true});
@@ -1973,7 +2164,7 @@ function problems(r){
         if(vrev>D.piv)P.push({sev:'burn',fatal:true,id:p.id,title:tx`${pname(p)} ${yan}`,body:tx`Diyota ters yönde ${fmtV(vrev)} geliyor, ${tx(D.name)} en fazla ${D.piv} V ters gerilime dayanır.`,apply:()=>p.burnt=true});
         else if(d.i>2*D.imax)P.push({sev:'burn',fatal:true,id:p.id,title:tx`${pname(p)} ${yan}`,body:tx`Üzerinden ${fmtI(d.i)} geçiyor, ${tx(D.name)} en fazla ${fmtI(D.imax)} taşıyabilir. Devreye seri bir direnç ekle.`,apply:()=>p.burnt=true});
         else if(d.i>D.imax)P.push({sev:'warn',id:p.id,title:tx`${pname(p)} ısınıyor`,body:tx`${fmtI(d.i)} geçiyor, sınırı ${fmtI(D.imax)}. Seri direnci büyüt${p.model==='1n4148'?tx(' ya da daha güçlü 1N4001 kullan.'):'.'}`});
-        else if(!td&&-d.v>0.5)P.push({sev:'info',id:p.id,title:tx`${pname(p)} ters yönde bağlı`,body:tx('Diyot bu yönde akım geçirmez. İletmesi için bantlı ucu (katot) kaynağın − tarafına, diğer ucu (anot) + tarafına bakmalı.')});
+        else if(!td&&-d.v>0.5&&!kickDiode(p))P.push({sev:'info',id:p.id,title:tx`${pname(p)} ters yönde bağlı`,body:tx('Diyot bu yönde akım geçirmez. İletmesi için bantlı ucu (katot) kaynağın − tarafına, diğer ucu (anot) + tarafına bakmalı.')});
       }
     }else if(Math.abs(d.i)>2)P.push({sev:'warn',id:p.id,title:tx('Kablo ısınıyor'),body:tx`Kablodan ${fmtI(d.i)} geçiyor. Breadboard kabloları bu kadar akım için uygun değil.`});
   }
@@ -2011,6 +2202,16 @@ function problems(r){
   if(r.osc&&!isDynamic())P.push({sev:'warn',title:tx('Devre kararsız'),body:tx('Kapıların çıkışları sürekli değişiyor, devre bir sonuca oturmuyor. Bir geri besleme döngüsü salınım yapıyor olabilir.')});
   if(!m.fuse)P.push({sev:'info',title:tx('Multimetrenin sigortası atmış'),body:tx('mA kademesi çalışmıyor. Multimetre panelinden sigortayı değiştir.')});
   return P;
+}
+// bobinli yükü (motor, röle) transistör ya da MOSFET sürüyorsa yüke ters paralel bir diyot gerekir
+function kickDiode(p){ // motor, röle ya da bobinin uçlarına bilerek ters takılmış koruma diyodu mu?
+  const {N}=schNets(),x=N(nodeA(p)),y=N(nodeB(p)),par=(a,b)=>{a=N(a);b=N(b);return (a===x&&b===y)||(a===y&&b===x)};
+  return S.parts.some(q=>!q.burnt&&(((q.type==='mot'||q.type==='ind')&&par(nodeA(q),nodeB(q)))||(q.type==='rly'&&par(rlyNode(q,'B1'),rlyNode(q,'B2')))));
+}
+function kickInfo(p,a,b,P){
+  if(!S.supply.on)return;const {N}=schNets(),x=N(a),y=N(b),sw=S.parts.some(q=>!q.burnt&&((q.type==='bjt'&&['C','E'].some(k=>[x,y].includes(N(bjtNode(q,k)))&&N(bjtNode(q,k))>1))||(q.type==='fet'&&['D','S'].some(k=>[x,y].includes(N(fetNode(q,k)))&&N(fetNode(q,k))>1))));
+  if(!sw||S.parts.some(q=>q.type==='diode'&&!q.burnt&&[N(nodeA(q)),N(nodeB(q))].every(n=>n===x||n===y)))return;
+  P.push({sev:'info',id:p.id,title:tx`${pname(p)} için koruma diyodu yok`,body:tx('Motor ve röle bobini kapatıldığı anda ters yönde yüksek gerilim üretir ve onu süren transistörü bozabilir. Uçlarına ters yönde bir 1N4001 bağla: bantlı uç + tarafa.')});
 }
 function netCount(){const n={};for(const p of S.parts)for(const q of pinsOf(p)){const k=netOf(q.r,q.c);n[k]=(n[k]||0)+1}return n}
 function segProblems(p,d,P,yan){
@@ -2076,7 +2277,7 @@ function shortPath(r,fatal){
   for(const p of S.parts)if(p.type==='vdc'&&r.parts[p.id])ref=Math.max(ref,Math.abs(r.parts[p.id].i));
   const meter=sh.some(p=>p.meter);if(meter)ref=Math.max(ref,Math.abs(r.meter.i||0));
   if(ref<=0)return null;
-  const ids=S.parts.filter(p=>!['ic','seg','sw'].includes(p.type)&&r.parts[p.id]&&Math.abs(r.parts[p.id].i)>=0.3*ref).map(p=>p.id);
+  const ids=S.parts.filter(p=>!['ic','seg','sw','rly'].includes(p.type)&&r.parts[p.id]&&Math.abs(r.parts[p.id].i)>=0.3*ref).map(p=>p.id);
   return {ids,probes:meter?['red','black']:[]};
 }
 const OKMSG={sev:'ok',title:nx('Devre sorunsuz çalışıyor'),body:nx('Parçalara dokunarak gerilim ve akım değerlerini görebilirsin.')};
@@ -2107,13 +2308,14 @@ function probeFeedback(){
 const H={past:[],future:[],cur:null};
 function snap(){return JSON.stringify({parts:S.parts.map(({st,...p})=>p),meter:{red:S.meter.red,black:S.meter.black},scope:{ch1:S.scope.ch1,ch2:S.scope.ch2},cols:S.cols})}
 function record(){
+  if(OG.on)return;
   const s=snap();if(s===H.cur)return;
   if(H.cur!==null){H.past.push(H.cur);if(H.past.length>100)H.past.shift();H.future.length=0}
   H.cur=s;
 }
 function restore(s){
   const o=JSON.parse(s),old=new Map(S.parts.map(p=>[p.id,p]));
-  S.parts=o.parts.map(p=>{const q=old.get(p.id);if(q&&q.st&&p.type==='ic'&&q.chip===p.chip)p.st=q.st;return p});
+  S.parts=o.parts.map(p=>{const q=old.get(p.id);if(q&&q.st&&((p.type==='ic'&&q.chip===p.chip)||(p.type==='rly'&&q.type==='rly')))p.st=q.st;return p});
   S.meter.red=o.meter.red;S.meter.black=o.meter.black;S.scope.ch1=o.scope.ch1;S.scope.ch2=o.scope.ch2;
   S.cols=o.cols;setCols(o.cols);S.nid=Math.max(S.nid,...S.parts.map(p=>p.id+1));
   H.cur=s;ui.pending=null;ui.strip=null;setSel([...ui.ss].filter(id=>S.parts.some(p=>p.id===id)));commit();
@@ -2138,7 +2340,7 @@ function computeTruth(){
     let r;try{r=simulate(T)}catch(e){r=null}
     rows.push([bits,leds.map(p=>{const d=r&&r.parts[p.id];return d?(d.on||d.i>2e-4?1:0):'?'})]);
   }
-  const seq=S.parts.some(p=>p.type==='ic'&&!['gates','dec','opamp'].includes(ICS[p.chip].kind));
+  const seq=S.parts.some(p=>p.type==='ic'&&!['gates','dec','comb','opamp'].includes(ICS[p.chip].kind));
   const auto=inN.some(x=>/^G\d/.test(x))||outN.some(x=>/^Ç\d/.test(x));
   return {inN,outN,rows,seq,auto};
 }
@@ -2168,7 +2370,8 @@ function schNets(){
     if(p.type==='ic'){for(let k=1;k<=ICS[p.chip].n;k++)add(icNode(p,k))}
     else if(p.type==='seg')SEGS.concat(['com','com2']).forEach(s=>add(segNode(p,s)));
     else if(p.type==='sw')add(nodeA(p));
-    else if(p.type==='pot'||p.type==='bjt'){add(legNode(p,0));add(legNode(p,1));add(legNode(p,2))}
+    else if(p.type==='rly')Object.keys(RLY.pins).forEach(k=>add(rlyNode(p,k)));
+    else if(THREE.includes(p.type)){add(legNode(p,0));add(legNode(p,1));add(legNode(p,2))}
     else{add(nodeA(p));add(nodeB(p))}}
   return {N:f,use,VCC:f(1),GND:f(0)};
 }
@@ -2185,6 +2388,11 @@ function schSym(p,x,yc,flip){
   else if(t==='btn'){const dx=p.on?2:9;
     g=`<path d="M${x} ${yc-25}V${yc-9}M${x} ${yc+9}V${yc+25}" ${sw}/><circle cx="${x}" cy="${yc-7}" r="2.4" fill="#fff" stroke="${k}" stroke-width="1.4"/><circle cx="${x}" cy="${yc+7}" r="2.4" fill="#fff" stroke="${k}" stroke-width="1.4"/><path d="M${x+dx} ${yc-12}V${yc+12}M${x+dx} ${yc}H${x+dx+9}M${x+dx+9} ${yc-5}V${yc+5}" ${sw}/>`}
   else if(t==='res'){let d=`M${x} ${yc-25}V${yc-18}`;for(let i=0;i<6;i++)d+=`L${x+(i%2?-6:6)} ${yc-18+3+i*6}`;d+=`L${x} ${yc+18}V${yc+25}`;g=`<path d="${d}" ${sw} stroke-linejoin="round"/>`}
+  else if(t==='ldr'){g=`<path d="M${x} ${yc-25}V${yc-16}M${x} ${yc+16}V${yc+25}" ${sw}/><rect x="${x-7}" y="${yc-16}" width="14" height="32" fill="#fff" stroke="${k}" stroke-width="1.6"/>`+[0,9].map(o=>`<path d="M${x-26} ${yc-14+o}L${x-12} ${yc-4+o}M${x-12} ${yc-4+o}l-6 -.8M${x-12} ${yc-4+o}l-2.6 -5.4" stroke="${k}" stroke-width="1.3" fill="none"/>`).join('')}
+  else if(t==='rcoil')g=`<path d="M${x} ${yc-25}V${yc-10}M${x} ${yc+10}V${yc+25}" ${sw}/><rect x="${x-16}" y="${yc-10}" width="32" height="20" fill="#fff" stroke="${k}" stroke-width="1.6"/><path d="M${x-8} ${yc+10}L${x+8} ${yc-10}" ${sw}/>`;
+  else if(t==='rkon')g=`<path d="M${x} ${yc-25}V${yc-11}M${x} ${yc+11}V${yc+25}" ${sw}/><circle cx="${x}" cy="${yc-9}" r="2.4" fill="#fff" stroke="${k}" stroke-width="1.4"/><circle cx="${x}" cy="${yc+9}" r="2.4" fill="#fff" stroke="${k}" stroke-width="1.4"/><path d="M${x} ${yc+7}L${x+(p.on?0:12)} ${yc-(p.on?7:8)}" ${sw}/>`;
+  else if(t==='mot')g=`<path d="M${x} ${yc-25}V${yc-15}M${x} ${yc+15}V${yc+25}" ${sw}/><circle cx="${x}" cy="${yc}" r="15" fill="#fff" stroke="${k}" stroke-width="1.6"/>`+schTxt(x,yc+6,'M',{fs:16,fw:700,a:'middle'});
+  else if(t==='buz'){const s=flip?-1:1;g=`<path d="M${x} ${yc-25}V${yc-8}M${x} ${yc+8}V${yc+25}" ${sw}/><path d="M${x-3} ${yc-14}V${yc+14}A14 14 0 0 0 ${x-3} ${yc-14}Z" fill="#fff" stroke="${k}" stroke-width="1.6"/><path d="M${x} ${yc-8}H${x-3}M${x} ${yc+8}H${x-3}" ${sw}/>`+schTxt(x-10,yc-15*s+4,'+',{fs:12,fw:700,a:'middle'})}
   else if(t==='led'){const s=flip?-1:1,ty=yc-8*s,by=yc+8*s;
     g=`<path d="M${x} ${yc-25}V${yc+25}" ${sw}/><path d="M${x-9} ${ty}H${x+9}L${x} ${by}Z" fill="#fff" stroke="${k}" stroke-width="1.6"/><path d="M${x-9} ${by}H${x+9}" ${sw}/>`+
       [0,8].map(o=>`<path d="M${x+11} ${yc-4+o}l9 -7m-4 0h4v4" stroke="${k}" stroke-width="1.3" fill="none"/>`).join('')}
@@ -2201,6 +2409,8 @@ function schSym(p,x,yc,flip){
 function schLabel(p,nm){
   if(p.type==='psu')return ['V',t2(S.supply.v)+' V'];
   const n=nm[p.id]||'';
+  if(p.type==='ldr')return [n,fmtR(+ldrR(p).toPrecision(2))];if(p.type==='mot'||p.type==='buz')return [n,''];
+  if(p.type==='rcoil')return [n,tx('bobin')];if(p.type==='rkon')return [n+' '+p.k,p.on?tx('kapalı'):tx('açık')];
   if(p.type==='res')return [n,fmtR(p.value)];if(p.type==='cap')return [n,fmtC(p.value)];if(p.type==='ind')return [n,fmtL(p.value)];
   if(p.type==='vdc')return [n,t2(p.value)+' V'];if(p.type==='sig')return ['Vs',(waveOf(p)!=='sine'?tx(WAVES[waveOf(p)]).toLowerCase()+', ':'')+t2(p.amp)+' V, '+fmtF(p.freq)];
   if(p.type==='led')return [n.replace(/ \(.*\)$/,''),tx(LEDS[p.color].name)+(p.label?' ('+p.label+')':'')];
@@ -2277,11 +2487,13 @@ function schBook(){
   for(const p of S.parts){
     if(p.type==='wire')continue;
     if(p.type==='pot'){devs.push({p,kind:'pot',pins:{'1':N(nodeA(p)),'2':N(potNode(p)),'3':N(nodeB(p))},name:nm[p.id],val:fmtR(p.value)});continue}
+    if(p.type==='fet'){devs.push({p,kind:'bjt',pins:{B:N(fetNode(p,'G')),C:N(fetNode(p,'D')),E:N(fetNode(p,'S'))},name:nm[p.id],val:fetOf(p).name});continue}
     if(p.type==='bjt'){const T=bjtOf(p);devs.push({p,kind:'bjt',pnp:T.pnp,pins:{B:N(bjtNode(p,'B')),C:N(bjtNode(p,'C')),E:N(bjtNode(p,'E'))},name:nm[p.id],val:T.name});continue}
     if(p.type==='ic'){const C=ICS[p.chip];un++;const vp=N(icNode(p,C.vcc)),vn=N(icNode(p,C.gnd));[vp,vn].forEach(n=>pw.set(n,(pw.get(n)||0)+1));let first=true;
       C.amps.forEach((a,i)=>{const pins={'IN−':N(icNode(p,a.inn)),'IN+':N(icNode(p,a.inp)),'OUT':N(icNode(p,a.out))};
         if((use[pins.OUT]||0)<2&&pins.OUT!==GND&&pins.OUT!==VCC)return;
         devs.push({p,kind:'opamp',pins,name:'U'+un+(C.amps.length>1?String.fromCharCode(65+i):''),val:C.name,vp,vn,note:first});first=false});continue}
+    if(p.type==='rly'){rlyEls(p,N,use).forEach(e=>els.push(e));continue}
     els.push({p,a:N(nodeA(p)),b:N(nodeB(p))});
   }
   // yalnız op-amp'in eksi beslemesini veren DC kaynaklar şemaya çizilmez, op-amp'in yanına not düşülür
@@ -2397,7 +2609,7 @@ function schBook(){
   for(const b of rr){topY=Math.min(topY,-bkSize(b)[0]/2-0.3);botY=Math.max(botY,bkSize(b)[0]/2+0.3)}
   // çizim
   for(const d of devs){const cx=X(d.cx),cy=X(d.cy);
-    const sp=d.kind==='opamp'?{type:'opamp'}:d.kind==='bjt'?{type:'bjt',model:d.p.model}:{type:'pot'};
+    const sp=d.kind==='opamp'?{type:'opamp'}:d.kind==='bjt'?{type:d.p.type,model:d.p.model}:{type:'pot'};
     const sym=d.kind==='opamp'?`<path d="M${-0.45*G} ${-0.9*G}L${0.7*G} 0L${-0.45*G} ${0.9*G}Z" fill="#fff" stroke="${SCH.ink}" stroke-width="1.6"/>`+schLine([[-G,-G/2],[-0.45*G,-G/2]])+schLine([[-G,G/2],[-0.45*G,G/2]])+schLine([[0.7*G,0],[G,0]]):edMultiSym(sp,G);
     c.g.push(`<g transform="translate(${cx} ${cy})${d.pnp?' scale(1 -1)':''}">${sym}</g>`);c.bb(cx-G,cy-G);c.bb(cx+G,cy+G);
     pinPts.filter(q=>q.d===d).forEach(q=>c.pt(X(q.pt[0]),X(q.pt[1])));
@@ -2445,6 +2657,13 @@ function schematic(){
   return schLadder();
 }
 
+// röle şemada üç ayrı simgeyle gösterilir: bobin, NK kontağı, NA kontağı (boştaki uçlar çizilmez)
+function rlyEls(p,N,use){
+  const on=rlyOn(p),n=k=>N(rlyNode(p,k)),L=[];
+  if(use[n('B1')]>1||use[n('B2')]>1)L.push({p:{type:'rcoil',id:p.id},a:n('B1'),b:n('B2')});
+  for(const k of ['NK','NA'])if(use[n(k)]>1)L.push({p:{type:'rkon',id:p.id,k,on:(k==='NA')===on},a:n('COM'),b:n(k)});
+  return L;
+}
 function schLadder(){
   const {N,use,VCC,GND}=schNets(),nm=partNames();
   const items=[];
@@ -2454,6 +2673,8 @@ function schLadder(){
     if(p.type==='wire'||p.type==='sw')continue;
     if(p.type==='pot'){const [r1,r2]=potR(p),w=N(potNode(p));
       items.push({p:{type:'potseg',id:p.id,seg:'1–2',value:r1},a:N(nodeA(p)),b:w},{p:{type:'potseg',id:p.id,seg:'2–3',value:r2},a:w,b:N(nodeB(p))});continue}
+    if(p.type==='fet'){blocks.push({p,pins:['D','G','S'].map(k=>({k,lab:k,n:N(fetNode(p,k))})),name:fetOf(p).name});continue}
+    if(p.type==='rly'){rlyEls(p,N,use).forEach(e=>items.push(e));continue}
     if(p.type==='bjt'){const T=bjtOf(p);blocks.push({p,pins:['C','B','E'].map(k=>({k,lab:k,n:N(bjtNode(p,k))})),name:T.name+(T.pnp?' PNP':' NPN')});continue}
     if(p.type==='ic'||p.type==='seg'){
       const pins=p.type==='ic'?Array.from({length:ICS[p.chip].n},(_,i)=>({k:i+1,lab:String(i+1),n:N(icNode(p,i+1))})):['a','b','c','d','e','f','g','dp','com'].map(s=>({k:s,lab:s==='com'?'+':s,n:N(segNode(p,s))}));
@@ -2527,16 +2748,16 @@ function schLogic(){
       els.push({kind:'box',title:C.name,ins:[['S1',f.s1],['S2',f.s2],['S3',f.s3],['CK',f.ck],['R1',f.r1],['R2',f.r2],['R3',f.r3],['PR',f.pr],['CLR',f.clr]].map(([l,k])=>({n:pn(k),pin:k,lab:l})),outs:[['Q',f.q],['Q′',f.qn]].map(([l,k])=>({n:pn(k),pin:k,lab:l})),w:70,h:9*18+14})});
     else if(C.kind==='dff')C.ffs.forEach((f,i)=>{if(!(use[pn(f.q)]>1||use[pn(f.qn)]>1||use[pn(f.ck)]>1))return;
       els.push({kind:'box',title:C.name,ins:[['D',f.d],['CK',f.ck],['PR',f.pr],['CLR',f.clr]].map(([l,k])=>({n:pn(k),pin:k,lab:l})),outs:[['Q',f.q],['Q′',f.qn]].map(([l,k])=>({n:pn(k),pin:k,lab:l})),w:70,h:4*18+14})});
-    else if(C.kind==='comb'){const ins=Object.entries(C.ins),outs=Object.entries(C.outs);
-      els.push({kind:'box',title:C.name,ins:ins.map(([l,k])=>({n:pn(k),pin:k,lab:l})),outs:outs.map(([l,k])=>({n:pn(k),pin:k,lab:l==='W'?'Y′':l})),w:70,h:Math.max(ins.length,outs.length)*16+14})}
+    else if(C.kind==='comb'||C.kind==='seq'){const ins=Object.entries(C.ins),outs=Object.entries(C.outs);
+      els.push({kind:'box',title:C.name,ins:ins.map(([l,k])=>({n:pn(k),pin:k,lab:pinLab(C,l)})),outs:outs.map(([l,k])=>({n:pn(k),pin:k,lab:l==='W'?'Y′':l})),w:70,h:Math.max(ins.length,outs.length)*16+14})}
     else if(C.kind==='dec'){const I=C.ins;els.push({kind:'box',title:C.name,ins:[['A',I.A],['B',I.B],['C',I.C],['D',I.D]].map(([l,k])=>({n:pn(k),pin:k,lab:l})),outs:Object.entries(C.segs).map(([l,k])=>({n:pn(k),pin:k,lab:l})),w:70,h:7*16+14})}
-    else els.push({kind:'box',title:'NE555',sub:tx('kare dalga'),ins:[],outs:[{n:pn(3),pin:3,lab:'OUT'}],w:70,h:44});
+    else els.push({kind:'box',title:'NE555',sub:tx('kare dalga'),ins:[],outs:[{n:pn(3),pin:3,lab:'OUT'}],w:104,h:44});
   }
   els.forEach(e=>e.outs.forEach((o,i)=>{if(!drv[o.n])drv[o.n]={e,i}}));
   // dirençle bağlanmış bir uç: sürücüye kadar takip et (LED'in önündeki seri direnç gibi)
   const resolve=n=>{if(drv[n]||n===VCC||n===GND)return n;for(const p of S.parts)if(p.type==='res'){const a=N(nodeA(p)),b=N(nodeB(p));const m=a===n?b:b===n?a:null;if(m!==null&&(drv[m]||m===VCC))return m}return n};
   for(const p of S.parts){
-    if(p.type==='led'){let a=N(nodeA(p)),c=N(nodeB(p));const src=resolve(a)!==a||drv[a]?a:c;els.push({kind:'led',label:p.label||nm[p.id],ins:[{n:resolve(src)}],outs:[],w:40,h:52})}
+    if(p.type==='led'){let a=N(nodeA(p)),c=N(nodeB(p));const src=resolve(a)!==a||drv[a]?a:c;els.push({kind:'led',label:p.label||nm[p.id],ins:[{n:resolve(src)}],outs:[],w:40,h:66})}
     if(p.type==='seg')els.push({kind:'box',title:'7 segment',sub:'display',ins:['a','b','c','d','e','f','g'].map(s=>({n:resolve(N(segNode(p,s))),lab:s})),outs:[],w:70,h:7*16+14});
   }
   els.forEach(e=>e.ins.forEach(q=>{if(q.n!==undefined&&e.kind!=='led'&&e.title==='7 segment')return}));
@@ -2581,7 +2802,7 @@ function schLogic(){
     }
     else if(e.kind==='box'){
       draw.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" stroke="${k}" stroke-width="1.6"/>`,schTxt(x+w/2,y-6,e.title,{fw:700,a:'middle',fs:11}));
-      if(e.sub)draw.push(schTxt(x+w/2,y+h/2+4,e.sub,{fs:10,a:'middle',c:'#555'}));
+      if(e.sub)draw.push(schTxt(e.outs.length?x+6:x+w/2,y+h/2+4,e.sub,{fs:10,a:e.outs.length?'start':'middle',c:'#555'}));
       e.ins.forEach((q,i)=>draw.push(schTxt(x+4,pinY(e,e.ins,i)+4,q.lab,{fs:10})));
       e.outs.forEach((q,i)=>draw.push(schTxt(x+w-4,pinY(e,e.outs,i)+4,q.lab,{fs:10,a:'end'})));
     }
@@ -2636,12 +2857,12 @@ function showSchematic(){
 // Masadaki devreden malzeme listesi, ölçüm tablosu, doğruluk tablosu ve devre resmi çıkarır.
 // Kullanıcı deneyin adını, tarihi ve yorumunu kendisi yazar; "Raporu kopyala" Word'e yapıştırılabilir biçimde kopyalar.
 function partNames(){
-  const cnt={},pre={res:'R',led:'LED',cap:'C',ind:'L',vdc:'V',sig:tx('Sinyal jeneratörü'),sw:tx('Anahtar'),seg:tx('Display'),pot:'P',btn:tx('Buton'),bjt:'Q'},nm={};
+  const cnt={},pre={res:'R',led:'LED',cap:'C',ind:'L',vdc:'V',sig:tx('Sinyal jeneratörü'),sw:tx('Anahtar'),seg:tx('Display'),pot:'P',btn:tx('Buton'),bjt:'Q',fet:'Q',ldr:'LDR',mot:'M',buz:tx('Buzzer'),rly:tx('Röle')},nm={};
   for(const p of S.parts){
     if(p.type==='wire')continue;
     const k=p.type==='ic'?ICS[p.chip].name:p.type==='diode'?(isZener(p)?'DZ':'D'):pre[p.type];cnt[k]=(cnt[k]||0)+1;nm[p.id]=[k,cnt[k]];
   }
-  const out={};for(const [id,[k,i]] of Object.entries(nm)){const single=cnt[k]===1&&!['R','C','L','V','LED','D','DZ','P','Q'].includes(k);out[id]=single?k:k+i}
+  const out={};for(const [id,[k,i]] of Object.entries(nm)){const single=cnt[k]===1&&!['R','C','L','V','LED','D','DZ','P','Q','M'].includes(k);out[id]=single?k:k+i}
   for(const p of S.parts)if(p.type==='sw'&&p.label)out[p.id]=tx`${p.label} anahtarı`;else if(p.type==='led'&&p.label)out[p.id]+=' ('+p.label+')';
   return out;
 }
@@ -2654,6 +2875,7 @@ function reportHtml(){
     else if(p.type==='cap')add(tx`Kondansatör, ${fmtC(p.value)}`);else if(p.type==='ind')add(tx`Bobin, ${fmtL(p.value)}`);
     else if(p.type==='vdc')add(tx`DC kaynak, ${t2(p.value)} V`);else if(p.type==='sig')add(tx`Sinyal jeneratörü (${tx(WAVES[waveOf(p)]).toLowerCase()} dalga)`);
     else if(p.type==='ic')add(tx`${ICS[p.chip].name} entegre (${tx(ICS[p.chip].desc)})`);else if(p.type==='seg')add(tx('7 segment display (ortak anot)'));
+    else if(p.type==='ldr')add(tx('Işık sensörü (LDR)'));else if(p.type==='mot')add(tx('DC motor (3–6 V)'));else if(p.type==='buz')add(tx('Aktif buzzer (5 V)'));else if(p.type==='rly')add(tx('Röle (5 V)'));else if(p.type==='fet')add(tx`${fetOf(p).name} MOSFET (N kanal)`);
     else if(p.type==='sw')add(tx('Giriş anahtarı'));else if(p.type==='pot')add(tx`Potansiyometre, ${fmtR(p.value)}`);else if(p.type==='bjt')add(tx`${bjtOf(p).name} transistör (${bjtOf(p).pnp?'PNP':'NPN'})`);else if(p.type==='btn')add(tx('Buton (basınca bağlanan)'));else add(tx('Bağlantı kablosu'));
   }
   add(tx('Ayarlı güç kaynağı'));if(S.meter.red||S.meter.black)add(tx('Multimetre'));if(S.scope.ch1||S.scope.ch2)add(tx('Osiloskop'));add(tx('Breadboard'));
@@ -2670,13 +2892,18 @@ function reportHtml(){
     else if(p.type==='diode'){const st=p.burnt?tx('Yanmış'):d.st===1?tx('İletimde'):d.st===-1?tx('Zener bölgesinde'):tx('Kesimde');rows.push([nm[p.id],tx(dioOf(p).name),fmtV(d.v||0),fmtI(d.i||0),st])}
     else if(p.type==='pot')rows.push([nm[p.id],tx`${fmtR(p.value)}, sürgü %${Math.round(potPos(p)*100)}`,fmtV(V(d))+' (1–3), '+fmtV(Math.abs(d.v23||0))+' (2–3)',fmtI(Math.max(Math.abs(d.i12||0),Math.abs(d.i23||0))),p.burnt?tx('Yanmış'):ac?'–':fmtP(d.p)]);
     else if(p.type==='bjt')rows.push([nm[p.id],bjtOf(p).name,'VCE '+fmtV(Math.abs(d.vce||0))+', VBE '+fmtV(Math.abs(d.vbe||0)),'IC '+fmtI(Math.abs(d.ic||0))+', IB '+fmtI(Math.abs(d.ib||0)),p.burnt?tx('Yanmış'):bjtState(d.st)]);
+    else if(p.type==='ldr')rows.push([nm[p.id],tx`${fmtR(+ldrR(p).toPrecision(2))}, ışık %${Math.round(potPos(p)*100)}`,fmtV(V(d)),fmtI(I(d)),p.burnt?tx('Yanmış'):ac?'–':fmtP(d.p)]);
+    else if(p.type==='mot')rows.push([nm[p.id],tx('DC motor'),fmtV(V(d)),fmtI(I(d)),p.burnt?tx('Yanmış'):motSpd(d)?tx('Dönüyor'):tx('Duruyor')]);
+    else if(p.type==='buz')rows.push([nm[p.id],tx('Buzzer'),fmtV(d.v||0),fmtI(d.i||0),p.burnt?tx('Yanmış'):buzOn(d)?tx('Ötüyor'):tx('Sessiz')]);
+    else if(p.type==='rly')rows.push([nm[p.id],'5 V',fmtV(Math.abs(d.v||0)),fmtI(Math.abs(d.i||0)),p.burnt?tx('Yanmış'):d.on?tx('Çekili (ORTAK–NA)'):tx('Bırakmış (ORTAK–NK)')]);
+    else if(p.type==='fet')rows.push([nm[p.id],fetOf(p).name,'VDS '+fmtV(d.vds||0)+', VGS '+fmtV(d.vgs||0),'ID '+fmtI(d.id||0),p.burnt?tx('Yanmış'):fetState(d.st)]);
     else if(p.type==='btn')rows.push([nm[p.id],tx('Buton'),fmtV(V(d)),fmtI(I(d)),p.on?tx('Basılı'):tx('Bırakılmış')]);
     else if(p.type==='cap')rows.push([nm[p.id],fmtC(p.value),fmtV(V(d)),ac?fmtI(I(d)):'–','–']);
     else if(p.type==='ind')rows.push([nm[p.id],fmtL(p.value),ac?fmtV(V(d)):'–',fmtI(I(d)),'–']);
     else if(p.type==='vdc')rows.push([nm[p.id],t2(p.value)+' V',on?t2(p.value)+' V':tx('kapalı'),fmtI(d.i||0),'–']);
     else if(p.type==='ic')rows.push([nm[p.id],tx('Besleme'),fmtV(d.vcc||0),'–',p.burnt?tx('Yanmış'):d.powered?tx('Çalışıyor'):tx('Beslenmiyor')]);
   }
-  const lastCol=S.parts.some(p=>p.type==='led'||p.type==='ic'||p.type==='diode'||p.type==='btn'||p.type==='bjt')?(S.parts.some(p=>p.type==='res')?tx('Güç / durum'):tx('Durum')):tx('Güç');
+  const lastCol=S.parts.some(p=>p.type==='led'||p.type==='ic'||p.type==='diode'||p.type==='btn'||['bjt','fet','mot','buz','rly'].includes(p.type))?(S.parts.some(p=>p.type==='res')?tx('Güç / durum'):tx('Durum')):tx('Güç');
   const measT=rows.length?tx`<table><thead><tr><th>Parça</th><th>Değer</th><th>${ac?tx('Gerilim (etkin)'):tx('Gerilim')}</th><th>${ac?tx('Akım (etkin)'):tx('Akım')}</th><th>${lastCol}</th></tr></thead><tbody>${rows.map(x=>`<tr>${x.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:tx('<p>Ölçülecek parça yok.</p>');
   // aletler
   const inst=[tx`Güç kaynağı ${t2(S.supply.v)} V gerilime ve ${fmtI(S.supply.ilim)} akım sınırına ayarlandı. ${on?tx`Devre kaynaktan ${fmtI(r.isup)} akım çekti.`:tx('Ölçüm sırasında kaynağın çıkışı kapalıydı.')}`];
@@ -2742,18 +2969,18 @@ function onHole(r,c){
   const t=ui.tool;
   if(PROBES[t]){setProbe(t,{r,c});openFold(t==='ch1'||t==='ch2'?'foldScope':'foldDmm');commit();return}
   if(t==='select'){if(!ui.multi)setSel([]);ui.strip=netOf(r,c);render();return}
-  if(t==='ic'||t==='seg'){
+  if(MID.includes(t)){
     const w=t==='ic'?ICS[ui.chip].n/2:5;
     if(c+w-1>COLS-1){toast(tx('Buraya sığmıyor, biraz daha sola yerleştir'));return}
-    const p=t==='ic'?{id:S.nid++,type:'ic',chip:ui.chip,a:{r:6,c},b:{r:6,c}}:{id:S.nid++,type:'seg',a:{r:6,c},b:{r:6,c}};
+    const p=t==='ic'?{id:S.nid++,type:'ic',chip:ui.chip,a:{r:6,c},b:{r:6,c}}:{id:S.nid++,type:t,a:{r:6,c},b:{r:6,c}};
     if(holesOf(p).some(q=>occupied(q.r,q.c))){S.nid--;toast(tx('Bacakların geleceği delikler dolu'));return}
     S.parts.push(p);commit();return;
   }
   if(occupied(r,c)){toast(tx('Bu delik dolu, başka bir delik seç'));return}
   if(t==='sw'){S.parts.push({id:S.nid++,type:'sw',a:{r,c},b:{r,c},on:false});commit();return}
-  if(t==='pot'||t==='bjt'){
-    if(r<2||r>11){toast(tx`${t==='pot'?tx('Potansiyometreyi'):tx('Transistörü')} raylara değil, a–j sıralarından birine tak`);return}
-    const c0=Math.max(0,Math.min(COLS-3,c-1)),p=t==='pot'?{id:S.nid++,type:'pot',a:{r,c:c0},b:{r,c:c0+2},value:ui.potVal,pos:0.5}:{id:S.nid++,type:'bjt',a:{r,c:c0},b:{r,c:c0+2},model:ui.bjtModel};
+  if(THREE.includes(t)){
+    if(r<2||r>11){toast(tx`${t==='pot'?tx('Potansiyometreyi'):t==='fet'?tx('MOSFET’i'):tx('Transistörü')} raylara değil, a–j sıralarından birine tak`);return}
+    const c0=Math.max(0,Math.min(COLS-3,c-1)),p=t==='pot'?{id:S.nid++,type:'pot',a:{r,c:c0},b:{r,c:c0+2},value:ui.potVal,pos:0.5}:{id:S.nid++,type:t,a:{r,c:c0},b:{r,c:c0+2},model:t==='fet'?ui.fetModel:ui.bjtModel};
     if(holesOf(p).some(q=>occupied(q.r,q.c))){S.nid--;toast(tx('Bacakların geleceği delikler dolu'));return}
     ui.pending=null;S.parts.push(p);commit();return;
   }
@@ -2762,13 +2989,14 @@ function onHole(r,c){
   const p=Object.assign({id:S.nid++},newPart(t,ui.pending,{r,c}));
   S.parts.push(p);ui.pending=null;ui.strip=null;ui.hover=null;commit();
 }
-const TWOLEG=['wire','res','led','diode','cap','ind','vdc','sig','btn'];
+const TWOLEG=['wire','res','ldr','mot','buz','led','diode','cap','ind','vdc','sig','btn'];
 function newPart(t,a,b){
   const p={type:t,a,b};
   if(t==='res')p.value=ui.resVal;
   if(t==='led')p.color=ui.ledColor;
   if(t==='diode')p.model=ui.dioModel;
   if(t==='btn')p.on=false;
+  if(t==='ldr')p.pos=0.5;
   if(t==='cap')p.value=ui.capVal;
   if(t==='ind')p.value=ui.indVal;
   if(t==='vdc')p.value=ui.vdcVal;
@@ -2805,7 +3033,7 @@ function outLevels(p,C){
   initSt(p);const st=p.st;
   if(C.kind==='gates')return C.gates.map((g,gi)=>({k:g[g.length-1],level:st.out[gi]}));
   if(C.kind==='jk'||C.kind==='dff'||C.kind==='rs')return C.ffs.flatMap((f,i)=>[{k:f.q,level:st.ff[i].q},{k:f.qn,level:st.ff[i].both||!st.ff[i].q}]);
-  if(C.kind==='comb')return Object.entries(C.outs).map(([n,k])=>({k,level:!!st.out[n]}));
+  if(C.kind==='comb'||C.kind==='seq')return Object.entries(C.outs).map(([n,k])=>({k,level:!!st.out[n]}));
   if(C.kind==='555')return [{k:3,level:st.q}];
   return [];
 }
@@ -2882,7 +3110,41 @@ function drawBjt(p){
   if(p.burnt)g+=`<g class="smoke" transform="translate(${xm} ${y-20})"><circle r="4"/><circle r="4"/><circle r="4"/></g>`;
   return g+`<rect class="hitf" data-id="${p.id}" x="${x1-10}" y="${y-28}" width="${x2-x1+20}" height="34"/></g>`;
 }
+// MOSFET: 2N7000 küçük siyah gövde, IRLZ44N metal sırtlı büyük gövde
+function drawFet(p){
+  const T=fetOf(p),y=hy(p.a.r),x1=hx(p.a.c),x2=hx(p.b.c),xm=(x1+x2)/2,d=ui.res&&ui.res.parts[p.id]||{},dang=ui.danger.includes(p.id),sel=ui.ss.has(p.id),big=T.pmax>1;
+  const hot=!p.burnt&&(Math.abs(d.id||0)>T.idmax||Math.abs(d.p||0)>T.pmax),on=!p.burnt&&d.st&&d.st!==-1,col=p.burnt?'#2a1d14':hot?'#5a3a2a':'#1f1f1f';
+  let g=`<g class="p${sel?' sel':''}${dang?' danger':''}">`;
+  if(sel)g+=`<rect x="${x1-13}" y="${y-34}" width="${x2-x1+26}" height="50" rx="7" fill="rgba(255,138,0,.3)" stroke="#ff8a00" stroke-width="2.5"/>`;
+  if(dang)g+=`<circle class="glowring" cx="${xm}" cy="${y-10}" r="24" fill="none" stroke="#ff3b1f" stroke-width="4"/>`;
+  g+=[x1,xm,x2].map(x=>`<line x1="${x}" y1="${y-5}" x2="${x}" y2="${y}" stroke="#9a9a9a" stroke-width="2.2"/><circle cx="${x}" cy="${y}" r="2.6" fill="#555"/>`).join('');
+  g+=big?`<rect x="${x1-7}" y="${y-31}" width="${x2-x1+14}" height="12" rx="1.5" fill="#b9c0c7" stroke="rgba(0,0,0,.35)"/><circle cx="${xm}" cy="${y-26}" r="2.6" fill="#5a6169"/><rect x="${x1-8}" y="${y-21}" width="${x2-x1+16}" height="17" rx="1.5" fill="${col}" stroke="rgba(0,0,0,.4)"/>`
+    :`<path d="M${x1-8} ${y-4}V${y-16}Q${xm} ${y-34} ${x2+8} ${y-16}V${y-4}Z" fill="${col}" stroke="rgba(0,0,0,.4)"/>`;
+  g+=`<text x="${xm}" y="${y-9}" font-size="8" font-weight="800" fill="#e8e8e8" text-anchor="middle">${T.name}</text>`;
+  if(on)g+=`<circle cx="${x2+4}" cy="${y-(big?17:20)}" r="2.6" fill="#53e08a"/>`;
+  g+=T.legs.split('').map((L,i)=>`<text x="${x1+i*(x2-x1)/2}" y="${y+13}" font-size="9" font-weight="800" fill="${L==='G'?'#2f6fd6':L==='D'?'#c0392b':'#2c3e50'}" text-anchor="middle">${L}</text>`).join('');
+  if(p.burnt)g+=`<g class="smoke" transform="translate(${xm} ${y-20})"><circle r="4"/><circle r="4"/><circle r="4"/></g>`;
+  return g+`<rect class="hitf" data-id="${p.id}" x="${x1-10}" y="${y-30}" width="${x2-x1+20}" height="36"/></g>`;
+}
+// röle: gövdenin üstünde içindeki kontak ve bobin çizili; bobin çekince kol NK'dan NA'ya geçer
+function drawRly(p){
+  const x0=hx(p.a.c),x4=hx(p.a.c+4),cx=(x0+x4)/2,ya=hy(6)-13,yb=hy(7)+13,d=ui.res&&ui.res.parts[p.id]||{},on=!p.burnt&&!!d.on,dang=ui.danger.includes(p.id),my=(ya+yb)/2-3;
+  let g=`<g class="p${ui.ss.has(p.id)?' sel':''}${dang?' danger':''}">`;
+  if(ui.ss.has(p.id))g+=selRect(x0-18,ya-5,x4-x0+36,yb-ya+10);
+  if(dang)g+=dangRect(x0-19,ya-6,x4-x0+38,yb-ya+12);
+  g+=`<rect x="${x0-13}" y="${ya}" width="${x4-x0+26}" height="${yb-ya}" rx="4" fill="${p.burnt?'#2a1d14':'#1f5fd6'}" stroke="#0d2f70"/>`;
+  const T=(x,y,t,a)=>`<text x="${x}" y="${y}" font-size="8" font-weight="800" fill="#fff" text-anchor="${a||'middle'}">${t}</text>`;
+  g+=T(x0,ya+9,'NK')+T(cx,ya+9,tx('ORTAK'))+T(x4,ya+9,'NA')+T(cx,yb-4,tx('BOBİN'));
+  g+=`<g fill="none" stroke="#dbe8ff" stroke-width="1.8" stroke-linecap="round"><path d="M${x0} ${ya+12}V${my+3}H${cx-17}M${x4} ${ya+12}V${my+3}H${cx+17}M${cx} ${ya+12}V${my-9}"/></g><circle cx="${cx-15}" cy="${my+3}" r="2.6" fill="#dbe8ff"/><circle cx="${cx+15}" cy="${my+3}" r="2.6" fill="#dbe8ff"/>`;
+  g+=`<path d="M${cx} ${my-9}L${cx+(on?13:-13)} ${my+1}" stroke="${on?'#53e08a':'#ffd34d'}" stroke-width="3.2" stroke-linecap="round"/>`;
+  let c=`M${x0} ${yb-3}V${yb-15}H${cx-20}`;for(let i=0;i<5;i++)c+='q4 -9 8 0';c+=`H${x4}V${yb-3}`;
+  g+=`<path d="${c}" fill="none" stroke="${on?'#53e08a':'#dbe8ff'}" stroke-width="1.8"/>`;
+  if(p.burnt)g+=`<g class="smoke" transform="translate(${cx} ${ya-4})"><circle r="5"/><circle r="5"/><circle r="5"/></g>`;
+  return g+`<rect class="hitf" data-id="${p.id}" x="${x0-13}" y="${ya}" width="${x4-x0+26}" height="${yb-ya}"/></g>`;
+}
 function drawPart(p){
+  if(p.type==='fet')return drawFet(p);
+  if(p.type==='rly')return drawRly(p);
   if(p.type==='pot')return drawPot(p);
   if(p.type==='bjt')return drawBjt(p);
   if(p.type==='ic'||p.type==='sw'||p.type==='seg'){const dang=ui.danger.includes(p.id),cls=`p${ui.ss.has(p.id)?' sel':''}${dang?' danger':''}`,dd=ui.res&&ui.res.parts[p.id];return p.type==='ic'?drawIC(p,dd,cls,dang):p.type==='seg'?drawSeg(p,dd,cls,dang):drawSw(p,cls)}
@@ -2907,6 +3169,24 @@ function drawPart(p){
     }else if(p.type==='cap'){
       if(p.value<1e-6)g+=`<circle cx="${mx}" cy="${my}" r="9" fill="#d9902f" stroke="rgba(0,0,0,.3)"/><text x="${mx}" y="${my+3}" font-size="7" font-weight="700" fill="#3a2205" text-anchor="middle">${t2(p.value*1e9)}n</text>`;
       else g+=`<g transform="translate(${mx} ${my}) rotate(${ang})"><rect x="-11" y="-9" width="22" height="18" rx="4" fill="#1f418c"/><rect x="5" y="-9" width="4" height="18" fill="#c9d4ea"/></g><text x="${mx}" y="${my+21}" font-size="9" font-weight="700" fill="#2c3e50" text-anchor="middle">${fmtC(p.value).replace(' ','')}</text>`;
+    }else if(p.type==='ldr'){
+      const q=potPos(p),hot=!p.burnt&&d.p>LDRP;
+      if(q>0.03&&!p.burnt)g+=`<circle cx="${mx}" cy="${my}" r="${11+q*9}" fill="#ffe27a" opacity="${(0.15+q*0.45).toFixed(2)}" filter="url(#glow)"/>`;
+      g+=`<circle cx="${mx}" cy="${my}" r="10" fill="${p.burnt?'#2a1d14':hot?'#f0a46a':'#ecd8ad'}" stroke="#a5743a" stroke-width="1.4"/>`;
+      if(!p.burnt)g+=`<path d="M${mx-6} ${my-5}H${mx+5.5}V${my-1.6}H${mx-5.5}V${my+1.8}H${mx+5.5}V${my+5.2}H${mx-6}" fill="none" stroke="#b5482a" stroke-width="1.7"/>`;
+      g+=`<text x="${mx}" y="${my+21}" font-size="9" font-weight="700" fill="#2c3e50" text-anchor="middle">LDR ${fmtR(+ldrR(p).toPrecision(2)).replace(' ','')}</text>`;
+      if(p.burnt)g+=`<g class="smoke" transform="translate(${mx} ${my-6})"><circle r="4"/><circle r="4"/><circle r="4"/></g>`;
+    }else if(p.type==='buz'){
+      const on=!p.burnt&&S.supply.on&&buzOn(d),L=Math.hypot(x2-x1,y2-y1)||1,ux=(x2-x1)/L,uy=(y2-y1)/L;
+      g+=`<circle cx="${mx}" cy="${my}" r="13" fill="${p.burnt?'#2a1d14':'#1f1f1f'}" stroke="#000"/><circle cx="${mx}" cy="${my}" r="9.5" fill="none" stroke="#3a3f45"/><circle cx="${mx}" cy="${my}" r="2.6" fill="${on?'#ffd34d':'#7b8087'}"/>`;
+      if(on)g+=`<g class="buzw" fill="none" stroke="#e0a100" stroke-width="2.2" stroke-linecap="round"><path d="M${mx+17} ${my-7}a10 10 0 0 1 0 14M${mx-17} ${my-7}a10 10 0 0 0 0 14"/><path d="M${mx+22} ${my-11}a16 16 0 0 1 0 22M${mx-22} ${my-11}a16 16 0 0 0 0 22"/></g>`;
+      g+=`<text x="${mx-ux*19-uy*9}" y="${my-uy*19+ux*9+4}" font-size="12" font-weight="800" fill="#c0392b" text-anchor="middle">+</text>`;
+      if(p.burnt)g+=`<g class="smoke" transform="translate(${mx} ${my-10})"><circle r="4"/><circle r="4"/><circle r="4"/></g>`;
+    }else if(p.type==='mot'){
+      const sp=p.burnt||!S.supply.on?0:motSpd(d),du=sp?0.9/Math.abs(sp):0;
+      g+=`<circle cx="${mx}" cy="${my}" r="14" fill="${p.burnt?'#2a1d14':'#aeb6be'}" stroke="#5a6169" stroke-width="1.5"/><circle cx="${mx}" cy="${my}" r="10" fill="${p.burnt?'#3a281d':'#c9d0d6'}"/>`;
+      g+=`<g transform="translate(${mx} ${my})"><g${sp?` class="spin" style="animation-duration:${du.toFixed(2)}s;animation-direction:${sp>0?'normal':'reverse'};animation-delay:-${(performance.now()/1000%du).toFixed(3)}s"`:''}>${[0,120,240].map(a=>`<path d="M0 0C5 -4 7 -11 3 -17C-2 -15 -4 -6 0 0Z" transform="rotate(${a})" fill="#f0a400" stroke="#a86f00" stroke-width=".8"/>`).join('')}<circle r="3" fill="#5a6169"/></g></g>`;
+      if(p.burnt)g+=`<g class="smoke" transform="translate(${mx} ${my-10})"><circle r="4"/><circle r="4"/><circle r="4"/></g>`;
     }else if(p.type==='res'){
       const b=bands(p.value),hot=!p.burnt&&d.p>PMAX;
       g+=`<g transform="translate(${mx} ${my}) rotate(${ang})"><rect x="-14" y="-5.5" width="28" height="11" rx="5" fill="${p.burnt?'#2a1d14':hot?'#f0a46a':'#e7cf9d'}" stroke="rgba(0,0,0,.25)"/>`;
@@ -2947,7 +3227,7 @@ function drawProbe(k,ov){
 // Akım taşıyan parçaların üstünde kayan küçük sarı noktalar. Derslerde öğretildiği gibi akım yönünde, + uçtan − uca akar.
 let flowRaf=0;
 function flowHtml(){
-  let on=false;try{on=SET.flow}catch(e){}
+  let on=false;try{on=SET.flow||OG.on}catch(e){}
   if(!on||!S.supply.on||!ui.res||ui.drag)return '';
   const el=false,col='#ffd60a';let g='';
   const spd=i=>(18+32*Math.log10(1+Math.abs(i)/1e-4)).toFixed(1);
@@ -2959,6 +3239,9 @@ function flowHtml(){
   for(const p of S.parts){
     if(['ic','seg','sw','sig'].includes(p.type)||p.burnt)continue;
     const d=ui.res.parts[p.id];if(!d)continue;
+    if(p.type==='fet'){const i=d.id||0;if(Math.abs(i)<1e-5)continue;const L=k=>hx(p.a.c+fetOf(p).legs.indexOf(k)),y=hy(p.a.r)-3,u=L(i>0?'D':'S'),v=L(i>0?'S':'D');add(`M${u} ${y}Q${(u+v)/2} ${y-11} ${v} ${y}`,i);continue}
+    if(p.type==='rly'){const Q=k=>[hx(p.a.c+RLY.pins[k][1]),hy(RLY.pins[k][0])],go=(a,b,i,ym)=>{if(Math.abs(i)<1e-5)return;const [u,v]=i>0?[a,b]:[b,a];add(`M${u[0]} ${u[1]}L${u[0]} ${ym}L${v[0]} ${ym}L${v[0]} ${v[1]}`,i)};
+      go(Q('B1'),Q('B2'),d.i||0,hy(7)-3);go(Q('COM'),Q(d.on?'NA':'NK'),d.ic||0,(hy(6)+hy(7))/2-2);continue}
     if(p.type==='bjt'){const T=bjtOf(p),L=k=>({r:p.a.r,c:p.a.c+T.legs.indexOf(k)}),s=T.pnp?-1:1;(d.st<0?[[L('B'),L('C'),s*(d.ib||0)],[L('E'),L('C'),s*(d.it||0)]]:[[L('B'),L('E'),s*(d.ib||0)],[L('C'),L('E'),s*(d.ic||0)]]).forEach(([u,v,i])=>{if(Math.abs(i)<1e-5)return;const A=i>0?u:v,Bq=i>0?v:u;add(`M${hx(A.c)} ${hy(A.r)-3}Q${(hx(A.c)+hx(Bq.c))/2} ${hy(A.r)-14} ${hx(Bq.c)} ${hy(Bq.r)-3}`,i)});continue}
     if(p.type==='pot'){const w={r:p.a.r,c:p.a.c+1};[[p.a,w,d.i12||0],[w,p.b,d.i23||0]].forEach(([u,v,i])=>{if(Math.abs(i)<1e-5)return;const A=i>0?u:v,Bq=i>0?v:u;add(`M${hx(A.c)} ${hy(A.r)}L${hx(Bq.c)} ${hy(Bq.r)}`,i)});continue}
     const small=vm&&Math.abs(d.i)<1e-5&&Math.abs(d.i)>=Math.max(1e-7,Math.abs(vm)*0.5);
@@ -2984,7 +3267,7 @@ function flowStep(t){
 function flowStart(){if(!flowRaf&&document.querySelector('#bb .flowp'))flowRaf=requestAnimationFrame(flowStep)}
 function renderBoard(){
   const svg=$('bb');
-  svg.setAttribute('viewBox',`0 0 ${BW()} 348`);svg.style.minWidth=COLS===60?'1300px':'700px';
+  svg.setAttribute('viewBox',`0 0 ${BW()} 348`);svg.style.minWidth=COLS===60?'1300px':COLS===15?'0':'700px';
   const D=ui.drag;
   svg.classList.toggle('selecting',ui.tool==='select');svg.classList.toggle('dragging',!!D);
   const gh=h=>`<g class="ghost${D.valid?'':' bad'}">${h}</g>`;
@@ -3000,7 +3283,7 @@ function renderBoard(){
     for(const k of ui.short.probes){const q=getProbe(k);if(q)sg+=`<circle cx="${hx(q.c)}" cy="${hy(q.r)}" r="13" fill="#ff2a12" filter="url(#glow)"/>`}
     if(sg)sg=`<g class="shortglow">${sg}</g>`;
   }
-  svg.innerHTML=`<defs><filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="4"/></filter></defs>`+drawBoard()+sg+`<g class="parts${wireFocus()?' wfocus':''}">${partsHtml}</g><g id="pv">${pvHtml()}</g>`+wireEnds()+flowHtml()+prb;
+  svg.innerHTML=`<defs><filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="4"/></filter></defs>`+drawBoard()+(OG.on?OG.alt():'')+sg+`<g class="parts${wireFocus()?' wfocus':''}">${partsHtml}</g><g id="pv">${pvHtml()}</g>`+wireEnds()+flowHtml()+prb+(OG.on?OG.ust():'');
   flowStart();
 }
 const selBusy=()=>{const a=document.activeElement;return !!a&&(a.tagName==='SELECT'||a.tagName==='INPUT')&&!!a.closest('#opts,#info')};
@@ -3011,11 +3294,12 @@ document.addEventListener('pointerdown',()=>{ui.pdown=true},true);
 ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,()=>{setTimeout(()=>{ui.pdown=false},0)},true));
 // seçili potansiyometrenin sürgü çubuğu breadboard'un hemen altında durur: çekerken devredeki değişim görünür kalsın
 function renderPotDock(){
-  const el=$('potDock'),p=ui.tool==='select'?S.parts.find(q=>q.id===ui.sel&&q.type==='pot'):null;
+  const el=$('potDock'),p=ui.tool==='select'?S.parts.find(q=>q.id===ui.sel&&(q.type==='pot'||q.type==='ldr')):null;
   if(!p){el.hidden=true;el.innerHTML='';delete el.dataset.pid;return}
   el.hidden=false;const ps=Math.round(potPos(p)*100),inp=$('potpos');
   if(el.dataset.pid===String(p.id)&&inp&&!!p.burnt===inp.disabled){if(document.activeElement!==inp)inp.value=ps;$('potPct').textContent='%'+ps;return}
   el.dataset.pid=p.id;
+  if(p.type==='ldr'){el.innerHTML=tx`<b>Işık</b><span>karanlık</span><input type="range" id="potpos" min="0" max="100" step="1" value="${ps}" aria-label="${tx('LDR’ye gelen ışık')}"${p.burnt?' disabled':''}><span>parlak</span><output id="potPct">%${ps}</output>`;return}
   el.innerHTML=tx`<b>${esc(partNames()[p.id]||'P')} sürgüsü</b><span>1</span><input type="range" id="potpos" min="0" max="100" step="1" value="${ps}" aria-label="${tx('Potansiyometrenin sürgü konumu')}"${p.burnt?' disabled':''}><span>3</span><output id="potPct">%${ps}</output>`;
 }
 const TGKEY='sanal-deney-arac-gruplari';let tgSt=null;
@@ -3030,7 +3314,7 @@ function render(){
   const tb=k=>{const l=TOOLS.find(x=>x[0]===k)[1];return `<button class="tool" data-tool="${k}" aria-pressed="${ui.tool===k}">${tIcon(k)}${tx(l)}</button>`};
   const mb=tx`<button class="tool" id="multi" aria-pressed="${ui.tool==='select'&&ui.multi}"><svg class="ticon" viewBox="0 0 24 18" aria-hidden="true"><rect x="3" y="2" width="12" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-dasharray="3 2"/><rect x="9" y="7" width="12" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Çoklu seçim</button>`;
   // Seçim grubu hep açık; diğer gruplar multimetre/osiloskop gibi katlanır, açık/kapalı durumu hatırlanır (ilk açılışta hepsi kapalı)
-  {const tg=tgOpen(),h=TGROUPS.map(([lab,keys])=>keys[0]==='select'?`<div class="tgrp"><span class="tglab">${tx(lab)}</span><div class="tgb">${keys.map(tb).join('')}${mb}</div></div>`:`<details class="tgrp fold tgf" data-tg="${lab}"${tg[lab]?' open':''}><summary><span class="tglab">${tx(lab)}</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="tgb">${keys.map(tb).join('')}</div></details>`).join('');
+  {const tg=tgOpen(),h=OG.on?OG.tools(tb):TGROUPS.map(([lab,keys])=>keys[0]==='select'?`<div class="tgrp"><span class="tglab">${tx(lab)}</span><div class="tgb">${keys.map(tb).join('')}${mb}</div></div>`:`<details class="tgrp fold tgf" data-tg="${lab}"${tg[lab]?' open':''}><summary><span class="tglab">${tx(lab)}</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="tgb">${keys.map(tb).join('')}</div></details>`).join('');
    if($('tools').innerHTML!==h)$('tools').innerHTML=h}
   // seçim düğmelerinin yeri hep ayrılı: seçim yokken görünmez, böylece hiçbir şey kaymaz
   {const sn=ui.ss.size,sb=$('selBar');sb.classList.toggle('on',!!sn);sb.setAttribute('aria-hidden',!sn);sb.querySelectorAll('button').forEach(b=>b.tabIndex=sn?0:-1)}
@@ -3039,6 +3323,7 @@ function render(){
   if(ui.tool==='res')o=tx`<label for="resv">Değer</label><select id="resv">${RESV.map(v=>`<option value="${v}" ${v===ui.resVal?'selected':''}>${fmtR(v)}</option>`).join('')}</select>`;
   if(ui.tool==='ic')o=tx`<label for="chipc">Entegre</label><select id="chipc">${Object.entries(ICS).filter(([k])=>!HIDDEN_ICS.includes(k)).sort(icSort).map(([k,C])=>`<option value="${k}" ${k===ui.chip?'selected':''}>${C.name}: ${tx(C.desc)}</option>`).join('')}</select><button class="btn" id="ktGo">Entegre kataloğu</button>`;
   if(ui.tool==='bjt')o=tx`<label for="bjtc">Model</label><select id="bjtc">${Object.entries(BJTS).map(([k,T])=>`<option value="${k}" ${k===ui.bjtModel?'selected':''}>${T.name} (${T.pnp?'PNP':'NPN'})</option>`).join('')}</select>`;
+  if(ui.tool==='fet')o=tx`<label for="fetc">Model</label><select id="fetc">${Object.entries(FETS).map(([k,T])=>`<option value="${k}" ${k===ui.fetModel?'selected':''}>${T.name}: ${tx(T.desc)}</option>`).join('')}</select>`;
   if(ui.tool==='pot')o=tx`<label for="potv">Değer</label><select id="potv">${POTV.map(v=>`<option value="${v}" ${v===ui.potVal?'selected':''}>${fmtR(v)}</option>`).join('')}</select>`;
   if(ui.tool==='diode')o=tx`<label for="dioc">Model</label><select id="dioc">${Object.entries(DIODES).map(([k,D])=>`<option value="${k}" ${k===ui.dioModel?'selected':''}>${tx(D.name)}</option>`).join('')}</select>`;
   if(ui.tool==='led')o=tx`<label for="ledc">Renk</label><select id="ledc">${Object.entries(LEDS).map(([k,L])=>`<option value="${k}" ${k===ui.ledColor?'selected':''}>${tx(L.name)}</option>`).join('')}</select>`;
@@ -3050,6 +3335,7 @@ function render(){
   $('opts').innerHTML=o;$('opts').style.display=o?'flex':'none';
   $('hint').textContent=ui.multi&&ui.tool==='select'&&!D?tx('Çoklu seçim açık: dokunduğun parça seçime eklenir, tekrar dokunursan çıkar. Boş yerden sürükleyerek çerçeve çizip içindekileri de seçebilirsin.'):D?(D.valid?tx('Bırakmak istediğin yere sürükle, sonra parmağını kaldır.'):tx('Buraya bırakılamaz: delikler dolu ya da breadboard’ın dışı.')):ui.pending?tx('Şimdi ikinci deliğe dokun. Vazgeçmek için aynı deliğe tekrar dokun.'):tx(HINTS[ui.tool]);
   renderMsgs();renderPsu();renderDmm();renderInfo();drawScope();
+  if(OG.on)OG.draw();
 }
 function renderPsu(){
   const r=ui.res,on=S.supply.on;
@@ -3080,10 +3366,12 @@ function renderDmm(){
   $('dmmNote').textContent=note;
   $('dmmBtns').innerHTML=(!m.fuse?tx('<button class="btn" id="fuse">Sigortayı değiştir</button>'):'')+(m.red||m.black?tx('<button class="btn" id="probesOff2">Uçları çıkar</button>'):'');
 }
+const fetState=st=>st===2?tx('Tam iletimde: kapalı anahtar gibi'):st===1?tx('Kısmen iletimde: akımı gate gerilimi sınırlıyor'):st===-1?tx('Gövde diyodu iletiyor'):st==='mix'?tx('Sinyalle açılıp kapanıyor'):tx('Kesimde: akım geçmiyor');
+const ldrDl=(p,d)=>tx`<dt>Işık</dt><dd>%${Math.round(potPos(p)*100)}</dd><dt>Direnç</dt><dd>${fmtR(+ldrR(p).toPrecision(3))}</dd><dt>Gerilim</dt><dd>${fmtV(Math.abs(d.v||0))}</dd><dt>Akım</dt><dd>${fmtI(Math.abs(d.i||0))}</dd><dt>Güç</dt><dd>${p.burnt?tx('Yanmış'):fmtP(d.p||0)+' / 0,1 W'}</dd>`;
 function renderInfo(){
   const el=$('info');
   if(ui.ss.size>1){
-    const cnt={};S.parts.filter(q=>ui.ss.has(q.id)).forEach(q=>{const k={wire:tx('kablo'),res:tx('direnç'),led:'LED',ic:tx('entegre'),sw:tx('anahtar'),cap:tx('kondansatör'),seg:tx('display'),ind:tx('bobin'),vdc:tx('DC kaynak'),sig:tx('sinyal jeneratörü'),diode:tx('diyot'),pot:tx('potansiyometre'),btn:tx('buton'),bjt:tx('transistör')}[q.type];cnt[k]=(cnt[k]||0)+1});
+    const cnt={};S.parts.filter(q=>ui.ss.has(q.id)).forEach(q=>{const k={wire:tx('kablo'),res:tx('direnç'),led:'LED',ic:tx('entegre'),sw:tx('anahtar'),cap:tx('kondansatör'),seg:tx('display'),ind:tx('bobin'),vdc:tx('DC kaynak'),sig:tx('sinyal jeneratörü'),diode:tx('diyot'),pot:tx('potansiyometre'),btn:tx('buton'),bjt:tx('transistör'),fet:'MOSFET',ldr:'LDR',mot:tx('motor'),buz:tx('buzzer'),rly:tx('röle')}[q.type];cnt[k]=(cnt[k]||0)+1});
     el.innerHTML=tx`<h3>${ui.ss.size} parça seçili</h3><p class="hint">${Object.entries(cnt).map(([k,n])=>n+' '+k).join(', ')}</p><p class="hint" style="font-size:14px;margin-top:8px">Seçili parçalardan birini sürüklersen hepsi birlikte taşınır.</p>`;return;
   }
   const p=S.parts.find(q=>q.id===ui.sel);
@@ -3112,14 +3400,14 @@ function renderInfo(){
     else if(C.kind==='jk')tb=`<thead><tr><th>FF</th><th>J</th><th>K</th><th>CK</th><th>PR</th><th>CLR</th><th>Q</th><th>Q′</th></tr></thead><tbody>${C.ffs.map((f,i)=>`<tr><td>${i+1}</td><td>${pv(f.j)}</td><td>${pv(f.k)}</td><td>${pv(f.ck)}</td><td>${pv(f.pr)}</td><td>${pv(f.clr)}</td><td>${pw?L1(p.st.ff[i].q):'–'}</td><td>${pw?L1(p.st.ff[i].both||!p.st.ff[i].q):'–'}</td></tr>`).join('')}</tbody>`;
     else if(C.kind==='rs')tb=`<thead><tr><th>S1 S2 S3</th><th>R1 R2 R3</th><th>CK</th><th>PR</th><th>CLR</th><th>Q</th><th>Q′</th></tr></thead><tbody>${C.ffs.map((f,i)=>`<tr><td>${[f.s1,f.s2,f.s3].map(pv).join(' ')}</td><td>${[f.r1,f.r2,f.r3].map(pv).join(' ')}</td><td>${pv(f.ck)}</td><td>${pv(f.pr)}</td><td>${pv(f.clr)}</td><td>${pw?L1(p.st.ff[i].q):'–'}</td><td>${pw?L1(p.st.ff[i].both||!p.st.ff[i].q):'–'}</td></tr>`).join('')}</tbody>`;
     else if(C.kind==='dff')tb=`<thead><tr><th>FF</th><th>D</th><th>CK</th><th>PR</th><th>CLR</th><th>Q</th><th>Q′</th></tr></thead><tbody>${C.ffs.map((f,i)=>`<tr><td>${i+1}</td><td>${pv(f.d)}</td><td>${pv(f.ck)}</td><td>${pv(f.pr)}</td><td>${pv(f.clr)}</td><td>${pw?L1(p.st.ff[i].q):'–'}</td><td>${pw?L1(p.st.ff[i].both||!p.st.ff[i].q):'–'}</td></tr>`).join('')}</tbody>`;
-    else if(C.kind==='comb'){const ins=Object.entries(C.ins),outs=Object.entries(C.outs);
-      tb=tx`<thead><tr><th>Giriş</th><th>Seviye</th><th>Çıkış</th><th>Seviye</th></tr></thead><tbody>${Array.from({length:Math.max(ins.length,outs.length)},(_,i)=>{const a=ins[i],b=outs[i];return `<tr><td>${a?a[0]+' ('+a[1]+')':''}</td><td>${a?pv(a[1]):''}</td><td>${b?(b[0]==='W'?'Y′':b[0])+' ('+b[1]+')':''}</td><td>${b&&pw?L1(p.st.out[b[0]]):b?'–':''}</td></tr>`}).join('')}</tbody>`}
+    else if(C.kind==='comb'||C.kind==='seq'){const ins=Object.entries(C.ins),outs=Object.entries(C.outs);
+      tb=tx`<thead><tr><th>Giriş</th><th>Seviye</th><th>Çıkış</th><th>Seviye</th></tr></thead><tbody>${Array.from({length:Math.max(ins.length,outs.length)},(_,i)=>{const a=ins[i],b=outs[i];return `<tr><td>${a?esc(pinLab(C,a[0]))+' – '+a[1]:''}</td><td>${a?pv(a[1]):''}</td><td>${b?esc(b[0]==='W'?'Y′':b[0])+' – '+b[1]:''}</td><td>${b&&pw?L1(p.st.out[b[0]]):b?'–':''}</td></tr>`}).join('')}</tbody>`}
     else if(C.kind==='dec'){const I=C.ins,bit=k=>d.pins&&d.pins[k]<=0.8?0:1,n=bit(I.A)+2*bit(I.B)+4*bit(I.C)+8*bit(I.D);
       tb=tx`<thead><tr><th>D</th><th>C</th><th>B</th><th>A</th><th>Sayı</th><th>Yanan segmentler</th></tr></thead><tbody><tr><td>${pv(I.D)}</td><td>${pv(I.C)}</td><td>${pv(I.B)}</td><td>${pv(I.A)}</td><td>${n}</td><td>${pw?(p.st.seg||tx('hiçbiri')):'–'}</td></tr></tbody>`}
     else if(C.kind==='opamp'){const os=k=>k===1?tx('+ doyumda'):k===-1?tx('− doyumda'):Math.abs(k)===3?tx('akım sınırında'):k===2?tx('beslemesiz'):tx('doğrusal');
       tb=tx`<thead><tr><th>Op-amp</th><th>IN+</th><th>IN−</th><th>Fark</th><th>Çıkış</th><th>Durum</th></tr></thead><tbody>${C.amps.map((a,i)=>{const o=d.ops&&d.ops[i];return `<tr><td>${C.amps.length>1?'AB'[i]:'1'} (${a.out})</td><td>${d.pins?fmtV(d.pins[a.inp]):'–'}</td><td>${d.pins?fmtV(d.pins[a.inn]):'–'}</td><td>${o?fmtV(o.vd):'–'}</td><td>${o?fmtV(o.vo):'–'}</td><td>${o&&pw?os(o.st):'–'}</td></tr>`}).join('')}</tbody>`}
     else tb=tx`<thead><tr><th>Bacak</th><th>Gerilim</th></tr></thead><tbody>${[[3,tx('Çıkış (3)')],[2,tx('Tetik (2)')],[6,tx('Eşik (6)')],[5,tx('Kontrol (5)')],[4,tx('Reset (4)')]].map(([k,l])=>`<tr><td>${l}</td><td>${d.pins?fmtV(d.pins[k]):'–'}</td></tr>`).join('')}</tbody>`;
-    extra=dsSummary(p.chip)+`<div class="scroll"><table class="gt">${tb}</table></div><p class="hint" style="font-size:14px">${C.kind==='opamp'?tx('Geri beslemeli (çıkıştan IN−’ye direnç) bağlanınca op-amp iki girişi aynı gerilimde tutar ve girişlerden akım çekmez. Eviren yükselteçte kazanç −Rf/Rgiriş, evirmeyende 1 + Rf/Rg olur. Geri besleme yoksa karşılaştırıcı gibi çalışır: IN+ büyükse çıkış + beslemeye, küçükse − beslemeye gider. Gerilimler GND’ye göredir.'):C.kind==='555'?tx('Kare dalga frekansı yaklaşık f = 1,44 / ((R1 + 2·R2)·C) olur. Dalgayı osiloskopla izleyebilirsin.'):C.kind==='dec'?tx('Çıkışlar ortak anotlu displayi sürer: yanacak segmentin çıkışı 0 olur. Her segmente seri direnç bağla.'):C.kind==='rs'?tx('S = S1·S2·S3, R = R1·R2·R3. Q, saat girişi (CK) 1’den 0’a inerken değişir: S = 1 ise Q = 1, R = 1 ise Q = 0 olur. S ve R aynı anda 1 yapılmaz. Kullanmadığın S ya da R girişini 1’e bağla.'):C.kind==='jk'?tx('Q, saat girişi (CK) 1’den 0’a inerken değişir. PR ve CLR 0 yapılırsa saatten bağımsız olarak Q’yu 1 ya da 0 yapar.'):C.kind==='dff'?tx('Saat girişi (CK) 0’dan 1’e çıkarken D girişindeki değer Q’ya geçer. PR ve CLR 0 yapılırsa saatten bağımsız olarak Q’yu 1 ya da 0 yapar.'):p.chip==='74138'?tx('G1 = 1, G2A = 0 ve G2B = 0 iken C B A girişlerinin gösterdiği çıkış 0 olur, diğerleri 1 kalır.'):p.chip==='74151'?tx('G = 0 iken C B A girişlerinin seçtiği D girişi Y çıkışına geçer. Y′ bunun tersidir.'):C.oc?tx('Açık kollektör çıkış: çıkış 1 olacaksa bacağı bir dirençle +5 V’a bağla (pull-up).'):tx('Kart üzerindeki turuncu noktalar 1 olan çıkışları gösterir.')}</p>`;
+    extra=dsSummary(p.chip)+`<div class="scroll"><table class="gt">${tb}</table></div><p class="hint" style="font-size:14px">${C.kind==='opamp'?tx('Geri beslemeli (çıkıştan IN−’ye direnç) bağlanınca op-amp iki girişi aynı gerilimde tutar ve girişlerden akım çekmez. Eviren yükselteçte kazanç −Rf/Rgiriş, evirmeyende 1 + Rf/Rg olur. Geri besleme yoksa karşılaştırıcı gibi çalışır: IN+ büyükse çıkış + beslemeye, küçükse − beslemeye gider. Gerilimler GND’ye göredir.'):C.kind==='555'?tx('Kare dalga frekansı yaklaşık f = 1,44 / ((R1 + 2·R2)·C) olur. Dalgayı osiloskopla izleyebilirsin.'):C.kind==='dec'?tx('Çıkışlar ortak anotlu displayi sürer: yanacak segmentin çıkışı 0 olur. Her segmente seri direnç bağla.'):C.kind==='rs'?tx('S = S1·S2·S3, R = R1·R2·R3. Q, saat girişi (CK) 1’den 0’a inerken değişir: S = 1 ise Q = 1, R = 1 ise Q = 0 olur. S ve R aynı anda 1 yapılmaz. Kullanmadığın S ya da R girişini 1’e bağla.'):C.kind==='jk'?tx('Q, saat girişi (CK) 1’den 0’a inerken değişir. PR ve CLR 0 yapılırsa saatten bağımsız olarak Q’yu 1 ya da 0 yapar.'):C.kind==='dff'?tx('Saat girişi (CK) 0’dan 1’e çıkarken D girişindeki değer Q’ya geçer. PR ve CLR 0 yapılırsa saatten bağımsız olarak Q’yu 1 ya da 0 yapar.'):p.chip==='74138'?tx('G1 = 1, G2A = 0 ve G2B = 0 iken C B A girişlerinin gösterdiği çıkış 0 olur, diğerleri 1 kalır.'):p.chip==='74151'?tx('G = 0 iken C B A girişlerinin seçtiği D girişi Y çıkışına geçer. Y′ bunun tersidir.'):ICNOTE[p.chip]?esc(tx(ICNOTE[p.chip])):C.oc?tx('Açık kollektör çıkış: çıkış 1 olacaksa bacağı bir dirençle +5 V’a bağla (pull-up).'):tx('Kart üzerindeki turuncu noktalar 1 olan çıkışları gösterir.')}</p>`;
   }
   else if(p.type==='vdc'){dl=tx`<dt>Gerilim</dt><dd>${S.supply.on?t2(p.value)+' V':tx('kapalı')}</dd><dt>Verdiği akım</dt><dd>${fmtI(d.i)}${d.i<-1e-6?tx(' (ters yönde)'):''}</dd>`;extra=tx`<div class="opts"><label for="selvdc">Gerilim</label><select id="selvdc">${VDCV.map(v=>`<option value="${v}" ${v===p.value?'selected':''}>${t2(v)} V</option>`).join('')}</select></div><p class="hint" style="font-size:14px">Ana güç kaynağının AÇIK/KAPALI düğmesiyle birlikte açılıp kapanır.</p>`}
   else if(p.type==='sig'){const a=d.ac,w=waveOf(p),td=!!(ui.res.ac&&ui.res.ac.td);dl=tx`<dt>Dalga</dt><dd>${tx(WAVES[w])}</dd><dt>Genlik</dt><dd>${t2(p.amp)} V tepe (${t2(2*p.amp)} Vpp)</dd><dt>Frekans</dt><dd>${fmtF(p.freq)}</dd>${a?tx`<dt>Devre akımı (etkin)</dt><dd>${fmtI(mag(a.i)/Math.SQRT2)}</dd>${td?'':tx`<dt>Akımın faz farkı</dt><dd>${t2(Math.round(deg(a.i)*10)/10)}°</dd>`}`:''}`;
@@ -3134,6 +3422,19 @@ function renderInfo(){
     const pc=Math.min(100,Math.max(ic/T.icmax,Math.abs(d.p||0)/T.pmax)*100);
     extra=tx`<div class="bar"><i style="width:${pc}%;background:${pc>=100?'var(--burn)':pc>70?'var(--warn)':'var(--ok)'}"></i></div><div class="opts"><label for="selbjt">Model</label><select id="selbjt">${Object.entries(BJTS).map(([k,X])=>`<option value="${k}" ${k===p.model?'selected':''}>${X.name} (${X.pnp?'PNP':'NPN'})</option>`).join('')}</select></div>
       <p class="hint" style="font-size:14px;margin:8px 0 0">${pn?tx('PNP transistörde emiter + tarafa bağlanır; baz emiterden yaklaşık 0,7 V aşağı çekilince iletir, akım emiterden kollektöre akar.'):tx('NPN transistörde emiter − tarafa bağlanır; baz emiterden yaklaşık 0,7 V yukarı çıkınca iletir, akım kollektörden emitere akar.')} Kesimde anahtar açık gibidir, doyumda kapalı gibi (V<sub>CE</sub> ≈ 0,1 V). Aktif bölgede kollektör akımı baz akımının β katıdır. Baza mutlaka seri direnç bağla.</p>`}
+  else if(p.type==='ldr'){dl=ldrDl(p,d);const pc=Math.min(100,(d.p||0)/LDRP*100);
+    extra=tx`<div class="bar"><i style="width:${pc}%;background:${pc>=100?'var(--burn)':pc>70?'var(--warn)':'var(--ok)'}"></i></div><p class="hint" style="font-size:14px;margin:8px 0 0">LDR’nin direnci ışıkla değişir: karanlıkta yaklaşık 1 MΩ, parlak ışıkta 200 Ω’dur. Işığı breadboard’un altındaki kaydırıcıyla değiştir. Bir dirençle gerilim bölücü kurarsan ışığı gerilime çevirirsin.</p>`}
+  else if(p.type==='mot'){const sp=p.burnt?0:motSpd(d);
+    dl=tx`<dt>Gerilim</dt><dd>${fmtV(d.v)}</dd><dt>Akım</dt><dd>${fmtI(d.i)}</dd><dt>Hız</dt><dd>%${Math.round(Math.min(1,Math.abs(sp))*100)}</dd><dt>Durum</dt><dd>${p.burnt?tx('Yanmış'):sp>0?tx('Saat yönünde dönüyor'):sp<0?tx('Ters yönde dönüyor'):tx('Duruyor')}</dd>`;
+    extra=tx('<p class="hint" style="font-size:14px;margin:8px 0 0">Hız gerilimle artar, 6 V’ta en yüksektir. Uçların yerini değiştirince ters döner. Transistör ya da MOSFET ile sürüyorsan uçlarına ters yönde bir diyot bağla. Entegrenin çıkışı motoru süremez, araya transistör koy.</p>')}
+  else if(p.type==='buz'){dl=tx`<dt>Gerilim</dt><dd>${fmtV(d.v)}</dd><dt>Akım</dt><dd>${fmtI(d.i)}</dd><dt>Durum</dt><dd>${p.burnt?tx('Yanmış'):buzOn(d)?tx('Ötüyor'):d.v<-0.5?tx('Ters takılı'):tx('Sessiz')}</dd>`;
+    extra=tx('<p class="hint" style="font-size:14px;margin:8px 0 0">Aktif buzzer: içinde kendi ses devresi vardır, yaklaşık 3 V gelince öter. Ses, Ayarlar’daki ses düğmesiyle kapatılabilir.</p>')}
+  else if(p.type==='rly'){dl=tx`<dt>Bobin gerilimi</dt><dd>${fmtV(Math.abs(d.v))}</dd><dt>Bobin akımı</dt><dd>${fmtI(Math.abs(d.i))}</dd><dt>Kontak akımı</dt><dd>${fmtI(Math.abs(d.ic||0))}</dd><dt>Durum</dt><dd>${p.burnt?tx('Yanmış'):d.on?tx('Çekili: ORTAK, NA’ya bağlı'):tx('Bırakmış: ORTAK, NK’ya bağlı')}</dd>`;
+    extra=tx('<p class="hint" style="font-size:14px;margin:8px 0 0">Bobine 5 V verilince içindeki kol çekilir. NK normalde kapalı, NA normalde açık uçtur: bobin boştayken ORTAK NK’ya, çekiliyken NA’ya bağlıdır. Böylece küçük bir akımla ayrı bir devreyi açıp kaparsın. 3,5 V’ta çeker, 1 V’un altında bırakır.</p>')}
+  else if(p.type==='fet'){const T=fetOf(p),td=!!(ui.res.ac&&ui.res.ac.td),avg=td?tx(' (ortalama)'):'',id=Math.abs(d.id||0),pc=Math.min(100,Math.max(id/T.idmax,Math.abs(d.p||0)/T.pmax)*100);
+    dl=tx`<dt>Tür</dt><dd>${esc(tx(T.desc))}</dd><dt>Bacaklar (soldan)</dt><dd>${T.legs.split('').map((x,i)=>(i+1)+': '+x).join(', ')}</dd><dt>Durum</dt><dd>${p.burnt?tx('Yanmış'):fetState(d.st)}</dd><dt>V<sub>GS</sub></dt><dd>${fmtV(d.vgs||0)}${avg}</dd><dt>V<sub>DS</sub></dt><dd>${fmtV(d.vds||0)}${avg}</dd><dt>Drain akımı I<sub>D</sub></dt><dd>${fmtI(d.id||0)}${avg}</dd><dt>Eşik gerilimi</dt><dd>${fmtV(T.vth)}</dd><dt>Güç</dt><dd>${fmtP(Math.abs(d.p||0))} / ${t2(T.pmax)} W</dd>`;
+    extra=tx`<div class="bar"><i style="width:${pc}%;background:${pc>=100?'var(--burn)':pc>70?'var(--warn)':'var(--ok)'}"></i></div><div class="opts"><label for="selfet">Model</label><select id="selfet">${Object.entries(FETS).map(([k,X])=>`<option value="${k}" ${k===p.model?'selected':''}>${X.name}</option>`).join('')}</select></div>
+      <p class="hint" style="font-size:14px;margin:8px 0 0">MOSFET gerilimle açılır: gate (G) source’tan (S) eşik kadar yukarı çıkınca drain’den (D) source’a akım geçer. Gate’e akım girmez. Yük drain’e, source GND’ye bağlanır. Gate boşta kalmasın diye GND’ye 10 kΩ bağla.</p>`}
   else if(p.type==='pot'){dl=potDl(p,d);
     const im=potImax(p),pc=Math.min(100,Math.max(Math.abs(d.i12||0),Math.abs(d.i23||0))/im*100);
     extra=tx`<div class="bar"><i style="width:${pc}%;background:${pc>=100?'var(--burn)':pc>70?'var(--warn)':'var(--ok)'}"></i></div>
@@ -3153,7 +3454,7 @@ function potDl(p,d){
   return tx`<dt>Sürgü konumu</dt><dd>%${Math.round(potPos(p)*100)} (1’den 3’e)</dd><dt>1–2 arası direnç</dt><dd>${fmtR(Math.round(r1))}</dd><dt>2–3 arası direnç</dt><dd>${fmtR(Math.round(r2))}</dd><dt>1–3 arası gerilim</dt><dd>${fmtV(d.v||0)}${avg}</dd><dt>1–2 arası gerilim</dt><dd>${fmtV(d.v12||0)}${avg}</dd><dt>2–3 arası gerilim</dt><dd>${fmtV(d.v23||0)}${avg}</dd><dt>Pistten geçen akım</dt><dd>${fmtI(Math.max(Math.abs(d.i12||0),Math.abs(d.i23||0)))}</dd>${Math.abs(iw)>1e-7?tx`<dt>Sürgü bacağından</dt><dd>${fmtI(Math.abs(iw))} ${iw>0?tx('çıkıyor'):tx('giriyor')}</dd>`:''}<dt>Güç</dt><dd>${fmtP(d.p||0)} / 0,25 W</dd>`;
 }
 function shifted(p,dr,dc){
-  if(p.type==='ic'||p.type==='seg')return Object.assign({},p,{a:{r:6,c:p.a.c+dc},b:{r:6,c:p.a.c+dc}});
+  if(MID.includes(p.type))return Object.assign({},p,{a:{r:6,c:p.a.c+dc},b:{r:6,c:p.a.c+dc}});
   return Object.assign({},p,{a:{r:p.a.r+dr,c:p.a.c+dc},b:{r:p.b.r+dr,c:p.b.c+dc}});
 }
 const inBoard=q=>q.r>=0&&q.r<14&&q.c>=0&&q.c<COLS;
@@ -3179,7 +3480,7 @@ const quiet=()=>{ui.justDragged=true;setTimeout(()=>ui.justDragged=false,400)};
     if(!press)return;
     let ids=null;
     if(press.id){ids=ui.ss.has(press.id)&&ui.ss.size>1?[...ui.ss]:[press.id];if(!ui.ss.has(press.id))setSel([press.id])}
-    const ic=!!ids&&ids.some(i=>{const p=S.parts.find(q=>q.id===i);return p&&(p.type==='ic'||p.type==='seg')});
+    const ic=!!ids&&ids.some(i=>{const p=S.parts.find(q=>q.id===i);return p&&MID.includes(p.type)});
     ui.drag={ids,probe:press.probe,grab:press.grab,dr:0,dc:0,valid:true,ic};
     try{svg.setPointerCapture(press.pid)}catch(err){}
     if(!press.mouse)try{navigator.vibrate&&navigator.vibrate(25)}catch(err){}
@@ -3267,6 +3568,7 @@ const quiet=()=>{ui.justDragged=true;setTimeout(()=>ui.justDragged=false,400)};
 }
 function deleteSel(){if(!ui.ss.size)return;const n=ui.ss.size;S.parts=S.parts.filter(q=>!ui.ss.has(q.id));setSel([]);commit();if(n>1)toast(tx`${n} parça silindi`)}
 document.addEventListener('keydown',e=>{
+  if(OG.on)return; // derste kısayollar (Esc, sil, geri al) adımı bozmasın
   if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement&&document.activeElement.tagName))return;
   if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key==='z'||e.key==='Z'||e.key==='y'||e.key==='Y')){e.preventDefault();(e.key==='y'||e.key==='Y'||e.shiftKey)?redo():undo();return}
   if((e.key==='Delete'||e.key==='Backspace')&&ui.ss.size){e.preventDefault();deleteSel()}
@@ -3325,6 +3627,10 @@ const ELEK=[
   [nx('Op-amp: eviren yükselteç (LM741, ±12 V, kazanç −10)'),()=>({supply:{v:12},parts:[{type:'ic',chip:'741',a:{r:6,c:12},b:{r:6,c:12}},P('wire',[0,13],[2,13],{col:'#e0452b'}),P('vdc',[13,24],[10,24],{value:12}),P('wire',[9,15],[9,24],{col:'#2f6fd6'}),P('wire',[11,14],[13,14],{col:'#2b2b2b'}),P('sig',[9,4],[13,4],{amp:0.5,freq:1000}),P('res',[8,4],[8,13],{value:10000}),P('res',[10,13],[10,20],{value:100000}),P('wire',[3,14],[3,20],{col:'#f2c230'}),P('wire',[5,20],[8,20],{col:'#f2c230'})],scope:{td:7,vd:5,ch1:{r:11,c:4},ch2:{r:2,c:20}}})],
   [nx('Op-amp: evirmeyen yükselteç (LM358, kazanç 2)'),()=>({supply:{v:12},parts:[{type:'ic',chip:'358',a:{r:6,c:12},b:{r:6,c:12}},P('wire',[0,12],[2,12],{col:'#e0452b'}),P('wire',[11,15],[13,15],{col:'#2b2b2b'}),P('pot',[9,4],[9,6],{value:10000,pos:0.8}),P('wire',[11,4],[12,4],{col:'#e0452b'}),P('wire',[11,6],[13,6],{col:'#2b2b2b'}),P('wire',[8,5],[8,14],{col:'#2f6fd6'}),P('res',[11,13],[13,13],{value:10000}),P('wire',[9,12],[9,9],{col:'#f2c230'}),P('res',[10,9],[10,13],{value:10000})],meter:{mode:'V',red:{r:11,c:12},black:{r:13,c:22},fuse:true}})],
   [nx('Op-amp karşılaştırıcı: eşiği geçince LED yanar (LM358)'),()=>({parts:[{type:'ic',chip:'358',a:{r:6,c:12},b:{r:6,c:12}},P('wire',[0,12],[2,12],{col:'#e0452b'}),P('wire',[11,15],[13,15],{col:'#2b2b2b'}),P('pot',[9,4],[9,6],{value:10000,pos:0.6}),P('wire',[11,4],[12,4],{col:'#e0452b'}),P('wire',[11,6],[13,6],{col:'#2b2b2b'}),P('wire',[8,5],[8,14],{col:'#2f6fd6'}),P('res',[10,13],[10,18],{value:10000}),P('wire',[11,18],[12,18],{col:'#e0452b'}),P('res',[9,13],[9,21],{value:10000}),P('wire',[11,21],[13,21],{col:'#2b2b2b'}),P('res',[11,12],[11,9],{value:330}),P('led',[9,9],[9,7],{color:'red'}),P('wire',[11,7],[13,7],{col:'#2b2b2b'})],meter:{mode:'V',red:{r:10,c:5},black:{r:13,c:25},fuse:true}})],
+  [nx('Karanlıkta yanan lamba (LDR + BC547)'),()=>({parts:[P('wire',[0,2],[2,2],{col:'#e0452b'}),P('res',[4,2],[4,6],{value:330}),P('led',[3,6],[3,10],{color:'yellow'}),P('bjt',[6,10],[6,12],{model:'bc547'}),P('wire',[2,12],[1,12],{col:'#2b2b2b'}),P('res',[3,11],[3,16],{value:100000}),P('wire',[0,16],[2,16],{col:'#e0452b'}),P('ldr',[4,11],[4,19],{pos:0.15}),P('wire',[2,19],[1,19],{col:'#2b2b2b'})]})],
+  [nx('Butonla çalan buzzer'),()=>({parts:[P('wire',[0,3],[2,3],{col:'#e0452b'}),P('btn',[3,3],[3,7]),P('buz',[5,7],[5,12]),P('wire',[2,12],[1,12],{col:'#2b2b2b'})]})],
+  [nx('MOSFET ile motor çalıştır (IRLZ44N)'),()=>({parts:[P('wire',[0,6],[2,6],{col:'#e0452b'}),P('btn',[4,6],[4,12]),P('res',[2,12],[1,12],{value:10000}),P('fet',[6,12],[6,14],{model:'irlz44n'}),P('wire',[2,14],[1,14],{col:'#2b2b2b'}),P('mot',[4,21],[4,13]),P('diode',[3,13],[3,21],{model:'1n4001'}),P('wire',[0,21],[2,21],{col:'#e0452b'})]})],
+  [nx('Röle ile iki LED arasında geçiş'),()=>({parts:[P('rly',[6,10],[6,10]),P('wire',[0,12],[2,12],{col:'#e0452b'}),P('res',[3,10],[3,6],{value:330}),P('led',[4,6],[4,3],{color:'green',label:'NK'}),P('wire',[2,3],[1,3],{col:'#2b2b2b'}),P('res',[3,14],[3,18],{value:330}),P('led',[4,18],[4,21],{color:'red',label:'NA'}),P('wire',[2,21],[1,21],{col:'#2b2b2b'}),P('wire',[11,10],[13,10],{col:'#2b2b2b'}),P('btn',[9,14],[9,19]),P('wire',[11,19],[12,19],{col:'#e0452b'}),P('diode',[8,10],[8,14],{model:'1n4001'})]})],
   [nx('Butonla LED yak'),()=>({parts:[P('wire',[0,3],[2,3],{col:'#e0452b'}),P('btn',[3,3],[3,7]),P('res',[4,7],[4,11],{value:330}),P('led',[3,11],[3,14],{color:'green'}),P('wire',[4,14],[1,14],{col:'#2b2b2b'})]})],
 ];
 PRESETS.push(...GENEL);
@@ -3604,13 +3910,13 @@ document.addEventListener('click',e=>{
 let potRaf=0;
 document.addEventListener('input',e=>{
   if(e.target.id!=='potpos')return;
-  const p=S.parts.find(q=>q.id===ui.sel);if(!p||p.type!=='pot')return;
+  const p=S.parts.find(q=>q.id===ui.sel);if(!p||(p.type!=='pot'&&p.type!=='ldr'))return;
   p.pos=+e.target.value/100;const pc=$('potPct');if(pc)pc.textContent='%'+e.target.value;
   if(potRaf)return;
   potRaf=requestAnimationFrame(()=>{potRaf=0;const dyn=isDynamic();evaluate(dyn?{dt:0.001}:undefined);tdSample(ui.res);
     renderBoard();renderMsgs();renderPsu();renderDmm();drawScope();
-    const d=ui.res.parts[p.id];if(d){const dl=document.querySelector('#info dl');if(dl)dl.innerHTML=potDl(p,d);
-      const b=document.querySelector('#info .bar i'),pc=Math.min(100,Math.max(Math.abs(d.i12||0),Math.abs(d.i23||0))/potImax(p)*100);
+    const d=ui.res.parts[p.id];if(d){const dl=document.querySelector('#info dl');if(dl)dl.innerHTML=p.type==='ldr'?ldrDl(p,d):potDl(p,d);
+      const b=document.querySelector('#info .bar i'),pc=Math.min(100,p.type==='ldr'?d.p/LDRP*100:Math.max(Math.abs(d.i12||0),Math.abs(d.i23||0))/potImax(p)*100);
       if(b){b.style.width=pc+'%';b.style.background=pc>=100?'var(--burn)':pc>70?'var(--warn)':'var(--ok)'}}});
 });
 document.addEventListener('change',e=>{
@@ -3619,6 +3925,7 @@ document.addEventListener('change',e=>{
   if(t.id==='ledc')ui.ledColor=t.value;
   if(t.id==='dioc'&&DIODES[t.value])ui.dioModel=t.value;
   if(t.id==='potv')ui.potVal=+t.value;
+  if(t.id==='fetc'&&FETS[t.value])ui.fetModel=t.value;
   if(t.id==='bjtc'&&BJTS[t.value])ui.bjtModel=t.value;
   if(t.id==='chipc')ui.chip=t.value;
   if(t.id==='capv')ui.capVal=+t.value;
@@ -3630,9 +3937,10 @@ document.addEventListener('change',e=>{
   if(t.id==='selv'&&p){p.value=+t.value;commit()}
   if(t.id==='selc'&&p){p.color=t.value;commit()}
   if(t.id==='seldio'&&p&&DIODES[t.value]){p.model=t.value;ui.dioModel=t.value;commit()}
+  if(t.id==='selfet'&&p&&FETS[t.value]){p.model=t.value;ui.fetModel=t.value;commit()}
   if(t.id==='selbjt'&&p&&BJTS[t.value]){p.model=t.value;ui.bjtModel=t.value;commit()}
   if(t.id==='selpot'&&p&&POTV.includes(+t.value)){p.value=+t.value;ui.potVal=p.value;commit()}
-  if(t.id==='potpos'&&p&&p.type==='pot'){p.pos=+t.value/100;commit()}
+  if(t.id==='potpos'&&p&&(p.type==='pot'||p.type==='ldr')){p.pos=+t.value/100;commit()}
   if(t.id==='selcap'&&p){p.value=+t.value;commit()}
   if(t.id==='selind'&&p){p.value=+t.value;commit()}
   if(t.id==='selvdc'&&p){p.value=+t.value;commit()}
@@ -3785,7 +4093,7 @@ function cleanShared(o){
   const hole=q=>q&&typeof q==='object'&&int(q.r,0,13)&&int(q.c,0,COLS2-1)?{r:q.r,c:q.c}:null;
   const num=(v,lo,hi)=>typeof v==='number'&&isFinite(v)&&v>=lo&&v<=hi?v:null;
   const lab=v=>typeof v==='string'?v.replace(/[^\p{L}\p{M}\p{N} ′'+\-_.]/gu,'').slice(0,12):undefined;
-  const TYPES=['wire','res','led','diode','pot','bjt','cap','ind','vdc','sig','ic','seg','sw','btn'];
+  const TYPES=['wire','res','ldr','mot','buz','rly','fet','led','diode','pot','bjt','cap','ind','vdc','sig','ic','seg','sw','btn'];
   const parts=[];let id=1;
   for(const p of Array.isArray(o.parts)?o.parts.slice(0,400):[]){
     if(!p||!TYPES.includes(p.type))continue;
@@ -3797,9 +4105,10 @@ function cleanShared(o){
     if(p.type==='diode'){if(!Object.prototype.hasOwnProperty.call(DIODES,p.model))continue;q.model=p.model}
     if(p.type==='sig'){q.freq=num(p.freq,0.001,1e7)??1000;q.amp=num(p.amp,0,100)??1;if(p.wave==='square'||p.wave==='tri')q.wave=p.wave}
     if(p.type==='ic'){if(!Object.prototype.hasOwnProperty.call(ICS,p.chip))continue;q.chip=p.chip;q.a={r:6,c:a.c};q.b={r:6,c:a.c};if(a.c+ICS[p.chip].n/2>COLS2)continue}
-    if(p.type==='seg'){q.a={r:6,c:a.c};q.b={r:6,c:a.c};if(a.c+5>COLS2)continue}
+    if(p.type==='ldr')q.pos=num(p.pos,0,1)??0.5;
+    if(p.type==='seg'||p.type==='rly'){q.a={r:6,c:a.c};q.b={r:6,c:a.c};if(a.c+5>COLS2)continue}
     if(p.type==='sw'||p.type==='btn')q.on=p.on===true;
-    if(p.type==='bjt'){if(!Object.prototype.hasOwnProperty.call(BJTS,p.model)||a.r<2||a.r>11||a.c+2>=COLS2)continue;q.model=p.model;q.a={r:a.r,c:a.c};q.b={r:a.r,c:a.c+2}}
+    if(p.type==='bjt'||p.type==='fet'){if(!Object.prototype.hasOwnProperty.call(p.type==='fet'?FETS:BJTS,p.model)||a.r<2||a.r>11||a.c+2>=COLS2)continue;q.model=p.model;q.a={r:a.r,c:a.c};q.b={r:a.r,c:a.c+2}}
     if(p.type==='pot'){const v=num(p.value,1,1e7);if(v===null||a.r<2||a.r>11||a.c+2>=COLS2)continue;q.value=v;q.a={r:a.r,c:a.c};q.b={r:a.r,c:a.c+2};q.pos=num(p.pos,0,1)??0.5}
     if((p.type==='led'||p.type==='sw')&&lab(p.label))q.label=lab(p.label);
     parts.push(q);
@@ -3977,6 +4286,7 @@ function pinNames(C){
   if(C.kind==='rs')C.ffs.forEach(f=>{for(const [key,lab] of [['s1','S1'],['s2','S2'],['s3','S3'],['r1','R1'],['r2','R2'],['r3','R3'],['ck','CK'],['pr','PR′'],['clr','CLR′'],['q','Q'],['qn','Q′']])N[f[key]]=lab});
   if(C.kind==='jk'||C.kind==='dff')C.ffs.forEach((f,i)=>{const n=i+1;for(const [key,lab] of [['j','J'],['k','K'],['d','D'],['ck','CK'],['pr','PR′'],['clr','CLR′'],['q','Q'],['qn','Q′']])if(f[key])N[f[key]]=n+lab});
   if(C.kind==='comb'){const low={G2A:1,G2B:1,G:1};for(const [k,v] of Object.entries(C.ins))N[v]=k+(low[k]?'′':'');for(const [k,v] of Object.entries(C.outs))N[v]=k==='W'?'Y′':k+(C===ICS['74138']?'′':'')}
+  if(C.kind==='seq'){for(const [k,v] of Object.entries(C.ins))N[v]=pinLab(C,k)+(C.low&&C.low[k]?'′':'');for(const [k,v] of Object.entries(C.outs))N[v]=k}
   if(C.kind==='dec'){for(const [k,v] of Object.entries(C.ins))N[v]=k+(['LT','BI','RBI'].includes(k)?'′':'');for(const [k,v] of Object.entries(C.segs))N[v]=k+'′'}
   if(C.kind==='555'){[,'GND','TRIG','OUT','RESET′','CTRL','THR','DIS','VCC'].forEach((t,k)=>{if(t)N[k]=t})}
   if(C.kind==='opamp'){const ab=C.amps.length>1;C.amps.forEach((a,i)=>{const x=ab?'AB'[i]:'';N[a.out]='OUT'+x;N[a.inn]='IN−'+x;N[a.inp]='IN+'+x});N[C.vcc]='V+';N[C.gnd]=ab?'GND':'V−';if(!ab){N[1]='OFS';N[5]='OFS'}}
@@ -4034,7 +4344,7 @@ function pinoutSVG(C,chip){
   }else{
     // blok şema: her flip-flop ya da devre bir kutu; bacaklar çizgiyle kutuya bağlanır, kutunun içinde görevleri yazar
     const groups=C.ffs?C.ffs.map(f=>Object.entries(f).map(([key,k])=>({k,lab:{j:'J',k:'K',d:'D',ck:'CK',pr:'PR',clr:'CLR',q:'Q',qn:'Q′',s1:'S1',s2:'S2',s3:'S3',r1:'R1',r2:'R2',r3:'R3'}[key],neg:['pr','clr','qn'].includes(key),clk:key==='ck'}))):
-      [Array.from({length:C.n},(_,i)=>i+1).filter(k=>N[k]!=='VCC'&&N[k]!=='GND'&&N[k]!=='NC').map(k=>({k,lab:N[k].replace('′',''),neg:N[k].endsWith('′'),clk:false}))];
+      [Array.from({length:C.n},(_,i)=>i+1).filter(k=>N[k]!=='VCC'&&N[k]!=='GND'&&N[k]!=='NC').map(k=>{const clk=C.kind==='seq'&&C.ck.some(c=>C.ins[c]===k);return {k,lab:esc(N[k].replace('′','')),neg:N[k].endsWith('′')||(clk&&!C.edge),clk}})];
     groups.forEach((G,i)=>{
       const xs=G.map(p=>px(p.k)),tops=G.some(p=>top(p.k)),bots=G.some(p=>!top(p.k));
       const x0=Math.min(...xs)-20,x1=Math.max(...xs)+20,y0=tops?by+bh*0.28:by+bh*0.55,y1=bots?by+bh*0.72:by+bh*0.45;
@@ -4046,8 +4356,14 @@ function pinoutSVG(C,chip){
         g+=`<text x="${x}" y="${t?ye+(p.clk?24:18):ye-(p.clk?14:8)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#cfe0ee">${p.lab}</text>`});
     });
   }
-  return tx`${g}</svg><p class="hint" style="font-size:13px;margin:0">Üstten görünüş, çentik solda.${C.kind==='opamp'?tx(' Üçgenin − girişi eviren, + girişi evirmeyen giriştir.'):tx(' Küçük yuvarlak “değil” anlamına gelir (çıkış ters ya da giriş 0’da etkin).')}</p>`;
+  return tx`${g}</svg><p class="hint" style="font-size:13px;margin:0">Üstten görünüş, çentik solda.${C.kind==='opamp'?tx(' Üçgenin − girişi eviren, + girişi evirmeyen giriştir.'):C.kind==='seq'&&!C.edge?tx(' Saat girişindeki küçük yuvarlak, saatin 1’den 0’a inerken çalıştığını gösterir.'):tx(' Küçük yuvarlak “değil” anlamına gelir (çıkış ters ya da giriş 0’da etkin).')}</p>`;
 }
+const ICNOTE={
+  '7483':nx('A4 A3 A2 A1 ile B4 B3 B2 B1 sayılarını ve C0’ı (elde girişi) toplar. Sonuç Σ4 Σ3 Σ2 Σ1’de, 15’i aşan elde C4’te çıkar. Elde girişi kullanmıyorsan C0’ı 0’a bağla, yoksa sonuç 1 fazla çıkar.'),
+  '7485':nx('A ve B sayılarını karşılaştırır: büyükse OA>B, eşitse OA=B, küçükse OA<B çıkışı 1 olur. Tek entegre kullanırken IA=B girişini 1’e, IA>B ve IA<B girişlerini 0’a bağla.'),
+  '7490':nx('0’dan 9’a saymak için QA çıkışını (12) CKB girişine (1) bağla, saati CKA’ya (14) ver. Saat 1’den 0’a inerken sayar. Saymak için R0 ve R9 bacaklarını 0’a bağla: R0’ların ikisi de 1 (ya da boşta) kalırsa sayı 0’da, R9’ların ikisi de 1 kalırsa 9’da takılır.'),
+  '7493':nx('0’dan 15’e saymak için QA çıkışını (12) CKB girişine (1) bağla, saati CKA’ya (14) ver. Saat 1’den 0’a inerken sayar. R0(1) ve R0(2) ikisi de 1 (ya da boşta) kalırsa sayı 0’da takılır; saymak için 0’a bağla.'),
+  '74194':nx('Saat 0’dan 1’e çıkarken S1 S0’a göre çalışır: 1 1 iken A B C D’yi yükler, 0 1 iken sağa kaydırır (SR → QA), 1 0 iken sola kaydırır (SL → QD), 0 0 iken bekler. CLR 0 olursa hepsi silinir; çalışması için CLR’yi 1’e bağla.')};
 function dsTruth(C,chip){
   if(C.kind==='opamp')return tx('<p style="margin:4px 0">Geri besleme yokken: IN+ &gt; IN− ise çıkış + beslemeye, IN+ &lt; IN− ise − beslemeye yakın olur (karşılaştırıcı). Çıkıştan IN−’ye direnç bağlanınca (negatif geri besleme) iki giriş eşit kalır: eviren yükselteçte V<sub>çıkış</sub> = −(Rf/Rg)·V<sub>giriş</sub>, evirmeyende V<sub>çıkış</sub> = (1 + Rf/Rg)·V<sub>giriş</sub>.</p>');
   const row=c=>`<tr>${c.map(x=>`<td>${x}</td>`).join('')}</tr>`,T=(h,r)=>`<div class="scroll"><table class="gt"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(row).join('')}</tbody></table></div>`,b=v=>v?1:0;
@@ -4057,6 +4373,12 @@ function dsTruth(C,chip){
   if(C.kind==='dff')return T(['PR′','CLR′','CK','D','Q'],[[0,1,'x','x',1],[1,0,'x','x',0],[0,0,'x','x',tx('geçersiz')],[1,1,'↑',1,1],[1,1,'↑',0,0],[1,1,'0','x',tx('değişmez')]]);
   if(chip==='74138'){const r=[['0','x','x','x x x',tx('hepsi 1')],['x','1','x','x x x',tx('hepsi 1')],['x','x','1','x x x',tx('hepsi 1')]];for(let n=0;n<8;n++)r.push(['1','0','0',`${n>>2&1} ${n>>1&1} ${n&1}`,tx`Y${n}′ = 0, diğerleri 1`]);return T(['G1','G2A′','G2B′','C B A',tx('Çıkışlar')],r)}
   if(chip==='74151'){const r=[['1','x x x','0','1']];for(let n=0;n<8;n++)r.push(['0',`${n>>2&1} ${n>>1&1} ${n&1}`,'D'+n,'D'+n+'′']);return T(['G′','C B A','Y','Y′'],r)}
+  const nt=ICNOTE[chip]?`<p class="hint" style="font-size:13px;margin:4px 0 0">${esc(tx(ICNOTE[chip]))}</p>`:'';
+  if(chip==='7483')return T(['A','B','C0','C4','Σ4 Σ3 Σ2 Σ1'],[['0011 (3)','0101 (5)',0,0,'1000 (8)'],['0111 (7)','0111 (7)',1,0,'1111 (15)'],['1001 (9)','1000 (8)',0,1,'0001 (17)'],['1111 (15)','1111 (15)',1,1,'1111 (31)']])+nt;
+  if(chip==='7485')return T([tx('Girişler'),'IA&gt;B','IA=B','IA&lt;B','OA&gt;B','OA=B','OA&lt;B'],[['A &gt; B','x','x','x',1,0,0],['A &lt; B','x','x','x',0,0,1],['A = B','x',1,'x',0,1,0],['A = B',1,0,0,1,0,0],['A = B',0,0,1,0,0,1]])+nt;
+  if(chip==='7490')return T(['R0(1)','R0(2)','R9(1)','R9(2)','QD QC QB QA'],[[1,1,0,'x','0 0 0 0'],[1,1,'x',0,'0 0 0 0'],['x','x',1,1,'1 0 0 1 (9)'],[0,'x',0,'x',tx('sayar')],['x',0,'x',0,tx('sayar')],[0,'x','x',0,tx('sayar')],['x',0,0,'x',tx('sayar')]])+nt;
+  if(chip==='7493')return T(['R0(1)','R0(2)','QD QC QB QA'],[[1,1,'0 0 0 0'],[0,'x',tx('sayar')],['x',0,tx('sayar')]])+nt;
+  if(chip==='74194')return T(['CLR′','CK','S1','S0','QA','QB','QC','QD'],[[0,'x','x','x',0,0,0,0],[1,'↑',1,1,'A','B','C','D'],[1,'↑',0,1,'SR','QA','QB','QC'],[1,'↑',1,0,'QB','QC','QD','SL'],[1,'x',0,0,...Array(4).fill(tx('değişmez'))]])+nt;
   if(C.kind==='dec'){const r=[];for(let n=0;n<10;n++)r.push(['1','1',`${n>>3&1} ${n>>2&1} ${n>>1&1} ${n&1}`,n]);r.push(['0','1','x x x x',tx('8 (bütün segmentler)')],['x','0','x x x x',tx('boş (hepsi sönük)')]);return tx`${T(['LT′','BI′','D C B A',tx('Display’de')],r)}<p class="hint" style="font-size:13px;margin:0">Segment çıkışları (a′–g′) 0’da etkindir; ortak anotlu display ile kullanılır.</p>`}
   if(C.kind==='555')return tx('<p style="margin:4px 0">RESET′ = 0 ise çıkış 0 olur. TRIG ⅓ VCC’nin altına inince çıkış 1, THR ⅔ VCC’yi geçince çıkış 0 olur. Kararsız (astable) bağlantıda frekans f ≈ 1,44 / ((R1 + 2·R2)·C).</p>');
   return '';
@@ -4075,7 +4397,7 @@ const CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentCol
 function dsBody(chip){
   const C=ICS[chip];
   return tx`<h4 class="dsh">Bağlantı şeması</h4>${pinoutSVG(C,chip)}
-    <h4 class="dsh">${C.kind==='555'||C.kind==='opamp'?tx('Çalışma kuralı'):tx('Doğruluk tablosu')}</h4>${dsTruth(C,chip)}
+    <h4 class="dsh">${C.kind==='555'||C.kind==='opamp'||C.kind==='seq'?tx('Çalışma kuralı'):tx('Doğruluk tablosu')}</h4>${dsTruth(C,chip)}
     <h4 class="dsh">Besleme ve sınır değerler</h4><ul class="dsl">${dsLimits(C,chip)}</ul>`;
 }
 function dsSummary(chip){
@@ -4084,7 +4406,7 @@ function dsSummary(chip){
 }
 // ---- entegre kataloğu ----
 let ktOpen=null,ktFilt='';
-const ktGroup=C=>C.kind==='opamp'?'opamp':C.kind==='gates'?'gates':(C.kind==='dff'||C.kind==='jk'||C.kind==='rs')?'ff':C.kind==='555'?'555':'comb';
+const ktGroup=C=>C.kind==='opamp'?'opamp':C.kind==='gates'?'gates':(C.kind==='dff'||C.kind==='jk'||C.kind==='rs')?'ff':C.kind==='seq'?'seq':C.grp?C.grp:C.kind==='555'?'555':'comb';
 function ktRender(){
   const q=$('ktQ').value.trim().toLocaleLowerCase('tr');
   const items=Object.entries(ICS).filter(([k,C])=>!HIDDEN_ICS.includes(k)&&(!ktFilt||ktGroup(C)===ktFilt)&&(!q||(k+' '+C.name+' '+tx(C.desc)).toLocaleLowerCase('tr').includes(q))).sort(icSort);
@@ -4145,22 +4467,26 @@ function kirchhoff(){
   if(!S.supply.on)return {err:tx('Kirchhoff denklemleri için güç kaynağını aç. Kapalıyken devrede akım yok.')};
   const par={},find=x=>{while(par[x]!==undefined&&par[x]!==x)x=par[x];return x},uni=(a,b)=>{a=find(a);b=find(b);if(a!==b){if(a===0||a===1)par[b]=a;else par[a]=b}};
   const used=S.parts.filter(p=>!p.burnt);
-  for(const p of used)if(p.type==='wire'||p.type==='ind'||(p.type==='btn'&&p.on)){const a=nodeA(p),b=nodeB(p);if(par[a]===undefined)par[a]=a;if(par[b]===undefined)par[b]=b;uni(a,b)}
+  for(const p of used)if(p.type==='wire'||p.type==='ind'||(p.type==='btn'&&p.on)){const a=nodeA(p),b=nodeB(p);if(par[a]===undefined)par[a]=a;if(par[b]===undefined)par[b]=b;uni(a,b)}else if(p.type==='rly'){const a=rlyNode(p,'COM'),b=rlyNode(p,rlyOn(p)?'NA':'NK');if(par[a]===undefined)par[a]=a;if(par[b]===undefined)par[b]=b;uni(a,b)}
   const G=n=>{if(par[n]===undefined)par[n]=n;return find(n)};
   const cnt={},name={},els=[];let nr=0,nl=0,ne=0,nd=0;
   const loc=n=>n===0?tx('− ray'):n===1?tx('+ ray'):n<2+COLS?tx`üst ${n-1}`:tx`alt ${n-1-COLS}`;
   // aynı yarıdaki sütunları tek yerde toplar: "üst 19, 23"
   const locs=ns=>{const g={},o=[];ns.forEach(n=>{if(n<2){o.push(loc(n));return}const h=n<2+COLS?'u':'a';(g[h]=g[h]||[]).push(n<2+COLS?n-1:n-1-COLS)});
     for(const [h,c] of Object.entries(g)){c.sort((x,y)=>x-y);o.push(h==='u'?tx`üst ${c.join(', ')}`:tx`alt ${c.join(', ')}`)}return o.join('; ')};
-  let np=0;
+  let np=0;const pnm=partNames();
   for(const p of used){
-    if(p.type==='bjt'){const d=r.parts[p.id];if(!d)continue;const T=bjtOf(p),s=T.pnp?-1:1,nmq='Q'+(els.filter(e=>e.q).length/2+1);
+    if(p.type==='bjt'){const d=r.parts[p.id];if(!d)continue;const T=bjtOf(p),s=T.pnp?-1:1,nmq=pnm[p.id];
       const [X,Y]=d.st<0?['C','E']:['E','C'];
       els.push({q:true,p:{type:'bjt'},a:G(bjtNode(p,'B')),b:G(bjtNode(p,X)),nm:nmq+'(B–'+X+')',v:s*(d.st<0?d.vbc:d.vbe||0),i:s*(d.ib||0),val:T.name+' baz'});
       els.push({q:true,p:{type:'bjt'},a:G(bjtNode(p,Y)),b:G(bjtNode(p,X)),nm:nmq+'('+Y+'–'+X+')',v:s*(d.st<0?d.vec:d.vce||0),i:s*(d.st<0?d.it:d.ic||0),val:T.name+(d.st<0?tx(' (ters)'):tx(' kollektör'))});continue}
     if(p.type==='pot'){const d=r.parts[p.id];if(!d)continue;const [r1,r2]=potR(p),w=G(potNode(p)),k=++np;
       els.push({p:{type:'res',value:r1,id:p.id},a:G(nodeA(p)),b:w,nm:`P${k}(1–2)`,v:d.v12,i:d.i12,val:fmtR(Math.round(r1))});
       els.push({p:{type:'res',value:r2,id:p.id},a:w,b:G(nodeB(p)),nm:`P${k}(2–3)`,v:d.v23,i:d.i23,val:fmtR(Math.round(r2))});continue}
+    if(p.type==='ldr'||p.type==='mot'||p.type==='rly'){const d=r.parts[p.id];if(!d)continue;const R=p.type==='rly'?RLY.r:ohmOf(p),y=p.type==='rly';
+      els.push({p:{type:'res',value:R,id:p.id},a:G(y?rlyNode(p,'B1'):nodeA(p)),b:G(y?rlyNode(p,'B2'):nodeB(p)),nm:y?tx('Röle bobini'):pnm[p.id],v:d.v,i:d.i,val:fmtR(+R.toPrecision(4))});continue}
+    if(p.type==='buz'||p.type==='fet'){const d=r.parts[p.id];if(!d)continue;const y=p.type==='fet';
+      els.push({fe:y,p:{type:p.type},a:G(y?fetNode(p,'D'):nodeA(p)),b:G(y?fetNode(p,'S'):nodeB(p)),nm:pnm[p.id]+(y?'(D–S)':''),v:d.v,i:d.i,val:y?fetOf(p).name:tx('Buzzer')});continue}
     if(!['res','led','vdc','diode'].includes(p.type))continue;
     const d=r.parts[p.id];if(!d)continue;
     const a=G(nodeA(p)),b=G(nodeB(p));
@@ -4192,6 +4518,7 @@ function kirchhoff(){
   if(els.some(e=>e.p&&e.p.type==='led'))warn.push(tx('LED’in akımı doğrusal olmadığı için simülasyondan alındı.'));
   if(els.some(e=>e.p&&e.p.type==='diode'))warn.push(tx('Diyotun akımı doğrusal olmadığı için simülasyondan alındı.'));
   if(els.some(e=>e.nm.startsWith('P')&&e.nm.includes('(')))warn.push(tx('Potansiyometre, sürgünün iki yanındaki iki ayrı direnç gibi yazıldı: 1–2 arası ve 2–3 arası.'));
+  if(els.some(e=>e.fe))warn.push(tx('MOSFET’in gate’inden akım geçmediği için yalnız drain-source arasındaki kol yazıldı; akımı simülasyondan alındı.'));
   if(els.some(e=>e.q))warn.push(tx('Transistör, baz-emiter ve kollektör-emiter arasındaki iki kol olarak yazıldı; akımları simülasyondan alındı.'));
   if(used.some(p=>p.type==='btn'))warn.push(tx('Basılı buton kablo gibi, bırakılmış buton açık devre sayıldı.'));
   // düğüm gerilimleri
@@ -4272,10 +4599,10 @@ const holeName=q=>q.r===0||q.r===12?tx('+ ray'):q.r===1||q.r===13?tx('− ray'):
 function measRows(){
   const rows=[],names=partNames();
   for(const p of S.parts){
-    if(p.burnt||!['res','led','diode','bjt'].includes(p.type))continue;
-    const nm=names[p.id]||'',bj=p.type==='bjt';
-    const what=p.type==='res'?fmtR(p.value):p.type==='led'?tx`${tx(LEDS[p.color].name)} LED`:bj?bjtOf(p).name:tx(dioOf(p).name);
-    rows.push({key:p.id+':V',id:p.id,q:'V',nm,what,label:bj?tx('Gerilim (C–E)'):tx('Gerilim'),unit:'V'},{key:p.id+':I',id:p.id,q:'I',nm,what,label:bj?tx('Kollektör akımı'):tx('Akım'),unit:'mA'});
+    if(p.burnt||!['res','led','diode','bjt','fet','ldr','mot','buz'].includes(p.type))continue;
+    const nm=names[p.id]||'',bj=p.type==='bjt',fe=p.type==='fet';
+    const what=p.type==='res'?fmtR(p.value):p.type==='led'?tx`${tx(LEDS[p.color].name)} LED`:bj?bjtOf(p).name:fe?fetOf(p).name:p.type==='ldr'?fmtR(+ldrR(p).toPrecision(2)):p.type==='mot'?tx('DC motor'):tx(dioOf(p).name);
+    rows.push({key:p.id+':V',id:p.id,q:'V',nm,what,label:bj?tx('Gerilim (C–E)'):fe?tx('Gerilim (D–S)'):tx('Gerilim'),unit:'V'},{key:p.id+':I',id:p.id,q:'I',nm,what,label:bj?tx('Kollektör akımı'):fe?tx('Drain akımı'):tx('Akım'),unit:'mA'});
   }
   return rows;
 }
@@ -4775,6 +5102,9 @@ function edMultiSym(p,G){
     const ax=-8+(G+8)*0.62,ay=6+(G-20)*0.62,ang=Math.atan2(G-20,G+8)*180/Math.PI+(pnp?180:0);
     g+=`<path d="M0 0l-9 -4.5v9z" fill="${k}" transform="translate(${ax} ${ay}) rotate(${ang})"/>`;
     return g}
+  if(p.type==='fet'){ // N kanal MOSFET: solda gate, sağ üstte drain, sağ altta source
+    return `<circle cx="6" cy="0" r="22" fill="#fff" stroke="${k}" stroke-width="1.4"/>`+L([[-G,0],[-9,0]])+`<path d="M-9 -11V11" stroke="${k}" stroke-width="2.2"/><path d="M-3 -14V-7M-3 -3.5V3.5M-3 7V14" stroke="${k}" stroke-width="2.8"/>`+
+      L([[-3,-10.5],[12,-10.5],[12,-G+12],[G,-G+12],[G,-G]])+L([[-3,10.5],[12,10.5],[12,G-12],[G,G-12],[G,G]])+L([[-3,0],[12,0],[12,10.5]])+`<path d="M-2 0l8 -4v8z" fill="${k}"/>`}
   if(p.type==='opamp'){const x0=-G*0.45,x1=G*0.7,h=G*0.9,xb=-G*0.72,yi=G*0.45;
     return `<path d="M${x0} ${-h}L${x1} 0L${x0} ${h}Z" fill="#fff" stroke="${k}" stroke-width="1.6"/>`+L([[-G,-G],[xb,-G],[xb,-yi],[x0,-yi]])+L([[-G,G],[xb,G],[xb,yi],[x0,yi]])+L([[x1,0],[G,0]])}
   return '';
@@ -5270,7 +5600,17 @@ function noise(dur,vol,freq){const c=actx();if(!c)return;const n=Math.floor(c.sa
   for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.5);
   const src=c.createBufferSource(),lp=c.createBiquadFilter(),g=c.createGain();src.buffer=b;lp.type='lowpass';lp.frequency.value=freq||1500;g.gain.value=vol||0.5;
   src.connect(lp);lp.connect(g);g.connect(c.destination);src.start()}
+// buzzer: devrede öterken sürekli ve kısık bir ses
+let buzO=null;
+function buzSync(){
+  const c=ui.res&&SET.sound&&!document.hidden&&!$('v-masa').hidden&&S.supply.on&&S.parts.some(p=>p.type==='buz'&&!p.burnt&&buzOn(ui.res.parts[p.id]))?actx():null;
+  if(c&&!buzO){const o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=2300;g.gain.setValueAtTime(0.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(0.03,c.currentTime+0.02);o.connect(g);g.connect(c.destination);o.start();buzO={o,g}}
+  else if(!c&&buzO){const {o,g}=buzO,t=SND.ctx.currentTime;buzO=null;g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0.0001,t,0.01);o.stop(t+0.08)}
+}
+['sdm-render','hashchange'].forEach(t=>window.addEventListener(t,()=>setTimeout(buzSync,0)));
+document.addEventListener('visibilitychange',buzSync);
 const SFX={
+  rly:()=>{tone(300,0.03,'square',0.07);tone(190,0.04,'square',0.06,0,0.05)},
   ui:()=>tone(1700,0.03,'square',0.035),
   tick:()=>tone(2200,0.025,'sine',0.08),
   wire:()=>{tone(950,0.035,'triangle',0.13);tone(1500,0.03,'triangle',0.09,0,0.035)},
@@ -5347,12 +5687,206 @@ $('gAkimDemo').addEventListener('click',()=>{
   setTimeout(()=>toast(tx('Kırmızı uç + raya, siyah uç direncin sırasına takılı. Akım multimetrenin içinden geçiyor.')),150);
 });
 
+// ---- Öğren: yönlendirmeli dersler ----
+// Ders, gerçek masanın üstünde 15 sütunluk küçük bir breadboard ile çalışır. Açılınca kullanıcının devresi kenara
+// alınır, kapanınca aynen geri gelir; ders sırasında hiçbir şey kaydedilmez.
+// Her ders büyük adımlardan oluşur. "tak" adımı kendiliğinden üçe bölünür: aracı seç, ilk delik, ikinci delik.
+{
+const KEY='sanal-deney-ogren',done=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
+const KIRMIZI='#e0452b',SIYAH='#2b2b2b',YE='#1fae5b',MA='#2f8cff',TU='#ff8a00';
+const P=(type,a,b,o)=>({type,a:{r:a[0],c:a[1]},b:{r:b[0],c:b[1]},...o});
+const oku=(txt,nets,o)=>({k:'oku',txt,nets,...o}),tak=(type,a,b,txt,o)=>({k:'tak',type,a,b,txt,...o}),guc=(txt,o)=>({k:'guc',txt,want:true,...o});
+const arti=(c)=>tak('wire',[0,c],[2,c],nx('Kırmızı kablo elektriği + rayından devreye getirir.'),{set:{wireCol:KIRMIZI}}),eksi=c=>tak('wire',[2,c],[1,c],nx('Siyah kablo devreyi − rayına bağlar, böylece akımın dönüş yolu tamamlanır.'),{set:{wireCol:SIYAH}});
+const ldrV=q=>S.parts.find(p=>p.type===q);
+const DERS=[
+ {id:'breadboard',ad:nx('Breadboard’u tanı'),alt:nx('Hangi delikler birbirine bağlı?'),son:nx('Artık püf noktasını biliyorsun: aynı sütundaki 5 delik birbirine bağlı, yan sütunlar bağlı değil, ortadaki kanal ikiye böler, raylar boydan boya bağlı. Ayrı sütunları birleştirmek için kablo takarsın.'),
+  ad2:[
+  oku(nx('Bu bir breadboard. Parçaların bacaklarını deliklere takarak, lehim yapmadan devre kurarsın.')),
+  oku(nx('İçini görelim! Deliklerin altında metal şeritler var. Aynı şeridin üstündeki delikler birbirine bağlıdır.'),'hepsi'),
+  {k:'sor',txt:nx('Yeşil yanan 5 delik aynı şeridin üstünde, yani birbirine bağlı. Birine dokun.'),nets:[[2,3,YE]],ok:n=>n===netOf(2,3)},
+  oku(nx('Sanki 5 delik tek bir delikmiş gibi düşün. İki parçanın bacağını aynı sütuna takarsan birbirine bağlanırlar.'),[[2,3,YE]]),
+  {k:'sor',txt:nx('Sıra sende: turuncu işaretli c7 deliğine bağlı başka bir deliğe dokun.'),mark:[4,6],ok:(n,r,c)=>n===netOf(4,6)&&!(r===4&&c===6),iyi:nx('Doğru! Aynı sütunun a, b, c, d, e delikleri birbirine bağlı.')},
+  oku(nx('Ortadaki kanal sütunu ikiye böler. Üstteki a–e delikleri ile alttaki f–j delikleri birbirine bağlı değildir.'),[[2,6,YE],[7,6,MA]]),
+  oku(nx('Yan yana duran sütunlar da bağlı değildir. Her renk ayrı bir şerit.'),[[2,5,YE],[2,6,TU],[2,7,MA]]),
+  {k:'sor',txt:nx('Kenardaki uzun sıralara ray denir. Kırmızı + rayında istediğin bir deliğe dokun.'),nets:[[0,0,KIRMIZI]],ok:(n,r)=>r===0},
+  oku(nx('Bütün sıra birlikte yanıyor: ray boydan boya bağlıdır. Güç kaynağının + ucu kırmızı raya, − ucu mavi raya gelir. Bu uygulamada alttaki raylar da kaynağa bağlıdır; gerçek breadboard’da onlara ayrıca kablo çekersin.'),[[0,0,KIRMIZI],[1,0,MA],[12,0,KIRMIZI],[13,0,MA]]),
+  tak('wire',[4,3],[4,9],nx('Ayrı iki sütunu kabloyla birleştirelim.'),{set:{wireCol:YE}}),
+  oku(nx('Kablo iki şeridi birleştirdi. Şimdi 4. sütun ile 10. sütunun bütün delikleri birbirine bağlı.'),[[2,3,YE],[2,9,YE]])]},
+ {id:'led',ad:nx('İlk LED’ini yak'),alt:nx('Kablo, direnç ve LED'),son:nx('Akım + rayından çıktı, dirençten ve LED’den geçip − rayına döndü. Yol kapalı bir halka olduğu için LED yandı. Direnç akımı sınırlar; olmasaydı LED yanıp bozulurdu.'),
+  ad2:[oku(nx('Bir devre, akımın dolaşacağı kapalı bir yoldur: + rayından çıkar, parçalardan geçer, − rayına döner. Bu yolu birlikte kuralım.'),[[0,0,KIRMIZI],[1,0,MA]]),
+  arti(2),tak('res',[3,2],[3,6],nx('Direnç, LED’e fazla akım gitmesini önler.'),{set:{resVal:330}}),
+  oku(nx('Kablonun ucu ile direncin bacağı aynı sütunda. Aynı şeritte oldukları için birbirine bağlandılar.'),[[2,2,YE]]),
+  tak('led',[4,6],[4,10],nx('LED’in + bacağı dirençle aynı sütuna gelecek.'),{set:{ledColor:'red'}}),eksi(10),guc(nx('Devre hazır. Güç kaynağını aç!'))]},
+ {id:'yon',ad:nx('LED’in yönü'),alt:nx('Ters takılırsa ne olur?'),son:nx('LED akımı tek yönde geçirir. + bacağı + tarafa, − bacağı − tarafa bakmalı. Gerçek LED’de uzun bacak + bacağıdır. Direncin ise yönü yoktur, iki türlü de takabilirsin.'),
+  hazir:[P('wire',[0,2],[2,2],{col:KIRMIZI}),P('res',[3,2],[3,6],{value:330}),P('led',[4,10],[4,6],{color:'green'}),P('wire',[2,10],[1,10],{col:SIYAH})],
+  ad2:[oku(nx('Devreyi senin için kurdum ama LED’i bilerek ters taktım. Bakalım ne olacak?')),guc(nx('Gücü aç.')),
+  oku(nx('Yanmadı! LED akımı tek yönde geçirir. Üstündeki + işareti − rayına bağlı tarafta kalmış. LED’i çıkarıyorum, doğrusunu sen tak.')),
+  tak('led',[4,6],[4,10],nx('Bu kez + bacağı dirençle aynı sütuna gelecek.'),{set:{ledColor:'green'},once(){S.parts=S.parts.filter(p=>p.type!=='led');S.supply.on=false}}),guc(nx('Gücü yeniden aç.'))]},
+ {id:'buton',ad:nx('Butonla LED yak'),alt:nx('Yolu açıp kapatmak'),son:nx('Buton bırakılınca yolda boşluk oluşur, akım geçemez. Basınca yol kapanır ve LED yanar. Evdeki lamba anahtarı da böyle çalışır. Butona dokunup denemeye devam edebilirsin.'),
+  ad2:[arti(2),tak('btn',[3,2],[3,5],nx('Buton, akımın yolunu açıp kapatan bir kapı gibidir.')),tak('res',[4,5],[4,8],nx('LED’i koruyacak direnç.'),{set:{resVal:330}}),tak('led',[3,8],[3,11],nx('LED’in + bacağı yine dirençle aynı sütunda.'),{set:{ledColor:'yellow'}}),eksi(11),guc(nx('Gücü aç. Butona basılmadığı için LED hemen yanmayacak.')),{k:'buton',txt:nx('Şimdi butona dokun!')}]},
+ {id:'buzzer',ad:nx('Buzzer çal'),alt:nx('Küçük bir kapı zili'),son:nx('Butona basınca akım buzzer’dan geçti ve buzzer öttü. Kapı zili de böyle çalışır. Ses duymadıysan Ayarlar’da sesin açık olduğuna bak.'),
+  ad2:[arti(2),tak('btn',[3,2],[3,6],nx('Zilin düğmesi.')),tak('buz',[4,6],[4,11],nx('Buzzer’ın + bacağı butonla aynı sütuna gelecek.')),eksi(11),guc(nx('Gücü aç.')),{k:'buton',txt:nx('Zili çal: butona dokun!')}]},
+ {id:'seri',ad:nx('İki LED’i seri bağla'),alt:nx('Arka arkaya tek yol'),son:nx('Seri bağlamada tek yol vardır: aynı akım önce bir LED’den, sonra öbüründen geçer. Kaynağın gerilimi aralarında paylaşılır. LED’lerden birini çıkarırsan yol kopar ve ikisi de söner.'),
+  ad2:[arti(1),tak('res',[3,1],[3,4],nx('İki LED için de tek direnç yeter, çünkü aynı akım geçer.'),{set:{resVal:100}}),tak('led',[4,4],[4,8],nx('Birinci LED.'),{set:{ledColor:'red'}}),tak('led',[3,8],[3,12],nx('İkinci LED, birincinin bittiği sütunda başlar.'),{set:{ledColor:'red'}}),
+  oku(nx('Birinci LED’in − bacağı ile ikincinin + bacağı aynı sütunda: arka arkaya bağlandılar.'),[[2,8,YE]]),eksi(12),guc(nx('Gücü aç.'))]},
+ {id:'paralel',ad:nx('İki LED’i paralel bağla'),alt:nx('Yan yana iki yol'),son:nx('Paralel bağlamada her LED’in kendi yolu vardır. Birini çıkarsan öbürü yanmaya devam eder. Evdeki lambalar da paralel bağlıdır.'),
+  hazir:[P('wire',[0,1],[2,1],{col:KIRMIZI}),P('res',[3,1],[3,4],{value:330}),P('led',[4,4],[4,7],{color:'red'}),P('wire',[2,7],[1,7],{col:SIYAH})],
+  ad2:[oku(nx('İlk LED’in yolu hazır. Yanına ikinci bir yol kuracağız. İki yol da aynı raylara bağlanacak.'),[[0,0,KIRMIZI],[1,0,MA]]),arti(8),tak('res',[3,8],[3,11],nx('İkinci yolun kendi direnci olur.'),{set:{resVal:330}}),tak('led',[4,11],[4,14],nx('İkinci LED.'),{set:{ledColor:'green'}}),eksi(14),guc(nx('Gücü aç. İki yoldan da akım geçecek.'))]},
+ {id:'pot',ad:nx('Parlaklığı ayarla'),alt:nx('Potansiyometre ile'),son:nx('Potansiyometre, çevirince değeri değişen bir dirençtir. Direnç azalınca akım artar ve LED parlaklaşır. Radyonun ses düğmesi de böyle çalışır.'),
+  ad2:[arti(4),tak('pot',[6,5],null,nx('Potansiyometrenin 3 bacağı vardır. Orta bacağın deliğine dokunman yeter.'),{set:{potVal:5000}}),tak('res',[3,5],[3,9],nx('Direnç orta bacakla aynı sütundan başlar.'),{set:{resVal:330}}),tak('led',[4,9],[4,13],nx('LED’in + bacağı dirençle aynı sütunda.'),{set:{ledColor:'blue'}}),eksi(13),guc(nx('Gücü aç.')),
+  {k:'kaydir',of:'pot',txt:nx('Kaydırıcıyı en sola çek ve bırak: LED parlaklaşacak.'),ok:p=>p.pos<0.15},{k:'kaydir',of:'pot',txt:nx('Şimdi en sağa çek ve bırak: LED sönükleşecek.'),ok:p=>p.pos>0.85}]},
+ {id:'ldr',ad:nx('Işığı algıla'),alt:nx('Işık sensörü (LDR) ile'),son:nx('LDR’ye ışık gelince direnci azalır, akım artar ve LED parlar. Karanlıkta direnci çok büyür, LED söner. Otomatik sokak lambaları da ışığı buna benzer bir parçayla algılar.'),
+  ad2:[arti(2),tak('ldr',[3,2],[3,6],nx('LDR ışığı algılayan bir dirençtir. Yönü yoktur.')),tak('res',[4,6],[4,9],nx('LED’i koruyacak direnç.'),{set:{resVal:330}}),tak('led',[3,9],[3,12],nx('LED’in + bacağı dirençle aynı sütunda.'),{set:{ledColor:'yellow'}}),eksi(12),guc(nx('Gücü aç.')),
+  {k:'kaydir',of:'ldr',txt:nx('Işığı artır: kaydırıcıyı en sağa, parlağa çek ve bırak.'),ok:p=>p.pos>0.85},{k:'kaydir',of:'ldr',txt:nx('Şimdi karanlık yap: kaydırıcıyı en sola çek ve bırak.'),ok:p=>p.pos<0.15}]},
+ {id:'motor',ad:nx('Motoru döndür'),alt:nx('Elektrikle hareket'),son:nx('Akım motordan geçince pervane döndü. Motorun iki ucunun yerini değiştirirsen ters yöne döner.'),
+  ad2:[arti(3),tak('mot',[4,3],[4,10],nx('Motorun iki ucu da farklı sütunlara gelmeli.')),eksi(10),guc(nx('Gücü aç, pervaneye bak.'))]},
+ {id:'olc',ad:nx('Gerilimi ölç'),alt:nx('Multimetrenin ilk kullanımı'),dmm:1,son:()=>tx`Direncin iki ucu arasında ${fmtV(Math.abs(ui.res.meter.v||0))} okudun. Kaynak 5 V veriyor, geri kalanı LED’in üstünde. Gerilim ölçerken multimetrenin iki ucunu parçanın iki yanına değdirirsin.`,
+  hazir:[P('wire',[0,2],[2,2],{col:KIRMIZI}),P('res',[3,2],[3,7],{value:330}),P('led',[4,7],[4,11],{color:'red'}),P('wire',[2,11],[1,11],{col:SIYAH})],
+  ad2:[oku(nx('Devre hazır. Direncin iki ucu arasındaki gerilimi multimetreyle ölçelim.'),[[2,2,TU],[2,7,MA]]),guc(nx('Önce gücü aç.')),{k:'mod',txt:nx('Multimetreyi V⎓ kademesine al. Bu, pil gibi düz gerilimi ölçer.')},
+  tak('red',[6,2],null,nx('Kırmızı uç, direncin + tarafına gelecek.')),tak('black',[6,7],null,nx('Siyah uç, direncin öbür tarafına gelecek.'))]},
+];
+const ARAC={wire:nx('Kablo'),res:nx('Direnç'),led:'LED',btn:nx('Buton'),buz:nx('Buzzer'),mot:nx('Motor'),pot:nx('Potansiyometre'),ldr:nx('Işık sensörü (LDR)'),red:nx('Kırmızı uç'),black:nx('Siyah uç')};
+const yer=(r,c)=>r===0||r===12?tx('+ rayındaki'):r===1||r===13?tx('− rayındaki'):'abcdefghij'[r-2]+(c+1);
+let D=null,L=[],i=0,eski=null,uy='',iyi='',snaps={},bitti=false;
+const cur=()=>bitti?null:L[i];
+// büyük adımı küçük adımlara böl
+function ac(d){const o=[];d.ad2.forEach((a,m)=>{
+  if(a.k!=='tak'){o.push({...a,m});return}
+  const uc=a.b!==null;
+  o.push({...a,k:'arac',m});o.push({...a,k:'delik',m,at:a.a,n:1,uc});if(uc)o.push({...a,k:'delik',m,at:a.b,n:2,uc})});return o}
+// satırın metal şeridi (svg birimiyle): raylar boydan boya, sütunlar 5 delik
+const serit=(r,c)=>[0,1,12,13].includes(r)?{x:22,y:hy(r)-9,w:BW()-44,h:18}:{x:hx(c)-10,y:hy(r<7?2:7)-11,w:20,h:hy(r<7?6:11)-hy(r<7?2:7)+22};
+const ciz=(r,c,col)=>{const q=serit(r,c),ray=q.w>q.h;return `<rect x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}" rx="9" fill="${col}" opacity=".34"/><path d="${ray?`M${hx(0)} ${hy(r)}H${hx(COLS-1)}`:`M${hx(c)} ${q.y+11}V${q.y+q.h-11}`}" stroke="${col}" stroke-width="4" stroke-linecap="round" opacity=".9"/>`};
+const netsOf=s=>{if(!s)return [];if(s.nets==='hepsi'){const a=[[0,0,KIRMIZI],[1,0,MA],[12,0,KIRMIZI],[13,0,MA]];for(let c=0;c<COLS;c++)a.push([2,c,c%2?YE:TU],[7,c,c%2?YE:TU]);return a}
+  if(s.k==='delik'){const a=[[...s.at,YE]];if(s.n===2)a.push([...s.a,TU]);return a}
+  return s.nets||[]};
+const btnPart=()=>S.parts.find(p=>p.type==='btn');
+// takılacak delik doluysa aynı şeritte boş bir delik göster
+const bos=(r,c)=>{if(!occupied(r,c))return [r,c];const n=netOf(r,c);for(let q=0;q<14;q++)for(let k=0;k<COLS;k++)if(netOf(q,k)===n&&!occupied(q,k)&&(q<7)===(r<7))return [q,k];return [r,c]};
+function gir(){
+  const s=cur();uy='';if(!s)return;
+  if(s.k!=='delik'&&!(i&&L[i-1].m===s.m)){if(!snaps[s.m])snaps[s.m]=JSON.stringify(S);if(s.once)s.once()}
+  if(s.set)Object.assign(ui,s.set);
+  if(s.k==='arac'&&ui.tool===s.type){i++;return gir()}
+  if(s.k==='delik'){if(ui.tool!==s.type){ui.tool=s.type;ui.pending=null}}
+  else{ui.tool='select';ui.pending=null;ui.hover=null}
+  ui.strip=null;
+  setSel(s.k==='kaydir'?[S.parts.find(p=>p.type===s.of).id]:[]);
+  if(s.k==='guc'&&S.supply.on)S.supply.on=false;
+  commit();OG.kay();
+}
+function ileri(){i++;if(i>=L.length)return son();gir()}
+function son(){bitti=true;uy='';ui.tool='select';ui.pending=null;setSel(['pot','ldr'].map(t=>S.parts.find(p=>p.type===t)).filter(Boolean).map(p=>p.id));
+  const d=done();d[D.id]=1;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}
+  commit();sfx('good');OG.kay()}
+function geri(){const m=bitti?L[L.length-1].m:L[i].m,ilk=L.findIndex(s=>s.m===m),h=!bitti&&i===ilk?m-1:m;if(h<0)return;bitti=false;iyi='';
+  S=JSON.parse(snaps[h]);Object.keys(snaps).forEach(k=>{if(+k>=h)delete snaps[k]});setCols(S.cols);ui.tool='select';i=L.findIndex(s=>s.m===h);gir()}
+function yanlis(t){uy=t;iyi='';OG.draw();const c=$('ogCard');c.classList.remove('sars');void c.offsetWidth;c.classList.add('sars')}
+const nedenDelik=(r,c,R,C)=>{const ray=q=>[0,1,12,13].includes(q);
+  if(occupied(r,c))return tx('Bu delikte başka bir bacak var, her deliğe tek bacak girer.');
+  if(ray(r)&&!ray(R))return tx`Burası ${r===0||r===12?tx('+ rayı'):tx('− rayı')}, aradığımız delik ${C+1}. sütunda.`;
+  if(ray(R))return ray(r)?tx('Öbür raya dokundun. Kırmızı çizgili ray +, mavi çizgili ray − rayıdır.'):tx`Burası ${c+1}. sütun. Aradığımız delik kenardaki uzun rayda.`;
+  if(c===C)return tx('Doğru sütun ama kanalın öbür yanı. Kanal sütunu ikiye böldüğü için bu delik oraya bağlı değil.');
+  return tx`Burası ${c+1}. sütun, aradığımız ise ${C+1}. sütun. Yan yana sütunlar birbirine bağlı değildir.`};
+function delik(r,c){
+  const s=cur();if(!s)return;
+  if(s.k==='sor'){if(s.ok(netOf(r,c),r,c)){iyi=s.iyi?tx(s.iyi):'';sfx('good');ileri()}else{const q=s.mark||s.nets[0];yanlis(s.mark&&r===s.mark[0]&&c===s.mark[1]?tx('Bu işaretli deliğin kendisi. Ona bağlı başka bir delik seç.'):nedenDelik(r,c,q[0],q[1]))}return}
+  if(s.k!=='delik'){yanlis(tx('Şimdi breadboard’a değil, parlayan yere dokun.'));return}
+  const [R,C]=s.at,ayni=netOf(r,c)===netOf(R,C)&&(s.type!=='pot'||r===R)&&(r<7)===(R<7);
+  if(!ayni||occupied(r,c)){yanlis(s.type==='pot'&&netOf(r,c)===netOf(R,C)?tx('Sütun doğru. Parçalar üst üste binmesin diye yanan deliğe dokun.'):nedenDelik(r,c,R,C));return}
+  const n0=S.parts.length,t=bos(R,C);onHole(r,c);
+  const oldu=PROBES[s.type]?!!getProbe(s.type):s.uc&&s.n===1?!!ui.pending:S.parts.length>n0;if(!oldu)return;
+  iyi=r!==t[0]||c!==t[1]?tx('Bu delik de olur: aynı şeridin üstünde, yani yanan deliğe bağlı.'):'';ileri()}
+const SEC=s=>!s?null:s.k==='arac'?`#tools [data-tool="${s.type}"]`:s.k==='guc'?'#power':s.k==='mod'?'#dmmModes [data-mm="V"]':s.k==='kaydir'?'#potDock':null;
+const svgR=q=>{const m=$('bb').getScreenCTM();return m?{x:m.e+q.x*m.a,y:m.f+q.y*m.d,w:q.w*m.a,h:q.h*m.d}:null};
+const kutu=e=>{const q=e&&e.getBoundingClientRect();return q&&q.width?{x:q.left,y:q.top,w:q.width,h:q.height}:null};
+const partR=p=>({x:Math.min(hx(p.a.c),hx(p.b.c))-10,y:hy(p.a.r)-20,w:Math.abs(hx(p.a.c)-hx(p.b.c))+20,h:44});
+function hedef(){const s=cur();if(!s)return [];const e=SEC(s);
+  if(e){const a=[kutu(document.querySelector(e))];if(s.k==='guc')a[0]=kutu(document.querySelector('.psu'));if(s.k==='mod')a[0]=kutu($('foldDmm'));if(s.k==='kaydir')a.push(kutu($('boardBox')));return a.filter(Boolean)}
+  if(s.k==='buton')return [svgR(partR(btnPart()))];
+  if(s.k==='delik')return netsOf(s).map(q=>svgR(serit(q[0],q[1]))).filter(Boolean);
+  return [kutu($('boardBox'))].filter(Boolean)}
+function golge(){const sh=$('ogSh'),s=cur();sh.toggleAttribute('hidden',!s||!OG.on);if(!s||!OG.on)return;
+  const W=innerWidth,H=innerHeight;let d=`M0 0H${W}V${H}H0Z`;
+  // parlak alanların iç içe geçen parçaları birbirini karartmasın: içte kalan alan atlanır
+  const q=hedef().map(a=>({x:a.x-6,y:a.y-6,w:a.w+12,h:a.h+12}));
+  q.forEach(a=>{const R=Math.min(12,a.w/2,a.h/2);d+=`M${a.x+R} ${a.y}h${a.w-2*R}a${R} ${R} 0 0 1 ${R} ${R}v${a.h-2*R}a${R} ${R} 0 0 1 ${-R} ${R}h${2*R-a.w}a${R} ${R} 0 0 1 ${-R} ${-R}v${2*R-a.h}a${R} ${R} 0 0 1 ${R} ${-R}z`});
+  const p=sh.firstElementChild;if(p.getAttribute('d')!==d)p.setAttribute('d',d)}
+const metin=s=>{const t=tx(s.txt);
+  if(s.k==='arac')return `${t}</p><p><b>${tx`Parlayan “${tx(ARAC[s.type])}” düğmesine dokun.`}</b>`;
+  if(s.k==='delik'){const [r,c]=bos(...s.at),y=yer(r,c),ray=[0,1,12,13].includes(r),kut=['led','buz'].includes(s.type);
+    const bas=ray?tx`Yanıp sönen, ${y} deliğe dokun.`:tx`Yanıp sönen ${y} deliğine dokun.`;
+    return s.n===2?`${kut?tx('Şimdi − bacağı.'):s.type==='wire'?tx('Şimdi kablonun öbür ucu.'):tx('Şimdi öbür bacak.')} <b>${bas}</b>`:`${t} <b>${bas}</b>`}
+  return t};
+Object.assign(OG,{
+  find:id=>DERS.find(d=>d.id===id),
+  start(id){
+    if(!OG.on)eski={S,H:{past:H.past.slice(),future:H.future.slice(),cur:H.cur},ui:{wireCol:ui.wireCol,resVal:ui.resVal,ledColor:ui.ledColor,potVal:ui.potVal,tool:ui.tool}};
+    D=OG.find(id);OG.on=true;L=ac(D);i=0;snaps={};bitti=false;iyi='';uy='';
+    S=Object.assign(DEF(),{cols:15});S.parts=(D.hazir||[]).map(p=>({id:S.nid++,...JSON.parse(JSON.stringify(p))}));
+    setCols(15);scBuf.length=0;ui.multi=false;ui.drag=null;pfKey='';document.body.classList.add('ders');document.body.classList.toggle('ogdmm',!!D.dmm);
+    if(D.dmm)$('foldDmm').open=true;
+    $('ogAd').textContent=tx(D.ad);$('ogCard').hidden=false;sndPrev=null;gir()},
+  stop(){
+    OG.on=false;document.body.classList.remove('ders','ogdmm');$('ogCard').hidden=true;$('ogSh').toggleAttribute('hidden',true);
+    S=eski.S;Object.assign(H,eski.H);Object.assign(ui,eski.ui,{pending:null,hover:null,strip:null});eski=null;D=null;setCols(S.cols);scBuf.length=0;pfKey='';setSel([]);sndPrev=null;commit()},
+  list(){const d=done(),n=DERS.filter(x=>d[x.id]).length,ilk=DERS.find(x=>!d[x.id]);
+    $('ogList').innerHTML=`<p style="font-weight:700;margin:0 0 10px">${tx`${n} / ${DERS.length} ders tamamlandı`}</p><div class="ogl">${DERS.map((x,k)=>`<button class="hbtn${d[x.id]?' tam':x===ilk?' pri':''}" data-go="ders-${x.id}"><em>${d[x.id]?`<span role="img" aria-label="${tx('Tamamlandı')}">✓</span>`:k+1}</em><b>${tx(x.ad)}</b><span>${tx(x.alt)}</span></button>`).join('')}</div>`},
+  tools(tb){const s=[...new Set(D.ad2.filter(a=>a.k==='tak').map(a=>a.type))];return s.length?`<div class="tgrp"><span class="tglab">${tx('Parçalar')}</span><div class="tgb">${s.map(tb).join('')}</div></div>`:''},
+  alt(){const s=cur();return `<g style="pointer-events:none">${netsOf(s).map(q=>ciz(...q)).join('')}</g>`},
+  ust(){const s=cur();if(!s)return '';let g='';const halka=(r,c,col)=>`<circle cx="${hx(c)}" cy="${hy(r)}" r="10" fill="${col}" fill-opacity=".45" stroke="${col}" stroke-width="3.4"/>`;
+    if(s.k==='delik'){const [r,c]=bos(...s.at);g+=`<g class="oghl">${halka(r,c,'#ff8a00')}</g>`}
+    if(s.k==='sor'&&s.mark)g+=halka(...s.mark,TU);
+    if(s.k==='buton'){const q=partR(btnPart());g+=`<rect class="oghl" x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}" rx="12" fill="none" stroke="#ff8a00" stroke-width="3.4"/>`}
+    return `<g style="pointer-events:none">${g}</g>`},
+  draw(){
+    const s=cur(),c=$('ogCard'),n=D.ad2.length,m=bitti?n:s.m+1;let h=`<div class="ogtop"><span>${bitti?tx('Tamamlandı'):tx`Adım ${m} / ${n}`}</span><i style="--p:${Math.round((bitti?n:m-1)/n*100)}%"></i></div>`;
+    if(iyi)h+=`<p class="ogiy">${iyi}</p>`;
+    if(bitti){const k=DERS[DERS.indexOf(D)+1];h+=`<h2>${tx('Aferin! Ne öğrendik?')}</h2><p>${typeof D.son==='function'?D.son():tx(D.son)}</p><div class="ogact"><button class="btn" data-back>${tx('Derslere dön')}</button>${k?`<button class="btn pri" data-ogson="${k.id}">${tx`Sıradaki: ${tx(k.ad)}`}</button>`:''}</div>`}
+    else{h+=`<p>${metin(s)}</p>`;if(uy)h+=`<p class="oguy">${uy}</p>`;
+      h+=`<div class="ogact">${i?`<button class="btn" data-oggeri>${tx('Geri')}</button>`:''}${s.k==='oku'?`<button class="btn pri" data-ogdev>${tx('Devam')}</button>`:''}</div>`}
+    if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h}
+    document.body.style.setProperty('--ogh',c.offsetHeight+'px');
+    document.querySelectorAll('.ogpul').forEach(e=>e.classList.remove('ogpul'));const e=s&&SEC(s);if(e){const q=document.querySelector(e);if(q)q.classList.add('ogpul')}
+    golge()},
+  // hedefi, üstteki başlık ile alttaki kart arasında görünür yere getir
+  kay(){requestAnimationFrame(()=>{if(!OG.on)return;const q=hedef();let y0=1e9,y1=-1e9;if(bitti||!q.length){const k=kutu($('boardBox')),m=D.dmm&&kutu($('dmmDisp'));y0=k.y;y1=m?m.y+m.h:k.y+k.h}else q.forEach(a=>{y0=Math.min(y0,a.y);y1=Math.max(y1,a.y+a.h)});
+    const ust=$('ogBar').getBoundingClientRect().bottom+8,alt=$('ogCard').getBoundingClientRect().top-12;
+    let d=0;if(y1>alt)d=y1-alt;if(y0-d<ust&&!(bitti&&D.dmm))d=y0-ust;if(Math.abs(d)>2)window.scrollBy({top:d,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});golge()})},
+});
+addEventListener('scroll',()=>{if(OG.on)golge()},{passive:true});addEventListener('resize',()=>{if(OG.on){OG.draw();OG.kay()}});
+if(window.ResizeObserver)new ResizeObserver(()=>{if(OG.on)golge()}).observe($('boardBox'));
+// derste yalnız gösterilen yer çalışır: diğer dokunuşlar durdurulur, kart neden olmadığını söyler
+addEventListener('pointerdown',e=>{if(OG.on&&e.target instanceof Element&&e.target.closest('#boardBox'))e.stopImmediatePropagation()},true);
+addEventListener('click',e=>{
+  if(!OG.on||!(e.target instanceof Element))return;const t=e.target,s=cur();
+  if(t.closest('#ogCard')){if(t.closest('[data-ogdev]')){iyi='';ileri()}else if(t.closest('[data-oggeri]'))geri();else{const k=t.closest('[data-ogson]');if(k)location.replace('#ders-'+k.dataset.ogson)}return}
+  if(t.closest('#ogBar')||!$('v-masa').contains(t))return;
+  if(t.closest('#bb')){e.stopImmediatePropagation();const q=svgPt(e),p=btnPart(),k=p&&partR(p);
+    if((bitti||s.k==='buton')&&p){if(q.x>k.x&&q.x<k.x+k.w&&q.y>k.y&&q.y<k.y+k.h){SDM.toggle(p.id);if(!bitti&&p.on)setTimeout(()=>{if(OG.on&&cur()===s)ileri()},900)}else if(!bitti)yanlis(tx('Turuncu çerçevenin içindeki butona dokun.'));return}
+    if(bitti)return;
+    if(s.k==='oku'){yanlis(tx('Okuduktan sonra “Devam” düğmesine dokun.'));return}
+    const h=nearestHole(q);delik(h.r,h.c);return}
+  const izin=bitti?'#power':SEC(s)||'#yok';
+  if(!t.closest(izin)){if(t.closest('button,summary,input,select')){e.stopImmediatePropagation();e.preventDefault();if(!bitti)yanlis(s.k==='oku'?tx('Okuduktan sonra “Devam” düğmesine dokun.'):tx('Önce parlayan yere dokun.'))}return}
+  if(bitti||s.k==='kaydir')return;
+  setTimeout(()=>{if(!OG.on||cur()!==s)return;iyi='';
+    if(s.k==='arac'&&ui.tool===s.type||s.k==='mod'&&S.meter.mode==='V')ileri();
+    else if(s.k==='guc'&&S.supply.on){if(i===L.length-1)setTimeout(()=>{if(OG.on&&cur()===s)ileri()},500);else ileri()}},0);
+},true);
+document.addEventListener('change',e=>{const s=OG.on&&cur();if(!s||s.k!=='kaydir'||e.target.id!=='potpos')return;
+  const p=S.parts.find(q=>q.type===s.of);setTimeout(()=>{if(cur()!==s)return;if(s.ok(p))ileri();else yanlis(tx('Biraz daha çek, sona kadar götür.'))},60)});
+}
+
 // ---- sayfalar: ana menü, deney masası, araçlar (şema çiz, sadeleştirme, katalog), ayarlar ----
 let navFromMenu=false;
 function route(){
-  let h=location.hash.slice(1);if(!['masa','araclar','sema','sade','karno','katalog','renk','hesap','ayarlar','yardim','yardim-breadboard','yardim-akim','yardim-gerilim','yardim-direnc'].includes(h))h='menu';
+  let h=location.hash.slice(1);const ders=/^ders-(\w+)$/.exec(h);if(ders&&OG.find&&OG.find(ders[1])){document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-masa');OG.start(ders[1]);window.scrollTo(0,0);return}
+  if(OG.on)OG.stop();
+  if(!['masa','ogren','araclar','sema','sade','karno','katalog','renk','hesap','ayarlar','yardim','yardim-breadboard','yardim-akim','yardim-gerilim','yardim-direnc'].includes(h))h='menu';
   document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+h);
   if(h==='masa'){render();drawScope()}
+  if(h==='ogren')OG.list();
   if(h==='ayarlar')renderSettings();
   if(h==='katalog')ktRender();
   if(h==='karno'&&window.kmRender)kmRender();
@@ -5366,7 +5900,7 @@ addEventListener('hashchange',route);
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){navFromMenu=true;location.hash=g.dataset.go;return}
   if(e.target.closest('[data-back]')){
-    const h0=location.hash,par=h0.startsWith('#yardim-')?'#yardim':['#sade','#karno','#katalog','#sema','#renk','#hesap'].includes(h0)?'#araclar':'#menu';
+    const h0=location.hash,par=h0.startsWith('#yardim-')?'#yardim':h0.startsWith('#ders-')?'#ogren':['#sade','#karno','#katalog','#sema','#renk','#hesap'].includes(h0)?'#araclar':'#menu';
     // geçmişte dönülecek sayfa yoksa (telefonda bazen olur) history.back() hiçbir şey yapmaz; o zaman üst sayfaya kendimiz geçeriz
     if(navFromMenu){history.back();setTimeout(()=>{if(location.hash===h0&&!document.getElementById('v-'+(h0.slice(1)||'menu')).hidden)location.replace(par)},450)}
     else location.replace(par)}
@@ -5384,7 +5918,7 @@ window.SDM={ledBr,netOf,icNode,legNode,TOOLS,
   drawScopeTo(cv,W,H){return drawScope({cv,W,H})},
   scopeLabels(){return {td:fmtT(TD[S.scope.td]||0.02)+'/div',vd:t2(VD[S.scope.vd]||1)+' V/div'}},
   isDynamic:()=>isDynamic(),
-DIODES,BJTS,get S(){return S},get ui(){return ui},get flow(){return !!SET.flow},setFlow(v){SET.flow=!!v;saveSet();$('flowBtn').setAttribute('aria-pressed',SET.flow);$('flowBtn').textContent=SET.flow?tx('Akışı gizle'):tx('Akışı göster');render()},cols:()=>COLS,hx,hy,BW,ICS,LEDS,PMAX,PROBES,icPin,pinsOf,bands,outLevels,getProbe,t2,fmtC,fmtL,fmtF,
+DIODES,BJTS,FETS,RLY,fetOf,ldrR,motSpd,buzOn,potPos,get S(){return S},get ui(){return ui},get flow(){return !!SET.flow},setFlow(v){SET.flow=!!v;saveSet();$('flowBtn').setAttribute('aria-pressed',SET.flow);$('flowBtn').textContent=SET.flow?tx('Akışı gizle'):tx('Akışı göster');render()},cols:()=>COLS,hx,hy,BW,ICS,LEDS,PMAX,PROBES,icPin,pinsOf,bands,outLevels,getProbe,t2,fmtC,fmtL,fmtF,
   toggle(id){const p=S.parts.find(q=>q.id===id);if(p&&(p.type==='sw'||p.type==='btn')){p.on=!p.on;if(p.type==='btn')sfx('btn');commit()}},
   power(){S.supply.on=!S.supply.on;commit()},
   toast,

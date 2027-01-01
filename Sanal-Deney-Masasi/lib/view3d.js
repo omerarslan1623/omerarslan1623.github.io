@@ -64,7 +64,7 @@ function init(B) {
   const partsG = new THREE.Group();
   scene.add(boardG, partsG);
 
-  const st = { cols: -1, sig: '', dirty: true, last: 0, open: false, raf: 0, smoke: [], danger: [], tween: null, wires: [], obs: [], wireKey: '', wirePts: null, frames: 0, hot: new Set(), floor: true };
+  const st = { cols: -1, sig: '', dirty: true, last: 0, open: false, raf: 0, smoke: [], spin: [], danger: [], tween: null, wires: [], obs: [], wireKey: '', wirePts: null, frames: 0, hot: new Set(), floor: true };
   // Sahne sadece görüntü değişebilecekken çizilir: durağan masada telefon ısınmasın, pil gitmesin.
   // need(n): en az n kare daha çiz. shade(): gölgeyi de yenile (bir nesne eklendi, kalktı ya da yer değiştirdi).
   // Sürekli hareketler (akış, duman, uyarı halkası, kamera, osiloskop) loop içinde ayrıca yakalanır.
@@ -300,6 +300,64 @@ function init(B) {
       return M.setY(H);
     }
 
+    if (p.type === 'ldr') {
+      // LDR: bej disk, üstünde kıvrımlı hat; ışık arttıkça üstüne düşen ışık parlar
+      const H = 9, q = B.potPos(p);
+      legs(a, b, H, M.clone().addScaledVector(dir, -4).setY(H), M.clone().addScaledVector(dir, 4).setY(H));
+      const tex = canvasTex(128, 128, (g, w) => {
+        g.fillStyle = p.burnt ? '#2a1d14' : '#ecd8ad'; g.fillRect(0, 0, w, w);
+        if (p.burnt) return;
+        g.strokeStyle = '#b5482a'; g.lineWidth = 9; g.beginPath(); g.moveTo(34, 38);
+        [[94, 38], [94, 55], [34, 55], [34, 72], [94, 72], [94, 90], [34, 90]].forEach(([x, y]) => g.lineTo(x, y)); g.stroke();
+      }, 'ldr' + !!p.burnt);
+      const side = mat(p.burnt ? '#2a1d14' : '#c9a873', { roughness: 0.6 });
+      const body = mesh(new THREE.CylinderGeometry(9.5, 9.5, 4, 28), [side, new THREE.MeshStandardMaterial({ map: tex, roughness: 0.35 }), side]);
+      body.rotation.y = -Math.atan2(dir.z, dir.x); body.position.copy(M).setY(H + 2); partsG.add(body);
+      if (!p.burnt && q > 0.03) partsG.add(glow('#ffe27a', M.clone().setY(H + 7), 26 + q * 34, 0.12 + q * 0.5));
+      if (p.burnt) addSmoke(M.clone().setY(H + 8));
+      blockAlong(M, dir, 2, 9.5, 0, H + 5);
+      return M.setY(H + 4);
+    }
+
+    if (p.type === 'buz') {
+      // aktif buzzer: siyah silindir, üstünde ses deliği; öterken halkalar yayılır
+      const H = 4, hb = 13, on = !p.burnt && B.S.supply.on && B.buzOn(d);
+      legs(a, b, H, M.clone().addScaledVector(dir, -5).setY(H), M.clone().addScaledVector(dir, 5).setY(H));
+      const body = mesh(new THREE.CylinderGeometry(12, 12, hb, 32), mat(p.burnt ? '#2a1d14' : '#1b1b1d', { roughness: 0.5 })); body.position.copy(M).setY(H + hb / 2); partsG.add(body);
+      const rim = mesh(new THREE.TorusGeometry(9, 0.7, 8, 32).rotateX(Math.PI / 2), mat('#34383d'), false); rim.position.copy(M).setY(H + hb); partsG.add(rim);
+      const hole = mesh(new THREE.CylinderGeometry(2.6, 2.6, 0.5, 16), mat(on ? '#ffd34d' : '#55595f', on ? { emissive: '#ffb020', emissiveIntensity: 0.9 } : {}), false); hole.position.copy(M).setY(H + hb + 0.2); partsG.add(hole);
+      const ps = mat('#ff6a55', { roughness: 0.5 }), pc = M.clone().addScaledVector(dir, -6.2).setY(H + hb + 0.3);
+      [[4.6, 1.2], [1.2, 4.6]].forEach(([x, z]) => { const o = mesh(new THREE.BoxGeometry(x, 0.5, z), ps, false); o.position.copy(pc); o.rotation.y = -Math.atan2(dir.z, dir.x); partsG.add(o); });
+      if (on) for (let i = 0; i < 2; i++) {
+        const w = new THREE.Mesh(new THREE.TorusGeometry(10, 0.5, 6, 36).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ffd34d', transparent: true, opacity: 0, depthWrite: false }));
+        w.position.copy(M).setY(H + hb + 2); w.userData.wave = i / 2; w.userData.y = H + hb + 2; partsG.add(w); st.spin.push(w);
+      }
+      if (p.burnt) addSmoke(M.clone().setY(H + hb + 4));
+      block(M.x, M.z, 12, 12, 0, H + hb + 1);
+      return M.setY(H + hb);
+    }
+
+    if (p.type === 'mot') {
+      // küçük DC motor: dik duran metal gövde, üstünde dönen pervane
+      const H = 4, hb = 20, sp = p.burnt || !B.S.supply.on ? 0 : B.motSpd(d);
+      legs(a, b, H, M.clone().addScaledVector(dir, -7).setY(H), M.clone().addScaledVector(dir, 7).setY(H));
+      const body = mesh(new THREE.CylinderGeometry(12.5, 12.5, hb, 32), mat(p.burnt ? '#2a1d14' : '#aeb6be', { metalness: 0.65, roughness: 0.35 })); body.position.copy(M).setY(H + hb / 2); partsG.add(body);
+      const base = mesh(new THREE.CylinderGeometry(12.7, 12.7, 4, 32), mat('#f4f4f0', { roughness: 0.5 }), false); base.position.copy(M).setY(H + 2); partsG.add(base);
+      const nose = mesh(new THREE.CylinderGeometry(4, 4, 2.5, 20), mat('#8b939b', { metalness: 0.6, roughness: 0.4 }), false); nose.position.copy(M).setY(H + hb + 1.2); partsG.add(nose);
+      const shaft = mesh(new THREE.CylinderGeometry(1, 1, 8, 10), METAL, false); shaft.position.copy(M).setY(H + hb + 5); partsG.add(shaft);
+      const fan = new THREE.Group(), fm = mat('#f0a400', { roughness: 0.4 });
+      for (let i = 0; i < 3; i++) {
+        const arm = new THREE.Group(), bl = mesh(new THREE.CapsuleGeometry(3.6, 8, 4, 12).rotateX(Math.PI / 2).scale(1, 0.16, 1), fm, !sp); bl.position.set(0, 0, 9); bl.rotation.z = 0.35;
+        arm.rotation.y = i * Math.PI * 2 / 3; arm.add(bl); fan.add(arm);
+      }
+      const hub = mesh(new THREE.CylinderGeometry(2.8, 2.8, 3, 16), fm, false); fan.add(hub);
+      fan.position.copy(M).setY(H + hb + 8); partsG.add(fan);
+      if (sp) { fan.userData.spin = sp; fan.traverse((o) => { o.userData.live = true; }); st.spin.push(fan); }
+      if (p.burnt) addSmoke(M.clone().setY(H + hb + 10));
+      block(M.x, M.z, 13, 13, 0, H + hb + 10);
+      return M.setY(H + hb);
+    }
+
     if (p.type === 'diode') {
       // 1N4001 siyah plastik + gri bant, 1N4148 ve zener turuncu cam + siyah bant; bant katot (b) tarafında
       const D = (B.DIODES && B.DIODES[p.model]) || { imax: 1 };
@@ -499,6 +557,51 @@ function init(B) {
     return new THREE.Vector3((xa + xb) / 2, bh, (za + zb) / 2);
   }
 
+  // röle: mavi kutu, üstünde içindeki kontak ve bobin çizili; bobin çekince kol NA'ya geçer
+  function rlyPart(p, d) {
+    const xa = B.hx(p.a.c) - 13, xb = B.hx(p.a.c + 4) + 13, za = B.hy(6) - 13, zb = B.hy(7) + 13, bw = xb - xa, bd = zb - za, bh = 26, k = 6, on = !p.burnt && !!(d && d.on);
+    const tex = canvasTex(Math.round(bw * k), Math.round(bd * k), (g) => {
+      g.scale(k, k); g.fillStyle = p.burnt ? '#2a1d14' : '#1f5fd6'; g.fillRect(0, 0, bw, bd);
+      const x0 = 13, x4 = bw - 13, cx = bw / 2, my = bd / 2 - 3;
+      g.fillStyle = '#fff'; g.font = '800 8.5px Archivo, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      [['NK', x0, 7], [tx('ORTAK'), cx, 7], ['NA', x4, 7], [tx('BOBİN'), cx, bd - 7]].forEach(([t, x, y]) => g.fillText(t, x, y));
+      g.strokeStyle = '#dbe8ff'; g.lineWidth = 2; g.lineCap = 'round'; g.lineJoin = 'round';
+      const line = (...q) => { g.beginPath(); q.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); };
+      line([x0, 13], [x0, my + 3], [cx - 16, my + 3]); line([x4, 13], [x4, my + 3], [cx + 16, my + 3]); line([cx, 13], [cx, my - 9]);
+      g.fillStyle = '#dbe8ff'; [-15, 15].forEach((o) => { g.beginPath(); g.arc(cx + o, my + 3, 2.8, 0, 7); g.fill(); });
+      g.strokeStyle = on ? '#53e08a' : '#ffd34d'; g.lineWidth = 3.6; line([cx, my - 9], [cx + (on ? 13 : -13), my + 1]);
+      g.strokeStyle = on ? '#53e08a' : '#dbe8ff'; g.lineWidth = 2; g.beginPath(); g.moveTo(x0, bd - 4); g.lineTo(x0, bd - 16); g.lineTo(cx - 20, bd - 16);
+      for (let i = 0; i < 5; i++) g.quadraticCurveTo(cx - 16 + i * 8, bd - 25, cx - 12 + i * 8, bd - 16);
+      g.lineTo(x4, bd - 16); g.lineTo(x4, bd - 4); g.stroke();
+    }, 'rly' + on + !!p.burnt + I18N.lang);
+    const side = mat(p.burnt ? '#2a1d14' : '#1a50b8', { roughness: 0.45 });
+    const box = mesh(new THREE.BoxGeometry(bw, bh, bd), [side, side, new THREE.MeshStandardMaterial({ map: tex, roughness: 0.45 }), side, side, side]);
+    box.position.set((xa + xb) / 2, 1.5 + bh / 2, (za + zb) / 2); partsG.add(box);
+    st.obs.push({ x0: xa, x1: xb, z0: za, z1: zb, y0: 0, y1: bh + 2 });
+    if (p.burnt) addSmoke(new THREE.Vector3((xa + xb) / 2, bh + 6, (za + zb) / 2));
+    return new THREE.Vector3((xa + xb) / 2, bh + 1.5, (za + zb) / 2);
+  }
+
+  // güç MOSFET'i (TO-220): siyah gövde, arkasında delikli metal sırt
+  function to220(p, d) {
+    const T = B.fetOf(p), z0 = B.hy(p.a.r), xa = B.hx(p.a.c), xb = B.hx(p.b.c), xm = (xa + xb) / 2, y0 = 7, H = 20, W = xb - xa + 16, zb = z0 - 3;
+    const hot = !p.burnt && (Math.abs(d.id || 0) > T.idmax || Math.abs(d.p || 0) > T.pmax), col = p.burnt ? '#2a1d14' : hot ? '#5a3a2a' : '#1d1d1f';
+    [xa, xm, xb].forEach((x) => { const pin = mesh(new THREE.BoxGeometry(2, y0 + 4, 1), METAL, false); pin.position.set(x, y0 / 2 - 2, z0); partsG.add(pin); });
+    const tex = canvasTex(256, 128, (g, w, h) => {
+      g.fillStyle = col; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#e8e8e8'; g.font = '800 46px Archivo, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(T.name, w / 2, h * 0.34);
+      g.font = '800 34px Archivo, sans-serif';
+      T.legs.split('').forEach((L, i) => { g.fillStyle = L === 'G' ? '#6fa8ff' : L === 'D' ? '#ff8a7a' : '#cfd8dc'; g.fillText(L, w * (0.5 + (i - 1) * (xm - xa) / W), h * 0.78); });
+    }, 'to220' + p.model + (p.burnt ? 'x' : hot ? 'h' : ''));
+    const bm = mat(col, hot ? { emissive: '#ff5a1f', emissiveIntensity: 0.4 } : { roughness: 0.6 }), tab = mat('#b9c0c7', { metalness: 0.7, roughness: 0.35 });
+    const body = mesh(new THREE.BoxGeometry(W, H, 8), [bm, bm, bm, bm, new THREE.MeshStandardMaterial({ map: tex, roughness: 0.6 }), bm]); body.position.set(xm, y0 + H / 2, zb); partsG.add(body);
+    const back = mesh(new THREE.BoxGeometry(W, H + 13, 2.4), tab); back.position.set(xm, y0 + (H + 13) / 2, zb - 5.2); partsG.add(back);
+    const hole = mesh(new THREE.CylinderGeometry(3.2, 3.2, 2.8, 20).rotateX(Math.PI / 2), mat('#2b2f34'), false); hole.position.set(xm, y0 + H + 6.5, zb - 5.2); partsG.add(hole);
+    block(xm, zb - 1, W / 2, 6, 0, y0 + H + 13);
+    if (p.burnt) addSmoke(new THREE.Vector3(xm, y0 + H + 14, zb));
+    return new THREE.Vector3(xm, y0 + H, zb);
+  }
+
   // potansiyometre: 3 bacak yan yana, mavi gövde 1. bacak tarafından bakınca sürgünün konumunu gösteren beyaz topuz
   function potPart(p, d) {
     const y0 = 4, Hb = 14, z0 = B.hy(p.a.r), zb = z0 - 6, xa = B.hx(p.a.c), xb = B.hx(p.b.c), xm = (xa + xb) / 2, W = xb - xa + 18;
@@ -519,9 +622,10 @@ function init(B) {
 
   // transistör: TO-92 yarım silindir siyah gövde, düz yüzü öne (+z) bakar; bacak harfleri düz yüzün altında
   function bjtPart(p, d) {
-    const T = (B.BJTS && B.BJTS[p.model]) || { name: 'BJT', legs: 'CBE', icmax: 0.1, pmax: 0.5 };
+    const fet = p.type === 'fet', T = fet ? B.fetOf(p) : (B.BJTS && B.BJTS[p.model]) || { name: 'BJT', legs: 'CBE', icmax: 0.1, pmax: 0.5 };
+    if (fet && T.pmax > 1) return to220(p, d);
     const z0 = B.hy(p.a.r), xa = B.hx(p.a.c), xb = B.hx(p.b.c), xm = (xa + xb) / 2, y0 = 6, H = 20, R = (xb - xa) / 2 + 6, zb = z0 - 2;
-    const hot = !p.burnt && (Math.abs(d.ic || 0) > T.icmax || Math.abs(d.p || 0) > T.pmax);
+    const hot = !p.burnt && (Math.abs((fet ? d.id : d.ic) || 0) > (fet ? T.idmax : T.icmax) || Math.abs(d.p || 0) > T.pmax);
     [xa, xm, xb].forEach((x) => { const pin = mesh(new THREE.CylinderGeometry(0.8, 0.8, y0 + 4, 8), METAL, false); pin.position.set(x, y0 / 2 - 2, z0); partsG.add(pin); });
     const col = p.burnt ? '#2a1d14' : hot ? '#5a3a2a' : '#1d1d1d';
     const tex = canvasTex(256, 128, (g, w, h) => {
@@ -529,7 +633,7 @@ function init(B) {
       g.fillStyle = '#e8e8e8'; g.font = '800 40px Archivo, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillText(T.name, w / 2, h * 0.36);
       g.font = '800 30px Archivo, sans-serif';
-      T.legs.split('').forEach((L, i) => { g.fillStyle = L === 'B' ? '#6fa8ff' : L === 'C' ? '#ff8a7a' : '#cfd8dc'; g.fillText(L, w * (0.2 + 0.3 * i), h * 0.78); });
+      T.legs.split('').forEach((L, i) => { g.fillStyle = L === 'B' || L === 'G' ? '#6fa8ff' : L === 'C' || L === 'D' ? '#ff8a7a' : '#cfd8dc'; g.fillText(L, w * (0.2 + 0.3 * i), h * 0.78); });
     }, 'bjt' + p.model + (p.burnt ? 'x' : hot ? 'h' : ''));
     const bodyM = mat(col, hot ? { emissive: '#ff5a1f', emissiveIntensity: 0.4 } : { roughness: 0.6 });
     // yarım silindir (eğri yüzü arkada), üstte ve altta kapak
@@ -573,8 +677,8 @@ function init(B) {
   const TG = 12, MARG = 40;
   // telefonda (dik ekran) karolar biraz daha büyük: parmakla rahat basılsın
   const tsz = () => (st.face ? { TW: 96, TH: 92 } : { TW: 80, TH: 78 });
-  const TRAYS = { top: ['wire', 'res', 'led', 'diode', 'pot', 'bjt', 'cap', 'ind'], left: ['vdc', 'sig', 'sw', 'btn'], right: ['ic', 'seg'] };
-  const TNAME = { wire: nx('Kablo'), res: nx('Direnç'), led: 'LED', diode: nx('Diyot'), pot: nx('Potansiyometre'), bjt: nx('Transistör'), cap: nx('Kondansatör'), ind: nx('Bobin'), vdc: nx('DC kaynak'), sig: nx('Sinyal jen.'), sw: nx('Giriş anahtarı'), btn: nx('Buton'), ic: nx('Entegre'), seg: nx('Display'), delsel: nx('Seçileni kaldır'), clear: nx('Tümünü temizle') };
+  const TRAYS = { top: ['wire', 'res', 'led', 'diode', 'pot', 'ldr', 'bjt', 'fet', 'cap', 'ind'], left: ['vdc', 'sig', 'sw', 'btn'], right: ['ic', 'seg', 'rly', 'mot', 'buz'] };
+  const TNAME = { ldr: 'LDR', fet: 'MOSFET', buz: nx('Buzzer'), mot: nx('Motor'), rly: nx('Röle'), wire: nx('Kablo'), res: nx('Direnç'), led: 'LED', diode: nx('Diyot'), pot: nx('Potansiyometre'), bjt: nx('Transistör'), cap: nx('Kondansatör'), ind: nx('Bobin'), vdc: nx('DC kaynak'), sig: nx('Sinyal jen.'), sw: nx('Giriş anahtarı'), btn: nx('Buton'), ic: nx('Entegre'), seg: nx('Display'), delsel: nx('Seçileni kaldır'), clear: nx('Tümünü temizle') };
   const ACTS = ['delsel', 'clear']; // araç değil, basınca hemen iş yapan tuşlar
   const SW = 150, SL = 120, SH = 26; // osiloskop: genişlik, boy, kalınlık
   const CARD_H = 30, CARD_G = 8;
@@ -583,20 +687,20 @@ function init(B) {
   const ROTY = () => (st.face ? Math.PI / 2 : 0);
   function layout() {
     const { bu, bv } = half(), { TW, TH } = tsz();
-    const per = Math.min(8, Math.max(2, Math.floor((2 * bu + 2 * MARG + 40 + TG) / (TW + TG)))), rows = Math.ceil(8 / per);
+    const N = TRAYS.top.length, sig = Math.min(N, Math.max(2, Math.floor((2 * bu + 2 * MARG + 40 + TG) / (TW + TG)))), rows = Math.ceil(N / sig), per = Math.ceil(N / rows);
     const tiles = [];
     TRAYS.top.forEach((k, i) => {
-      const r = Math.floor(i / per), n = Math.min(per, 8 - r * per), j = i - r * per;
+      const r = Math.floor(i / per), n = Math.min(per, N - r * per), j = i - r * per;
       tiles.push({ k, u: (j - (n - 1) / 2) * (TW + TG), v: -bv - MARG - TH / 2 - (rows - 1 - r) * (TH + TG) });
     });
     const colX = bu + MARG + TW / 2;
     TRAYS.left.forEach((k, i) => tiles.push({ k, u: -colX, v: (i - 1.5) * (TH + TG) }));
-    TRAYS.right.forEach((k, i) => tiles.push({ k, u: colX, v: (i - 0.5) * (TH + TG) }));
+    TRAYS.right.forEach((k, i) => tiles.push({ k, u: colX, v: (i - 1.5) * (TH + TG) }));
     const topV = -bv - MARG - TH - (rows - 1) * (TH + TG);
     const heads = [
       { lines: [tx('Parçalar')], u: 0, v: topV - 26, w: 240 },
       { lines: tx('Kaynaklar|ve girişler').split('|'), u: -colX, v: -2 * (TH + TG) - 30, w: 140 },
-      { lines: tx('Entegre|ve display').split('|'), u: colX, v: -(TH + TG) - 30, w: 140 },
+      { lines: tx('Entegre|ve çıkışlar').split('|'), u: colX, v: -2 * (TH + TG) - 30, w: 140 },
     ];
     // ölçü aletleri: solda multimetre (yanında kırmızı/siyah uç), sağda osiloskop (yanında CH1/CH2 uçları)
     const v0 = bv + MARG, mu = -110, su = 62, cu = 0, cw = 374;
@@ -661,6 +765,32 @@ function init(B) {
       add(mesh(new THREE.CylinderGeometry(10, 10, 20, 24, 1, false, Math.PI / 2, Math.PI), mat('#1d1d1d', { roughness: 0.6 })), 0, 10, 2);
       add(mesh(new THREE.PlaneGeometry(20, 20), mat('#2a2a2a'), false), 0, 10, 2.02);
       [-6, 0, 6].forEach((x) => add(mesh(new THREE.BoxGeometry(1.6, 1.2, 9), METAL, false), x, 0.6, 7));
+    } else if (k === 'ldr') {
+      lead(-25, 25, 5);
+      add(mesh(new THREE.CylinderGeometry(11, 11, 5, 28), mat('#ecd8ad')), 0, 5, 0);
+      const z = mat('#b5482a');
+      [-5, 0, 5].forEach((q) => add(mesh(new THREE.BoxGeometry(13, 0.6, 1.8), z, false), 0, 7.7, q));
+      add(mesh(new THREE.BoxGeometry(1.8, 0.6, 5), z, false), 5.6, 7.7, -2.5); add(mesh(new THREE.BoxGeometry(1.8, 0.6, 5), z, false), -5.6, 7.7, 2.5);
+    } else if (k === 'fet') {
+      add(mesh(new THREE.BoxGeometry(24, 13, 7), mat('#1d1d1f', { roughness: 0.6 })), 0, 8, 2);
+      add(mesh(new THREE.BoxGeometry(24, 22, 2.4), mat('#b9c0c7', { metalness: 0.7, roughness: 0.35 })), 0, 12.5, -2.5);
+      [-7, 0, 7].forEach((x) => add(mesh(new THREE.BoxGeometry(2, 1.2, 9), METAL, false), x, 0.8, 9));
+    } else if (k === 'buz') {
+      add(mesh(new THREE.CylinderGeometry(13, 13, 13, 32), mat('#1b1b1d', { roughness: 0.5 })), 0, 6.5, 0);
+      add(mesh(new THREE.TorusGeometry(9.5, 0.8, 8, 32).rotateX(Math.PI / 2), mat('#4a4f55'), false), 0, 13, 0);
+      add(mesh(new THREE.CylinderGeometry(2.8, 2.8, 0.6, 16), mat('#8b8f96'), false), 0, 13.3, 0);
+    } else if (k === 'mot') {
+      add(mesh(new THREE.CylinderGeometry(11, 11, 16, 32), mat('#aeb6be', { metalness: 0.65, roughness: 0.35 })), 0, 8, 0);
+      const fm = mat('#f0a400', { roughness: 0.4 });
+      for (let i = 0; i < 3; i++) { const bl = mesh(new THREE.CapsuleGeometry(3.8, 8, 4, 12).rotateX(Math.PI / 2).scale(1, 0.2, 1).translate(0, 0, 9).rotateY(i * Math.PI * 2 / 3), fm); add(bl, 0, 20, 0); }
+      add(mesh(new THREE.CylinderGeometry(2.8, 2.8, 6, 16), fm), 0, 19, 0);
+    } else if (k === 'rly') {
+      add(boxTex(42, 18, 26, '#1a50b8', (g, w, d) => {
+        g.fillStyle = '#1f5fd6'; g.fillRect(0, 0, w, d);
+        g.strokeStyle = '#fff'; g.lineWidth = 1.8; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(8, 4); g.lineTo(8, 10); g.lineTo(13, 10); g.moveTo(34, 4); g.lineTo(34, 10); g.lineTo(29, 10); g.moveTo(21, 3); g.lineTo(21, 5); g.lineTo(14, 9); g.stroke();
+        g.strokeStyle = '#ffd34d'; g.beginPath(); g.moveTo(8, 21); for (let i = 0; i < 5; i++) g.quadraticCurveTo(10.6 + i * 5.2, 12, 13.2 + i * 5.2, 21); g.stroke();
+      }, 'mini-rly'), 0, 9, 0);
     } else if (k === 'cap') {
       add(mesh(new THREE.CylinderGeometry(8.5, 8.5, 22, 24), mat('#1f418c', { roughness: 0.35 })), 0, 11, 0);
       add(mesh(new THREE.CylinderGeometry(8.65, 8.65, 22, 10, 1, true, Math.PI / 2 - 0.45, 0.9), mat('#c9d4ea'), false), 0, 11, 0);
@@ -1061,8 +1191,8 @@ function init(B) {
   [flowOk, flowBad, flowTiny].forEach((m) => { m.count = 0; m.frustumCulled = false; m.renderOrder = 5; scene.add(m); });
   st.flow = []; st.flowGlow = [];
   // akış halkaları kabloyu ve parçayı dışarıdan sarar: h gövde ekseninin yüksekliği, R gövdeyi saran halkanın yarıçapı
-  const LEADH = { res: 8, led: 16, cap: 14, ind: 8, vdc: 10, diode: 7, btn: 9 };
-  const BODYR = { res: 6.6, led: 9.5, cap: 10, ind: 8.6, vdc: 13, diode: 5.4, btn: 12.5 };
+  const LEADH = { ldr: 10, buz: 8, mot: 10, res: 8, led: 16, cap: 14, ind: 8, vdc: 10, diode: 7, btn: 9 };
+  const BODYR = { ldr: 11, buz: 13.5, mot: 14, res: 6.6, led: 9.5, cap: 10, ind: 8.6, vdc: 13, diode: 5.4, btn: 12.5 };
   function buildFlow() {
     st.flow = []; st.flowGlow = [];
     const S = B.S;
@@ -1123,6 +1253,25 @@ function init(B) {
         add([a, a.clone().setY(3).setZ(zf), a.clone().setY(11).setZ(zf), b.clone().setY(11).setZ(zf), b.clone().setY(3).setZ(zf), b], i, bad.has(p.id),
           () => 1.8, Math.abs(i) < 1e-5);
       });
+    }
+    // MOSFET: akım drain'den source'a; röle: bobinden ve kapalı olan kontaktan geçer
+    for (const p of S.parts) {
+      if ((p.type !== 'fet' && p.type !== 'rly') || p.burnt) continue;
+      const d = res.parts[p.id]; if (!keep(p.id) || !d) continue;
+      const go = (a, b, i, h, dz) => {
+        if (!flows(i)) return;
+        let pts = [a, a.clone().setY(h).setZ(a.z + dz), b.clone().setY(h).setZ(b.z + dz), b];
+        pts.splice(1, 0, a.clone().setY(h * 0.5).setZ(a.z + dz)); pts.splice(4, 0, b.clone().setY(h * 0.5).setZ(b.z + dz));
+        if (i < 0) pts = pts.reverse();
+        add(pts, i, bad.has(p.id), () => 1.7, Math.abs(i) < 1e-5);
+      };
+      if (p.type === 'fet') {
+        const T = B.fetOf(p), Q = (k) => new THREE.Vector3(B.hx(p.a.c + T.legs.indexOf(k)), 1.5, B.hy(p.a.r));
+        go(Q('D'), Q('S'), d.id || 0, 9, T.pmax > 1 ? 3 : 2);
+      } else {
+        const R = B.RLY.pins, Q = (k) => new THREE.Vector3(B.hx(p.a.c + R[k][1]), 1.5, B.hy(R[k][0]));
+        go(Q('B1'), Q('B2'), d.i || 0, 8, 15); go(Q('COM'), Q(d.on ? 'NA' : 'NK'), d.ic || 0, 8, -15);
+      }
     }
     // transistör: baz akımı B→E, kollektör akımı C→E, gövdenin içinden
     for (const p of S.parts) {
@@ -1209,7 +1358,7 @@ function init(B) {
       if (o.isSprite && o.material.map === smokeTex) o.material.dispose();
     });
     partsG.clear();
-    st.smoke = []; st.danger = []; st.wires = []; st.obs = [];
+    st.smoke = []; st.spin = []; st.danger = []; st.wires = []; st.obs = [];
     const S = B.S, res = B.ui.res, danger = B.ui.danger || [], sel = B.ui.ss || new Set();
     if (B.cols() !== st.cols) { st.cols = B.cols(); buildBoard(); }
     for (const p of S.parts) {
@@ -1220,16 +1369,17 @@ function init(B) {
       else if (p.type === 'seg') at = segPart(p, d);
       else if (p.type === 'sw') at = swPart(p);
       else if (p.type === 'pot') at = potPart(p, d);
-      else if (p.type === 'bjt') at = bjtPart(p, d);
+      else if (p.type === 'bjt' || p.type === 'fet') at = bjtPart(p, d);
+      else if (p.type === 'rly') at = rlyPart(p, d);
       else at = twoLead(p, d);
       for (let i = n0; i < partsG.children.length; i++) partsG.children[i].userData.pid = p.id;
       // kablonun yolu fizikle çizildiği için ortası bir şey anlatmaz: takılı olduğu iki deliği halkaya al
       if (sel.has(p.id)) {
         if (p.type === 'wire') [p.a, p.b].forEach((q) => addSel(P(q.r, q.c, 1.2), 9));
-        else if (at) addSel(at.clone().setY(1.2), p.type === 'ic' || p.type === 'seg' || p.type === 'pot' || p.type === 'bjt' ? 42 : 20);
+        else if (at) addSel(at.clone().setY(1.2), ['ic', 'seg', 'rly', 'pot', 'bjt', 'fet'].includes(p.type) ? 42 : 20);
       }
       if (danger.includes(p.id) && p.type === 'wire') [p.a, p.b].forEach((q) => addDanger(P(q.r, q.c, 1), 9));
-      else if (danger.includes(p.id) && at) addDanger(at.clone().setY(1), p.type === 'ic' || p.type === 'seg' || p.type === 'pot' || p.type === 'bjt' ? 40 : 18);
+      else if (danger.includes(p.id) && at) addDanger(at.clone().setY(1), ['ic', 'seg', 'rly', 'pot', 'bjt', 'fet'].includes(p.type) ? 40 : 18);
     }
     drawWires();
     for (const k in probeG) probeG[k] = null;
@@ -1250,7 +1400,7 @@ function init(B) {
     const res = B.ui.res, d = res && res.parts && res.parts[p.id];
     if (!d) return '0';
     const out = p.type === 'ic' && d.powered ? B.outLevels(p, B.ICS[p.chip]).map((o) => (o.level ? 1 : 0)).join('') : '';
-    return JSON.stringify([Math.round((d.i || 0) * 2e4), d.p > B.PMAX ? 1 : 0, d.powered ? 1 : 0, d.seg ? Object.values(d.seg).map((x) => Math.round(x * 2e4)).join() : '', out]);
+    return JSON.stringify([Math.round((d.i || 0) * 2e4), d.p > B.PMAX ? 1 : 0, d.powered ? 1 : 0, d.on === true ? 1 : 0, p.type === 'rly' ? Math.round((d.ic || 0) * 2e4) : 0, d.seg ? Object.values(d.seg).map((x) => Math.round(x * 2e4)).join() : '', out]);
   }
   function signature() {
     const S = B.S;
@@ -1295,12 +1445,13 @@ function init(B) {
         else if (p.type === 'seg') segPart(p, d);
         else if (p.type === 'sw') swPart(p);
         else if (p.type === 'pot') potPart(p, d);
-        else if (p.type === 'bjt') bjtPart(p, d);
+        else if (p.type === 'bjt' || p.type === 'fet') bjtPart(p, d);
+        else if (p.type === 'rly') rlyPart(p, d);
         else twoLead(p, d);
         for (let i = n0; i < partsG.children.length; i++) partsG.children[i].userData.pid = p.id;
       }
       st.obs.length = nObs; // engeller aynı; kablo fiziği bu yenilemede tekrar çözülmüyor
-      st.smoke = st.smoke.filter((o) => o.parent);
+      st.smoke = st.smoke.filter((o) => o.parent); st.spin = st.spin.filter((o) => o.parent);
       st.danger = st.danger.filter((o) => o.parent);
     }
     if (B.flow) buildFlow();
@@ -1331,7 +1482,7 @@ function init(B) {
     const sets = new Map();
     b.src.updateMatrixWorld(true);
     b.src.traverse((o) => {
-      if (!o.isMesh || !o.visible || o.userData.meter || st.hot.has(o.userData.pid)) return;
+      if (!o.isMesh || !o.visible || o.userData.meter || o.userData.live || st.hot.has(o.userData.pid)) return;
       const ms = Array.isArray(o.material) ? o.material : [o.material], g = o.geometry;
       if (!g.index || ms.some((m) => !m.isMeshStandardMaterial || m.transparent)) return;
       const gr = Array.isArray(o.material) ? g.groups : [{ start: 0, count: g.index.count, materialIndex: 0 }];
@@ -1588,7 +1739,7 @@ function init(B) {
     if (!p) return;
     const objs = partsG.children.filter((o) => o.userData.pid === h.pid && (!h.end || o.userData.end === h.end));
     const grab = h.end ? { ...p[h.end] } : nearestHole(h.at.x, h.at.z);
-    st.drag = { pid: h.pid, end: h.end, fixRow: p.type === 'ic' || p.type === 'seg', grab, to: grab, valid: true, objs, base: objs.map((o) => o.position.clone()) };
+    st.drag = { pid: h.pid, end: h.end, fixRow: p.type === 'ic' || p.type === 'seg' || p.type === 'rly', grab, to: grab, valid: true, objs, base: objs.map((o) => o.position.clone()) };
     ctl.enabled = false; ctl.autoRotate = false; spinBtn.setAttribute('aria-pressed', false);
     down = null;
     try { navigator.vibrate && navigator.vibrate(15); } catch (err) {}
@@ -1778,6 +1929,12 @@ function init(B) {
       sp.position.copy(sp.userData.base).add(new THREE.Vector3(ph * 4, ph * 26, 0));
       const s = 6 + ph * 12; sp.scale.set(s, s, 1);
       sp.material.opacity = 0.7 * (1 - ph);
+    }
+    // dönen pervane ve öten buzzer'ın halkaları
+    for (const o of st.spin) {
+      if (o.userData.spin) o.rotation.y = -t * 7 * o.userData.spin % (Math.PI * 2);
+      else { const ph = (t * 1.6 + o.userData.wave) % 1, k = 1 + ph * 0.9; o.scale.set(k, k, k); o.position.y = o.userData.y + ph * 9; o.material.opacity = 0.75 * (1 - ph); }
+      need();
     }
     for (const r of st.danger) r.material.opacity = 0.3 + 0.6 * (0.5 + 0.5 * Math.sin(t * 7.8));
     animateFlow(t);
