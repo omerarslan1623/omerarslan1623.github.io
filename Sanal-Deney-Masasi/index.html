@@ -450,7 +450,7 @@ body.lsorting{user-select:none;-webkit-user-select:none}
 .ogbar,.ogsh[hidden],.ogcard[hidden]{display:none}
 body.ders .ogbar{display:flex;align-items:center;gap:12px;position:sticky;top:var(--sat);z-index:42;background:var(--bg);padding:10px 14px;max-width:680px;margin:0 auto;box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
 body.ders .ogbar b{font-size:17px;line-height:1.25}
-body.ders #v-masa>header,body.ders #v-masa>footer,body.ders .boardwrap>.opts,body.ders .left>:not(.tools),body.ders .right>div:not(.inst),body.ders #foldScope,body.ders .psu .row,body.ders .psu .badges,body.ders #modeSeg,body.ders:not(.ogfuse) #dmmBtns,body.ders #probesOff2,body.ders:not(.ogdmm) #foldDmm{display:none!important}
+body.ders #v-masa>header,body.ders #v-masa>footer,body.ders .boardwrap>.opts,body.ders .left>:not(.tools),body.ders .right>div:not(.inst),body.ders #foldScope,body.ders .psu .row,body.ders .psu .badges,body.ders #modeSeg,body.ders:not(.ogfuse) #dmmBtns,body.ders #probesOff2,body.ders:not(.ogdmm):not(.arz) #foldDmm{display:none!important}
 body.ders main{display:flex;flex-direction:column;align-items:stretch;max-width:680px;padding-top:6px;padding-bottom:calc(var(--ogh,220px) + 24px)}
 body.ders .boardwrap{width:min(100%,max(340px,64vh));margin:0 auto}
 body.ogdmm .right,body.ogdmm .inst{display:contents}body.ogdmm #foldDmm{order:1}body.ogdmm .left{order:2}body.ogdmm .psu{order:3}
@@ -466,6 +466,14 @@ body.ders #bb{touch-action:manipulation}body.ders .hhit{cursor:default}
 .oghl{animation:oghl 1s ease-in-out infinite alternate}@keyframes oghl{from{opacity:.25}to{opacity:1}}
 .ogpul{outline:3px solid #ffd34d;outline-offset:2px;animation:ogpul .9s ease-in-out infinite alternate}@keyframes ogpul{from{outline-color:#ffd34d}to{outline-color:rgba(255,211,77,.25)}}
 #foldDmm .ogpul{animation-name:ogpul2}@keyframes ogpul2{from{outline-color:#d8340f}to{outline-color:rgba(216,52,15,.2)}}
+body.arz .right,body.arz .inst{display:contents}body.arz .left{order:1}body.arz #foldDmm{order:2}body.arz .psu,body.arz #foldDmm summary,body.arz [data-mm=Vac],body.arz [data-mm=Aac]{display:none!important}
+body.arz main{gap:8px}body.arz .modes{grid-template-columns:repeat(4,minmax(0,1fr))}body.arz #foldDmm{padding:10px 12px}body.arz #foldDmm .note{margin:6px 0 0;font-size:13.5px}body.arz #tools{margin:0}
+body.arz .tool[data-arguc][aria-pressed=true]{background:#1f9d57;color:#fff;border-color:#1f9d57}
+@media(min-width:960px){body.arz main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto 1fr;max-width:1040px;gap:12px}body.arz .boardwrap{grid-column:1;grid-row:1/3;width:100%}body.arz .left,body.arz #foldDmm{grid-column:2}}
+.yld{letter-spacing:2px;color:#e39a00;font-size:18px;line-height:1;white-space:nowrap}.yld s{text-decoration:none;color:#c5d0d8}.ogl .yld s{color:rgba(255,255,255,.25)}.ogl .hbtn.yl{grid-template-columns:44px 1fr auto}.ogl .hbtn .yld{grid-column:3;grid-row:1/3;color:#ffc94d;font-size:20px}
+body.arz .tgb{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:6px}body.arz .tgb .tool{flex-direction:column;justify-content:center;gap:3px;padding:6px 3px;min-height:52px;font-size:13.5px;line-height:1.15;text-align:center;white-space:normal}body.arz .tgrp{padding:8px}
+.iplink{background:none;border:0;padding:6px 0;margin:-6px 0;font:inherit;color:#0b62b8;text-decoration:underline;cursor:pointer}body.arz .disp{padding:7px 14px;min-height:0}body.arz .modes button{padding-inline:2px;font-size:clamp(13px,3.7vw,15px);white-space:nowrap}@media(max-height:700px){body.arz .ogbar{padding:5px 14px}body.arz main{padding-top:2px;gap:5px}}@media(min-width:960px){body.arz #foldDmm{align-self:start}}
+.ogact.sar{flex-wrap:wrap}.ogact.sar .btn{flex:1 1 auto}
 body.ders .toast{bottom:calc(var(--ogh,220px) + 24px)}
 @media (prefers-reduced-motion:reduce){.oghl,.ogpul,.ogcard.sars{animation:none}}
 .ogl{display:grid;gap:10px}.ogl .hbtn{grid-template-columns:44px 1fr;align-items:center;column-gap:12px}.ogl .hbtn em{grid-row:1/3;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);font-style:normal;font-weight:800;font-size:17px}
@@ -543,6 +551,7 @@ ${ln('dim',yol)}${ln('dim',don)}${ln('cu c1',yol)}${ln('cu c2',don)}${ln('sp s1'
     <nav class="homenav">
       <button class="hbtn pri" data-go="masa"><b>Deney masası</b><span>Breadboard, güç kaynağı, multimetre, osiloskop</span></button>
       <button class="hbtn" data-go="ogren"><b>Öğren</b><span>Breadboard’u ve ilk devrelerini adım adım öğren</span></button>
+      <button class="hbtn" data-go="ariza"><b>Arıza bulma</b><span>Bozuk devreyi ölç, hatalı parçayı bul, düzelt</span></button>
       <button class="hbtn" data-go="araclar"><b>Araçlar</b><span>Sadeleştirme makinesi, entegre kataloğu, şema çiz, renk kodu, direnç hesapları</span></button>
       <button class="hbtn" data-go="yardim"><b>Yardım rehberi</b><span>Ölçümler nasıl yapılır, adım adım</span></button>
       <button class="hbtn" data-go="ayarlar"><b>Ayarlar</b><span>Dil, ses ve kablo rengi</span></button>
@@ -553,6 +562,11 @@ ${ln('dim',yol)}${ln('dim',don)}${ln('cu c1',yol)}${ln('cu c2',don)}${ln('sp s1'
   <div class="pagehd"><button class="btn back" data-back>‹ Menü</button><h1>Öğren</h1></div>
   <p class="hint" style="margin-top:0">Hiç bilmiyorsan baştan başla. Nereye dokunacağını ekranda göstereceğim. Masandaki kendi devren olduğu gibi kalır.</p>
   <div id="ogList"></div>
+</section>
+<section class="view page" id="v-ariza" hidden>
+  <div class="pagehd"><button class="btn back" data-back>‹ Menü</button><h1>Arıza bulma</h1></div>
+  <p class="hint" style="margin-top:0">Her devrede tek bir arıza var. Gözünle bak, multimetreyle ölç, hatalı parçayı göster ve düzelt. Her ipucu ve her yanlış tahmin bir yıldız götürür, en az bir yıldız hep senindir.</p>
+  <div id="arList"></div>
 </section>
 <section class="view page" id="v-araclar" hidden>
   <div class="pagehd"><button class="btn back" data-back>‹ Menü</button><h1>Araçlar</h1></div>
@@ -808,7 +822,7 @@ ${ln('dim',yol)}${ln('dim',don)}${ln('cu c1',yol)}${ln('cu c2',don)}${ln('sp s1'
   </article>
 </section>
 <div class="view" id="v-masa" hidden>
-<div class="ogbar" id="ogBar"><button class="btn back" data-back>‹ Dersler</button><b id="ogAd"></b></div>
+<div class="ogbar" id="ogBar"><button class="btn back" id="ogGeri" data-back>‹ Dersler</button><b id="ogAd"></b></div>
 <header>
   <div class="hdtext">
     <button class="btn back" data-back>‹ Menü</button>
@@ -1074,7 +1088,7 @@ function fetRes(p,V,st){
 }
 // LDR: pos ışık miktarıdır (0 karanlık, 1 çok parlak); direnci 1 MΩ'dan 200 Ω'a logaritmik iner. Motor burada sabit dirençli bir yük sayılır, hızı gerilimle orantılıdır.
 const LDRMAX=1e6,LDRMIN=200,LDRP=0.1,ldrR=p=>LDRMAX*Math.pow(LDRMIN/LDRMAX,potPos(p));
-const MOT={r:80,vmin:0.8,vnom:6,vwarn:7.5,vmax:12},motSpd=d=>{const v=Math.abs(d&&d.v||0);return v<MOT.vmin?0:Math.sign(d.v)*Math.min(2,v/MOT.vnom)};
+const MOT={r:80,vmin:0.8,vnom:6,vwarn:7.5,vmax:12},motSpd=d=>{const v=Math.abs(d&&d.v||0);return v<MOT.vmin||d.i===0?0:Math.sign(d.v)*Math.min(2,v/MOT.vnom)};
 const isR=p=>p.type==='res'||p.type==='ldr'||p.type==='mot',ohmOf=p=>p.type==='ldr'?ldrR(p):p.type==='mot'?MOT.r:p.value;
 // aktif buzzer: içinde kendi osilatörü var, DC verilince öter; ters bağlanınca çalışmaz (diyot gibi hesaplanır)
 const BUZ={name:'Buzzer',v0:1.5,rd:140,imax:1,vwarn:9,vmax:15,von:2.5},buzOn=d=>!!d&&d.st===1&&d.v>=BUZ.von;
@@ -2252,7 +2266,9 @@ function icProblems(p,d,P,yan){
   if(und.length)P.push({sev:'warn',id:p.id,title:tx`${nm}: ${und.join(', ')}. bacak kararsız`,body:tx('Bu girişteki gerilim 0,8 V ile 2 V arasında, yani ne 0 ne 1. Girişi doğrudan 0 V’a ya da 5 V’a bağla.')});
   if(flt.length)P.push({sev:'info',id:p.id,title:tx`${nm}: ${flt.join(', ')}. bacak boşta`,body:tx('TTL entegrelerde boşta kalan giriş 1 kabul edilir ama gürültüden etkilenir. Kullandığın girişleri 0 V’a ya da 5 V’a bağla.')});
 }
-function evaluate(opt){
+// "Arıza bulma"da gizli arıza (kopuk parça, yapışık buton) yalnız hesap sırasında uygulanır, çizimde görünmez
+function evaluate(opt){const g=OG.sakla&&OG.sakla();try{evaluate0(opt)}finally{if(g)g()}}
+function evaluate0(opt){
   ui.danger=[];let msgs=[],r;
   let short=null,shortR=null;
   for(let pass=0;pass<10;pass++){
@@ -3230,7 +3246,7 @@ function drawProbe(k,ov){
 // Akım taşıyan parçaların üstünde kayan küçük sarı noktalar. Derslerde öğretildiği gibi akım yönünde, + uçtan − uca akar.
 let flowRaf=0;
 function flowHtml(){
-  let on=false;try{on=SET.flow||OG.on}catch(e){}
+  let on=false;try{on=OG.on?!OG.ar||OG.ar.akim:SET.flow}catch(e){}
   if(!on||!S.supply.on||!ui.res||ui.drag)return '';
   const el=false,col='#ffd60a';let g='';
   const spd=i=>(18+32*Math.log10(1+Math.abs(i)/1e-4)).toFixed(1);
@@ -5776,6 +5792,8 @@ const netsOf=s=>{if(!s)return [];if(s.nets==='hepsi'){const a=[[0,0,KIRMIZI],[1,
 const btnPart=()=>S.parts.find(p=>p.type==='btn'),hedefP=s=>s.k==='cikar'?S.parts.find(p=>p.type==='wire'&&p.col===s.col):btnPart();
 // takılacak delik doluysa aynı şeritte boş bir delik göster
 const bos=(r,c)=>{if(!occupied(r,c))return [r,c];const n=netOf(r,c);for(let q=0;q<14;q++)for(let k=0;k<COLS;k++)if(netOf(q,k)===n&&!occupied(q,k)&&(q<7)===(r<7))return [q,k];return [r,c]};
+// kullanıcının devresini kenara al (ders ya da arıza bitince stop() geri koyar)
+function kenara(){if(!OG.on)eski={S,H:{past:H.past.slice(),future:H.future.slice(),cur:H.cur},ui:{wireCol:ui.wireCol,resVal:ui.resVal,ledColor:ui.ledColor,potVal:ui.potVal,tool:ui.tool}}}
 function gir(){
   const s=cur();uy='';if(!s)return;
   if(s.k!=='delik'&&!(i&&L[i-1].m===s.m)){if(!snaps[s.m])snaps[s.m]=JSON.stringify(S);if(s.once)s.once()}
@@ -5820,7 +5838,7 @@ function hedef(){const s=cur();if(!s)return [];const e=SEC(s);
   if(s.k==='buton'||s.k==='cikar')return [svgR(partR(hedefP(s)))];
   if(s.k==='delik')return netsOf(s).map(q=>svgR(serit(q[0],q[1]))).filter(Boolean);
   return [kutu($('boardBox'))].filter(Boolean)}
-function golge(){const sh=$('ogSh'),s=cur();sh.toggleAttribute('hidden',!s||!OG.on);if(!s||!OG.on)return;
+function golge(){const sh=$('ogSh'),s=OG.ar?null:cur();sh.toggleAttribute('hidden',!s||!OG.on);if(!s||!OG.on)return;
   const W=innerWidth,H=innerHeight;let d=`M0 0H${W}V${H}H0Z`;
   // parlak alanların iç içe geçen parçaları birbirini karartmasın: içte kalan alan atlanır
   const q=hedef().map(a=>({x:a.x-6,y:a.y-6,w:a.w+12,h:a.h+12}));
@@ -5835,25 +5853,26 @@ const metin=s=>{const t=tx(s.txt);
 Object.assign(OG,{
   find:id=>DERS.find(d=>d.id===id),
   start(id){
-    if(!OG.on)eski={S,H:{past:H.past.slice(),future:H.future.slice(),cur:H.cur},ui:{wireCol:ui.wireCol,resVal:ui.resVal,ledColor:ui.ledColor,potVal:ui.potVal,tool:ui.tool}};
+    kenara();OG.ar=null;document.body.classList.remove('arz');$('ogGeri').textContent=tx('‹ Dersler');
     D=OG.find(id);OG.on=true;L=ac(D);i=0;snaps={};bitti=false;iyi='';uy='';
     S=Object.assign(DEF(),{cols:15});S.parts=(D.hazir||[]).map(p=>({id:S.nid++,...JSON.parse(JSON.stringify(p))}));
     setCols(15);scBuf.length=0;ui.multi=false;ui.drag=null;pfKey='';document.body.classList.add('ders');document.body.classList.toggle('ogdmm',!!D.dmm);
     if(D.dmm)$('foldDmm').open=true;
     $('ogAd').textContent=tx(D.ad);$('ogCard').hidden=false;sndPrev=null;gir()},
   stop(){
-    OG.on=false;document.body.classList.remove('ders','ogdmm');$('ogCard').hidden=true;$('ogSh').toggleAttribute('hidden',true);
+    OG.on=false;OG.ar=null;document.body.classList.remove('ders','ogdmm','arz');$('ogCard').hidden=true;$('ogSh').toggleAttribute('hidden',true);
     S=eski.S;Object.assign(H,eski.H);Object.assign(ui,eski.ui,{pending:null,hover:null,strip:null});eski=null;D=null;setCols(S.cols);scBuf.length=0;pfKey='';setSel([]);sndPrev=null;commit()},
   list(){const d=done(),n=DERS.filter(x=>d[x.id]).length,ilk=DERS.find(x=>!d[x.id]);
     $('ogList').innerHTML=`<p style="font-weight:700;margin:0 0 10px">${tx`${n} / ${DERS.length} ders tamamlandı`}</p><div class="ogl">${DERS.map((x,k)=>`<button class="hbtn${d[x.id]?' tam':x===ilk?' pri':''}" data-go="ders-${x.id}"><em>${d[x.id]?`<span role="img" aria-label="${tx('Tamamlandı')}">✓</span>`:k+1}</em><b>${tx(x.ad)}</b><span>${tx(x.alt)}</span></button>`).join('')}</div>`},
-  tools(tb){const s=[...new Set(D.ad2.filter(a=>a.k==='tak').map(a=>a.type))];return s.length?`<div class="tgrp"><span class="tglab">${tx('Parçalar')}</span><div class="tgb">${s.map(tb).join('')}</div></div>`:''},
-  alt(){const s=cur();return `<g style="pointer-events:none">${netsOf(s).map(q=>ciz(...q)).join('')}</g>`},
-  ust(){const s=cur();if(!s)return '';let g='';const halka=(r,c,col)=>`<circle cx="${hx(c)}" cy="${hy(r)}" r="10" fill="${col}" fill-opacity=".45" stroke="${col}" stroke-width="3.4"/>`;
+  tools(tb){if(OG.ar)return AR.tools(tb);const s=[...new Set(D.ad2.filter(a=>a.k==='tak').map(a=>a.type))];return s.length?`<div class="tgrp"><span class="tglab">${tx('Parçalar')}</span><div class="tgb">${s.map(tb).join('')}</div></div>`:''},
+  alt(){if(OG.ar)return '';const s=cur();return `<g style="pointer-events:none">${netsOf(s).map(q=>ciz(...q)).join('')}</g>`},
+  ust(){if(OG.ar)return AR.ust();const s=cur();if(!s)return '';let g='';const halka=(r,c,col)=>`<circle cx="${hx(c)}" cy="${hy(r)}" r="10" fill="${col}" fill-opacity=".45" stroke="${col}" stroke-width="3.4"/>`;
     if(s.k==='delik'){const [r,c]=bos(...s.at);g+=`<g class="oghl">${halka(r,c,'#ff8a00')}</g>`}
     if(s.k==='sor'&&s.mark)g+=halka(...s.mark,TU);
     if(s.k==='buton'||s.k==='cikar'){const q=partR(hedefP(s));g+=`<rect class="oghl" x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}" rx="12" fill="none" stroke="#ff8a00" stroke-width="3.4"/>`}
     return `<g style="pointer-events:none">${g}</g>`},
   draw(){
+    if(OG.ar)return AR.draw();
     const s=cur(),c=$('ogCard');document.body.classList.toggle('ogfuse',!!s&&s.k==='fuse');const n=D.ad2.length,m=bitti?n:s.m+1;let h=`<div class="ogtop"><span>${bitti?tx('Tamamlandı'):tx`Adım ${m} / ${n}`}</span><i style="--p:${Math.round((bitti?n:m-1)/n*100)}%"></i></div>`;
     if(iyi)h+=`<p class="ogiy">${iyi}</p>`;
     if(bitti){const k=DERS[DERS.indexOf(D)+1];h+=`<h2>${tx('Aferin! Ne öğrendik?')}</h2><p>${typeof D.son==='function'?D.son():tx(D.son)}</p><div class="ogact"><button class="btn" data-back>${tx('Derslere dön')}</button>${k?`<button class="btn pri" data-ogson="${k.id}">${tx`Sıradaki: ${tx(k.ad)}`}</button>`:''}</div>`}
@@ -5864,7 +5883,7 @@ Object.assign(OG,{
     document.querySelectorAll('.ogpul').forEach(e=>e.classList.remove('ogpul'));const e=s&&SEC(s);if(e){const q=document.querySelector(e);if(q)q.classList.add('ogpul')}
     golge()},
   // hedefi, üstteki başlık ile alttaki kart arasında görünür yere getir
-  kay(){requestAnimationFrame(()=>{if(!OG.on)return;const q=hedef();let y0=1e9,y1=-1e9;if(bitti||!q.length){const k=kutu($('boardBox')),m=D.dmm&&kutu($('dmmDisp'));y0=k.y;y1=m?m.y+m.h:k.y+k.h}else q.forEach(a=>{y0=Math.min(y0,a.y);y1=Math.max(y1,a.y+a.h)});
+  kay(){requestAnimationFrame(()=>{if(!OG.on||OG.ar)return;const q=hedef();let y0=1e9,y1=-1e9;if(bitti||!q.length){const k=kutu($('boardBox')),m=D.dmm&&kutu($('dmmDisp'));y0=k.y;y1=m?m.y+m.h:k.y+k.h}else q.forEach(a=>{y0=Math.min(y0,a.y);y1=Math.max(y1,a.y+a.h)});
     const sv=cur();    const ust=$('ogBar').getBoundingClientRect().bottom+8,alt=$('ogCard').getBoundingClientRect().top-12;
     // hedef breadboard'daysa ve sığıyorsa breadboard'un tamamı görünsün
     if(sv&&!SEC(sv)&&!sv.dmm){const k=kutu($('boardBox'));if(k&&k.h<=alt-ust+8){y0=k.y;y1=k.y+k.h}}
@@ -5872,10 +5891,138 @@ Object.assign(OG,{
 });
 addEventListener('scroll',()=>{if(OG.on)golge()},{passive:true});addEventListener('resize',()=>{if(OG.on){OG.draw();OG.kay()}});
 if(window.ResizeObserver)new ResizeObserver(()=>{if(OG.on)golge()}).observe($('boardBox'));
+// ---- Arıza bulma ----
+// Devreler kalıplardan gelir (KAL), arıza kalıbın bir parçasına konur: ters, yer (yanlış delik), deger, acik (içi kopuk), kisa (yapışık buton).
+const AKEY='sanal-deney-ariza',aGet=()=>{try{return JSON.parse(localStorage.getItem(AKEY))||{}}catch(e){return {}}};
+const W=(a,b,col)=>P('wire',a,b,{col}),SARI='#f2c230',RENK=['red','green','yellow','blue'];
+const yanmiyor=nx('Ama yanmıyor.');
+const KAL={
+ led:{max:5,hedef:nx('LED yanmalı.'),yok:yanmiyor,az:nx('Ama LED çok sönük.'),yap:(o,k)=>[W([0,1+o],[2,1+o],KIRMIZI),P('res',[3,1+o],[3,5+o],{value:330}),P('led',[4,5+o],[4,9+o],{color:k}),W([2,9+o],[1,9+o],SIYAH)]},
+ kablolu:{max:3,hedef:nx('LED yanmalı.'),yok:yanmiyor,az:nx('Ama LED çok sönük.'),yap:(o,k)=>[W([0,1+o],[2,1+o],KIRMIZI),P('res',[3,1+o],[3,4+o],{value:330}),W([4,4+o],[4,7+o],SARI),P('led',[3,7+o],[3,11+o],{color:k}),W([2,11+o],[1,11+o],SIYAH)]},
+ buton:{max:4,btn:1,hedef:nx('Butona basınca LED yanmalı.'),yok:nx('Ama butona bassan da yanmıyor.'),az:nx('Ama LED çok sönük.'),yap:(o,k)=>[W([0,1+o],[2,1+o],KIRMIZI),P('btn',[3,1+o],[3,4+o]),P('res',[4,4+o],[4,7+o],{value:330}),P('led',[3,7+o],[3,10+o],{color:k}),W([2,10+o],[1,10+o],SIYAH)]},
+ seri:{max:2,hedef:nx('İki LED birden yanmalı.'),yok:nx('Ama ikisi de yanmıyor.'),az:nx('Ama ikisi de çok sönük.'),yap:(o,k)=>[W([0,1+o],[2,1+o],KIRMIZI),P('res',[3,1+o],[3,4+o],{value:100}),P('led',[4,4+o],[4,8+o],{color:'red'}),P('led',[3,8+o],[3,12+o],{color:'red'}),W([2,12+o],[1,12+o],SIYAH)]},
+ paralel:{max:0,hedef:nx('İki LED birden yanmalı.'),yok:nx('Ama biri yanmıyor.'),az:nx('Ama biri çok sönük.'),yap:(o,k)=>[W([0,1],[2,1],KIRMIZI),P('res',[3,1],[3,4],{value:330}),P('led',[4,4],[4,7],{color:'red'}),W([2,7],[1,7],SIYAH),W([0,8],[2,8],KIRMIZI),P('res',[3,8],[3,11],{value:330}),P('led',[4,11],[4,14],{color:k}),W([2,14],[1,14],SIYAH)]},
+ zil:{max:3,btn:1,hedef:nx('Butona basınca buzzer ötmeli.'),yok:nx('Ama butona bassan da ötmüyor.'),yap:o=>[W([0,1+o],[2,1+o],KIRMIZI),P('btn',[3,1+o],[3,5+o]),P('buz',[4,5+o],[4,10+o]),W([2,10+o],[1,10+o],SIYAH)]},
+ fan:{max:2,btn:1,hedef:nx('Butona basınca motor dönmeli.'),yok:nx('Ama butona bassan da dönmüyor.'),yap:o=>[W([0,1+o],[2,1+o],KIRMIZI),P('btn',[3,1+o],[3,5+o]),P('mot',[4,5+o],[4,12+o]),W([2,12+o],[1,12+o],SIYAH)]},
+};
+const BOL=[
+ {ad:nx('LED yanmıyor'),k:'led',f:'ters',p:2},{ad:nx('Neredeyse doğru'),k:'led',f:'yer',p:2,uc:'a',at:[4,6]},{ad:nx('LED çok sönük'),k:'led',f:'deger',p:1,o:2},
+ {ad:nx('Kabloları takip et'),k:'kablolu',f:'yer',p:4,uc:'b',at:[0,11]},{ad:nx('Her şey yerinde gibi'),k:'kablolu',f:'acik',p:2,o:1},{ad:nx('Sessiz buzzer'),k:'zil',f:'acik',p:2,o:1},
+ {ad:nx('Biri yanıyor, biri yanmıyor'),k:'paralel',f:'acik',p:5},{ad:nx('Buton işe yaramıyor'),k:'buton',f:'acik',p:1,o:1},{ad:nx('Hiç sönmeyen LED'),k:'buton',f:'kisa',p:1,o:2},{ad:nx('İki LED, tek yol'),k:'seri',f:'acik',p:3}];
+const GOZ=['ters','yer','deger'],rayMi=q=>[0,1,12,13].includes(q),sec=a=>a[Math.floor(Math.random()*a.length)],kopya=p=>JSON.parse(JSON.stringify(p));
+const ACIKLA={wire:nx('Kablonun içi kopuktu. Dışarıdan sağlam görünür ama akım geçirmez.'),res:nx('Direncin içi kopuktu, akım geçirmiyordu.'),led:nx('LED bozulmuştu, içinden akım geçmiyordu.'),btn:nx('Butonun içi temas etmiyordu. Basınca da yolu kapatmıyordu.'),buz:nx('Buzzer bozulmuştu, içinden akım geçmiyordu.'),mot:nx('Motorun içindeki sargı kopmuştu, akım geçmiyordu.')};
+// arızayı sağlam devreye uygular; yanlış delik için dolu yere ya da başka parçanın şeridine denk gelirse null
+function boz(ps,z){const p=ps[z.p];
+  if(z.f==='ters')[p.a,p.b]=[p.b,p.a];
+  if(z.f==='yer'){const q={r:z.at[0],c:z.at[1]},u=z.uc==='a'?'b':'a';
+    if(q.c<0||q.c>14||q.c===p[u].c&&!rayMi(p[u].r)&&!rayMi(q.r)||p.type!=='wire'&&Math.abs(q.c-p[u].c)<3||ps.some(x=>['a','b'].some(k=>x[k].r===q.r&&x[k].c===q.c))||!rayMi(q.r)&&ps.some(x=>x!==p&&['a','b'].some(k=>netOf(x[k].r,x[k].c)===netOf(q.r,q.c))))return null;
+    z.dogru={...p[z.uc]};p[z.uc]=q}
+  if(z.f==='deger'){z.dogru=p.value;p.value=10000}
+  return ps}
+function rastgele(onceki){for(;;){const k=sec(Object.keys(KAL)),K=KAL[k],o=Math.floor(Math.random()*(K.max+1)),renk=sec(RENK),ps=K.yap(o,renk),i=Math.floor(Math.random()*ps.length),p=ps[i],f=sec({wire:['acik','acik','yer'],res:['acik','deger','yer'],led:['acik','ters','yer'],btn:['acik','kisa'],buz:['acik','ters'],mot:['acik']}[p.type]);
+  const z={k,f,p:i,o,renk};if(f==='yer'){z.uc=sec(['a','b']);const q=p[z.uc];z.at=rayMi(q.r)?[1-q.r,q.c]:[q.r,q.c+sec([-1,1])]}
+  if(k+f+i===onceki||!boz(ps,{...z}))continue;return z}}
+const GUCI='<svg class="ticon" viewBox="0 0 24 18" aria-hidden="true"><path d="M12 1.5v7M7.5 4a6.5 6.5 0 1 0 9 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+let A=null;
+const AR={akim:false,
+  var:id=>id==='r'||+id>=1&&+id<=BOL.length,
+  sakla(){if(!OG.ar||!A||A.duzeldi)return null;const p=A.parca;if(A.z.f==='acik'){p.burnt=true;return ()=>{delete p.burnt}}if(A.z.f==='kisa'){const o=p.on;p.on=true;return ()=>{p.on=o}}return null},
+  start(id){
+    const z0=id==='r'?rastgele(A&&A.id==='r'?A.iz:''):BOL[id-1],z={...z0},K=KAL[z.k];
+    kenara();OG.on=true;OG.ar=AR;AR.akim=false;D=null;bitti=false;
+    S=Object.assign(DEF(),{cols:15});S.parts=boz(K.yap(z.o||0,z.renk||'red'),z).map(p=>({id:S.nid++,...kopya(p)}));S.meter.mode='V';S.supply.on=true;
+    A={id,z,K,iz:z.k+z.f+z.p,parca:S.parts[z.p],ev:'ara',ip:0,yan:0,sec:null,uy:'',iyi:'',duzeldi:false};
+    setCols(15);scBuf.length=0;Object.assign(ui,{multi:false,drag:null,tool:'select',pending:null,strip:null,hover:null});setSel([]);pfKey='';
+    document.body.classList.add('ders','arz');document.body.classList.remove('ogdmm','ogfuse');$('foldDmm').open=true;$('ogGeri').textContent=tx('‹ Arızalar');
+    $('ogAd').textContent=id==='r'?tx('Rastgele arıza'):`${id}. ${tx(z.ad)}`;$('ogCard').hidden=false;sndPrev=null;commit()},
+  list(){const d=aGet(),ilk=BOL.findIndex((b,k)=>!d[k+1]),n=BOL.reduce((t,b,k)=>t+(d[k+1]||0),0);
+    $('arList').innerHTML=`<p style="font-weight:700;margin:0 0 10px">${tx`${n} / ${BOL.length*3} yıldız topladın`}</p><div class="ogl">${BOL.map((b,k)=>`<button class="hbtn${d[k+1]?' tam yl':k===ilk?' pri':''}" data-go="ariza-${k+1}"><em>${d[k+1]?`<span role="img" aria-label="${tx('Tamamlandı')}">✓</span>`:k+1}</em><b>${tx(b.ad)}</b><span>${GOZ.includes(b.f)?tx('Gözle de bulunur'):tx('Ölçmek gerekir')}</span>${d[k+1]?yildiz(d[k+1]):''}</button>`).join('')}<button class="hbtn${ilk<0?' pri':''}" data-go="ariza-r"><em>?</em><b>${tx('Rastgele arıza')}</b><span>${d.r?tx`Her seferinde farklı. Şimdiye kadar ${d.r} arıza buldun.`:tx('Her seferinde farklı bir bozuk devre')}</span></button></div>`},
+  tools(tb){const b=S.parts.find(p=>p.type==='btn');return `<div class="tgrp"><div class="tgb">${tb('red')}${tb('black')}<button class="tool" data-arguc aria-pressed="${S.supply.on}">${GUCI}${S.supply.on?tx('Güç açık'):tx('Güç kapalı')}</button>${b?`<button class="tool" data-arbtn aria-pressed="${!!b.on}">${tIcon('btn')}${b.on?tx('Buton basılı'):tx('Butona bas')}</button>`:''}</div></div>`},
+  ust(){if(!A)return '';let g='';const iz=(p,c)=>`<path d="M${hx(p.a.c)} ${hy(p.a.r)}L${hx(p.b.c)} ${hy(p.b.r)}" stroke="${c}" stroke-width="30" stroke-linecap="round" opacity=".38" fill="none"/>`;
+    if(A.ev==='ara'&&A.ip>2)g+=A.iki.map(p=>iz(p,TU)).join('');
+    if(A.ev==='emin')g+=iz(A.sec,MA);
+    if(A.ev==='duzelt')g+=iz(A.parca,YE);
+    if(A.ev==='yer'){const q=A.parca[A.z.uc];g+=`<circle class="oghl" cx="${hx(q.c)}" cy="${hy(q.r)}" r="11" fill="${TU}" fill-opacity=".45" stroke="${TU}" stroke-width="3.4"/>`}
+    return `<g style="pointer-events:none">${g}</g>`},
+  ipucu(n){const z=A.z,t=A.parca.type;
+    if(n===3)return tx('Şüphelileri ikiye indirdim: arıza, turuncu işaretli iki parçadan birinde.');
+    if(z.f==='kisa')return n===1?tx('Buton basılı değilken yol açık olmalı. Ama akım geçiyor. Yolu kim kapatıyor olabilir?'):tx('Gücü kapat, Ω kademesini seç. Uçları butonun iki yanına tak. Bırakılmış butonda OL görmelisin, küçük bir direnç değil.');
+    if(z.f==='acik')return n===1?tx('Bu arıza gözle görünmez, ölçmek gerekir. Güç açıkken V⎓ kademesinde parçaların iki ucu arasını sırayla ölç.')+(A.K.btn?' '+tx('Ölçerken buton basılı olsun.'):''):tx('Akım geçmiyorsa sağlam kablonun ve sağlam direncin iki ucu arasında 0 V görünür. Kopuk parçada ise gerilim görünür.');
+    return n===1?tx('Bu arıza gözle de bulunur. Parçaların yönüne, takıldıkları sütuna ve raya, direncin değerine bak.'):z.f==='ters'?tx('Bir parçanın + bacağı yanlış tarafa bakıyor olabilir.'):z.f==='yer'?tx('+ rayından başla, yolu parmağınla takip et. Bir bacak komşusuyla aynı sütunda değil ya da yanlış rayda.'):tx('Yol kapalı ama akım çok az. Akımı ne azaltır?')},
+  neden(){const z=A.z,t=A.parca.type;
+    if(z.f==='acik')return tx(ACIKLA[t])+' '+tx('Böyle arızalar gözle görünmez, ölçerek bulunur.');
+    if(z.f==='kisa')return tx('Butonun içi yapışmıştı. Basmasan da iki ucu bağlı kalıyor, akım hiç kesilmiyordu.');
+    if(z.f==='ters')return t==='led'?tx('LED ters takılmıştı. LED akımı tek yönde geçirir, + bacağı + tarafa bakmalı.'):tx('Buzzer ters takılmıştı. + bacağı + tarafa bakmalı.');
+    if(z.f==='deger')return tx`Direncin değeri ${fmtR(10000)} idi, ${fmtR(z.dogru)} olmalıydı. Direnç büyük olunca akım çok azalır, LED sönük yanar.`;
+    return rayMi(z.at[0])?tx('Kablonun ucu yanlış raydaydı. Devrenin iki tarafı aynı raya bağlanınca arada gerilim farkı olmaz, akım geçmez.'):tx('Bir bacak yan sütundaydı. Yan yana sütunlar birbirine bağlı olmadığı için yol orada kopuyordu.')},
+  puan:()=>Math.max(1,3-A.ip-A.yan),
+  draw(){
+    const c=$('ogCard'),z=A.z;$('ogSh').toggleAttribute('hidden',true);let h=`<div class="ogtop">${A.ev==='ara'&&A.ip&&!A.ipAc?`<button class="iplink" data-ar="ipac">${tx`İpucu ${A.ip} (göster)`}</button>`:`<span>${A.ev==='bitti'?tx('Arıza giderildi'):tx('Bozuk devre')}</span>`}<i style="visibility:hidden"></i>${yildiz(AR.puan())}</div>`;
+    const akt=(a,t,pri)=>`<button class="btn${pri?' pri':''}" data-ar="${a}">${t}</button>`,son=x=>`<div class="ogact sar">${x}</div>`;
+    const neyi=z.f==='kisa'?nx('Ama butona basmasan da çalışıyor.'):z.f==='deger'?A.K.az:A.K.yok;
+    if(A.ev==='bitti'){const k=+A.id;h+=`<h2>${tx('Aferin, arızayı buldun!')}</h2><p>${AR.neden()}</p><div class="ogact"><button class="btn" data-back>${tx('Listeye dön')}</button>${A.id==='r'?akt('yeni',tx('Yeni arıza'),1):k<BOL.length?akt('son',tx('Sıradaki bölüm'),1):akt('rast',tx('Rastgele arıza'),1)}</div>`}
+    else{if(A.iyi)h+=`<p class="ogiy">${A.iyi}</p>`;
+      if(A.ev==='ara'){h+=`<p>${tx(A.K.hedef)} <b>${tx(neyi)}</b></p>`;if(A.ip&&A.ipAc)h+=`<p class="ogiy">${tx`İpucu ${A.ip}`}: ${AR.ipucu(A.ip)}</p>`}
+      if(A.ev==='goster')h+=`<p><b>${tx('Hatalı olduğunu düşündüğün parçaya dokun.')}</b></p>`;
+      if(A.ev==='emin')h+=`<p>${tx`Seçtiğin parça: ${adi(A.sec)}.`} <b>${tx('Arıza bunda mı?')}</b></p>`;
+      if(A.ev==='duzelt')h+=`<p><b>${tx('Nasıl düzeltirsin?')}</b></p>`;
+      if(A.ev==='deger')h+=`<p><b>${tx('Hangi direnci takalım?')}</b></p>`;
+      if(A.ev==='yer')h+=`<p>${tx('Yanıp sönen bacak yanlış yerde.')} <b>${tx('Takılması gereken deliğe dokun.')}</b></p>`;
+      if(A.uy)h+=`<p class="oguy">${A.uy}</p>`;
+      h+=A.ev==='ara'?son((A.ip<3?akt('ipucu',tx('İpucu al')):'')+akt('goster',tx('Arızayı buldum'),1)):A.ev==='goster'?son(akt('vaz',tx('Ölçmeye dön'))):A.ev==='emin'?son(akt('goster',tx('Başka parça'))+akt('evet',tx('Evet, bunda'),1)):A.ev==='duzelt'?son(akt('yeni_p',tx('Yenisini tak'))+akt('cevir',tx('Ters çevir'))+akt('tasi',tx('Yerini değiştir'))):A.ev==='deger'?son([z.dogru,10000,1000000].map(v=>akt('v'+v,fmtR(v))).join('')):''}
+    if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h}
+    document.body.style.setProperty('--ogh',c.offsetHeight+'px')},
+  uyar(t){A.uy=t;A.iyi='';AR.draw();const c=$('ogCard');c.classList.remove('sars');void c.offsetWidth;c.classList.add('sars')},
+  git(ev){A.ev=ev;A.uy='';if(ev!=='ara'){ui.tool='select';ui.pending=null}render();if(['goster','emin','duzelt','yer'].includes(ev))requestAnimationFrame(()=>window.scrollTo({top:0}))},
+  tamam(){A.duzeldi=true;A.ev='bitti';A.uy=A.iyi='';AR.akim=true;S.supply.on=true;S.meter.red=S.meter.black=null;S.parts.forEach(p=>{if(p.type==='btn')p.on=true});ui.tool='select';
+    const d=aGet(),b=AR.puan();if(A.id==='r')d.r=(d.r||0)+1;else d[A.id]=Math.max(d[A.id]||0,b);try{localStorage.setItem(AKEY,JSON.stringify(d))}catch(e){}
+    commit();sfx('good');requestAnimationFrame(()=>window.scrollTo({top:0}))},
+  // gösterilen parça doğru mu: bacağı yanlış sütundaysa, bağlanamadığı komşu parça da doğru sayılır
+  dogruMu(p){const z=A.z;if(p===A.parca)return true;if(z.f!=='yer'||rayMi(z.at[0]))return false;const n=netOf(z.dogru.r,z.dogru.c);return [p.a,p.b].some(q=>netOf(q.r,q.c)===n)},
+  yap(a){const z=A.z,p=A.parca;
+    if(a==='ipac'){A.ipAc=true;A.uy='';return AR.draw()}
+    if(a==='ipucu'){A.ip++;A.ipAc=true;if(A.ip===3){const d=S.parts.filter(x=>x!==p&&!AR.dogruMu(x));A.iki=[p,sec(d)].sort((x,y)=>x.id-y.id)}A.uy='';render();return}
+    if(a==='goster'){A.iyi='';return AR.git('goster')}
+    if(a==='vaz')return AR.git('ara');
+    if(a==='evet'){if(AR.dogruMu(A.sec)){A.iyi=A.sec===p?tx('Doğru, arıza burada!'):tx('Doğru yer! Bu iki parça buluşamıyor, yeşil işaretli parçayı düzeltelim.');sfx('good');S.supply.on=false;ui.tool='select';A.ev='duzelt';A.uy='';commit();return}
+      A.yan++;A.ev='ara';render();AR.uyar(tx`${adi(A.sec)} sağlam ve doğru yerde. Başka yere bak.`);return}
+    if(a==='yeni_p'){if(['acik','kisa'].includes(z.f))return AR.tamam();if(z.f==='deger'&&p.type==='res'){A.iyi='';return AR.git('deger')}return AR.uyar(z.f==='ters'?tx('Parça sağlam, yenisini de aynı yönde takarsan yine çalışmaz.'):tx('Parça sağlam, yenisini de aynı deliğe takarsan yine çalışmaz.'))}
+    if(a==='cevir'){if(z.f==='ters'){[p.a,p.b]=[p.b,p.a];return AR.tamam()}return AR.uyar(['wire','res','btn'].includes(p.type)?tx('Bu parçanın yönü yoktur, ters çevirmek bir şey değiştirmez.'):tx('Yönü doğru, sorun yönünde değil.'))}
+    if(a==='tasi'){if(z.f==='yer'){A.iyi='';return AR.git('yer')}return AR.uyar(tx('Bacakları doğru deliklerde, sorun yerinde değil.'))}
+    if(a[0]==='v'){const v=+a.slice(1);if(v===z.dogru){p.value=v;return AR.tamam()}return AR.uyar(v===10000?tx('Takılı olan zaten bu değerde. LED için akım az kalıyor.'):tx('Bu daha da büyük, akım iyice azalır.'))}
+    if(a==='yeni')return AR.start('r'),window.scrollTo(0,0);
+    if(a==='son')return location.replace('#ariza-'+(+A.id+1));
+    if(a==='rast')return location.replace('#ariza-r')},
+  bas(){const b=S.parts.find(p=>p.type==='btn');if(b){b.on=!b.on;sfx('btn');commit()}},
+  tik(e){const t=e.target;if(t.closest('#bb,#tools,#dmmModes'))A.ipAc=false; // ölçmeye başlayınca ipucu kapanır, ekran açılır
+    const dur=()=>{e.stopImmediatePropagation();e.preventDefault()};
+    if(t.closest('#ogCard')){const b=t.closest('[data-ar]');if(b){dur();AR.yap(b.dataset.ar)}return}
+    if(t.closest('#ogBar')||!$('v-masa').contains(t))return;
+    if(t.closest('#bb')){dur();return AR.tahta(svgPt(e))}
+    const serbest=A.ev==='ara'||A.ev==='bitti';
+    if(t.closest('button')&&!serbest){dur();return AR.uyar(A.ev==='duzelt'||A.ev==='deger'||A.ev==='yer'?tx('Arızayı buldun, şimdi düzeltelim.'):tx('Ölçmeye devam etmek için “Ölçmeye dön” düğmesine dokun.'))}
+    if(t.closest('[data-arguc]')){dur();S.supply.on=!S.supply.on;A.uy='';commit();return}
+    if(t.closest('[data-arbtn]')){dur();return AR.bas()}
+    if(t.closest('#tools,#dmmModes,#dmmBtns')){A.uy='';AR.draw();const on=S.supply.on;setTimeout(()=>{if(OG.ar)AR.kisaMi(on)},0)}},
+  kisaMi(on){if(on&&!S.supply.on&&A.ev==='ara')AR.uyar(tx('Kısa devre oldu, gücü kestim. mA kademesindeki multimetre kablo gibidir, parçaların iki yanına takılmaz. Gerilim için V⎓ seç.'))},
+  tahta(q){
+    const yakin=m=>{let b=null,bd=m;for(const p of S.parts){const x1=hx(p.a.c),y1=hy(p.a.r),x2=hx(p.b.c),y2=hy(p.b.r),L2=(x2-x1)**2+(y2-y1)**2,u=Math.max(0,Math.min(1,((q.x-x1)*(x2-x1)+(q.y-y1)*(y2-y1))/L2)),d=Math.hypot(q.x-x1-u*(x2-x1),q.y-y1-u*(y2-y1));if(d<bd){bd=d;b=p}}return b};
+    if(A.ev==='goster'||A.ev==='emin'){const p=yakin(22);if(!p)return AR.uyar(tx('Burada parça yok, bir parçanın üstüne dokun.'));A.sec=p;sfx('tick');return AR.git('emin')}
+    if(A.ev==='yer'){const h=nearestHole(q),z=A.z,d=z.dogru;
+      if(netOf(h.r,h.c)!==netOf(d.r,d.c)||(h.r<7)!==(d.r<7)||occupied(h.r,h.c))return AR.uyar(netOf(h.r,h.c)===netOf(d.r,d.c)?tx('Doğru yer! Ama bu delik dolu, aynı şeridin boş bir deliğine dokun.'):occupied(h.r,h.c)?tx('Bu delik dolu, üstelik aradığımız şerit de değil.'):tx('Burası olmaz. Bu bacak hangi parçayla ya da hangi rayla buluşmalı?'));
+      A.parca[z.uc]=h;return AR.tamam()}
+    if(A.ev==='duzelt'||A.ev==='deger')return AR.uyar(tx('Aşağıdaki düğmelerden birini seç.'));
+    if(ui.tool==='red'||ui.tool==='black'){const h=nearestHole(q),on=S.supply.on,t=ui.tool;A.uy='';onHole(h.r,h.c);if(t==='red'&&S.meter.red&&!S.meter.black){ui.tool='black';render()}return AR.kisaMi(on)}
+    const p=yakin(22);if(p&&p.type==='btn')return AR.bas();
+    if(A.ev==='ara')AR.uyar(tx('Ölçmek için önce “Kırmızı uç” ya da “Siyah uç” düğmesine dokun, sonra deliği seç.'))},
+};
+const yildiz=n=>`<span class="yld" role="img" aria-label="${tx`${n} yıldız`}">${'★'.repeat(n)}<s>${'★'.repeat(3-n)}</s></span>`;
+const adi=p=>{const n=p.type==='wire'?{[KIRMIZI]:tx('Kırmızı kablo'),[SIYAH]:tx('Siyah kablo'),[SARI]:tx('Sarı kablo')}[p.col]:p.type==='btn'?tx('Buton'):pname(p);return n};
+OG.ariza=AR;OG.sakla=()=>AR.sakla();
 // derste yalnız gösterilen yer çalışır: diğer dokunuşlar durdurulur, kart neden olmadığını söyler
 addEventListener('pointerdown',e=>{if(OG.on&&e.target instanceof Element&&e.target.closest('#boardBox'))e.stopImmediatePropagation()},true);
 addEventListener('click',e=>{
-  if(!OG.on||!(e.target instanceof Element))return;const t=e.target,s=cur();
+  if(!OG.on||!(e.target instanceof Element))return;if(OG.ar)return AR.tik(e);const t=e.target,s=cur();
   if(t.closest('#ogCard')){if(t.closest('[data-ogdev]')){iyi='';ileri()}else if(t.closest('[data-oggeri]'))geri();else{const k=t.closest('[data-ogson]');if(k)location.replace('#ders-'+k.dataset.ogson)}return}
   if(t.closest('#ogBar')||!$('v-masa').contains(t))return;
   if(t.closest('#bb')){e.stopImmediatePropagation();const q=svgPt(e),p=btnPart(),k=p&&partR(p);
@@ -5898,12 +6045,14 @@ document.addEventListener('change',e=>{const s=OG.on&&cur();if(!s||s.k!=='kaydir
 // ---- sayfalar: ana menü, deney masası, araçlar (şema çiz, sadeleştirme, katalog), ayarlar ----
 let navFromMenu=false;
 function route(){
-  let h=location.hash.slice(1);const ders=/^ders-(\w+)$/.exec(h);if(ders&&OG.find&&OG.find(ders[1])){document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-masa');OG.start(ders[1]);window.scrollTo(0,0);return}
+  let h=location.hash.slice(1);const arz=/^ariza-(\d+|r)$/.exec(h);if(arz&&OG.ariza&&OG.ariza.var(arz[1])){document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-masa');OG.ariza.start(arz[1]);window.scrollTo(0,0);return}
+  const ders=/^ders-(\w+)$/.exec(h);if(ders&&OG.find&&OG.find(ders[1])){document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-masa');OG.start(ders[1]);window.scrollTo(0,0);return}
   if(OG.on)OG.stop();
-  if(!['masa','ogren','araclar','sema','sade','karno','katalog','renk','hesap','ayarlar','yardim','yardim-breadboard','yardim-akim','yardim-gerilim','yardim-direnc'].includes(h))h='menu';
+  if(!['masa','ogren','ariza','araclar','sema','sade','karno','katalog','renk','hesap','ayarlar','yardim','yardim-breadboard','yardim-akim','yardim-gerilim','yardim-direnc'].includes(h))h='menu';
   document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+h);
   if(h==='masa'){render();drawScope()}
   if(h==='ogren')OG.list();
+  if(h==='ariza')OG.ariza.list();
   if(h==='ayarlar')renderSettings();
   if(h==='katalog')ktRender();
   if(h==='karno'&&window.kmRender)kmRender();
@@ -5917,7 +6066,7 @@ addEventListener('hashchange',route);
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){navFromMenu=true;location.hash=g.dataset.go;return}
   if(e.target.closest('[data-back]')){
-    const h0=location.hash,par=h0.startsWith('#yardim-')?'#yardim':h0.startsWith('#ders-')?'#ogren':['#sade','#karno','#katalog','#sema','#renk','#hesap'].includes(h0)?'#araclar':'#menu';
+    const h0=location.hash,par=h0.startsWith('#yardim-')?'#yardim':h0.startsWith('#ders-')?'#ogren':h0.startsWith('#ariza-')?'#ariza':['#sade','#karno','#katalog','#sema','#renk','#hesap'].includes(h0)?'#araclar':'#menu';
     // geçmişte dönülecek sayfa yoksa (telefonda bazen olur) history.back() hiçbir şey yapmaz; o zaman üst sayfaya kendimiz geçeriz
     if(navFromMenu){history.back();setTimeout(()=>{if(location.hash===h0&&!document.getElementById('v-'+(h0.slice(1)||'menu')).hidden)location.replace(par)},450)}
     else location.replace(par)}
