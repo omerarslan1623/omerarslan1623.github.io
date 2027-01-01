@@ -191,7 +191,8 @@ button.msw::after{content:"";position:absolute;inset:-10px}.mslg{font-size:13.5p
 #open3d{background:rgba(96,165,250,.2);border-color:rgba(96,165,250,.6);color:#d6e6ff}
 #flowBtn{background:rgba(255,211,77,.14);border-color:rgba(255,211,77,.45);color:#ffeaa6}
 #flowBtn[aria-pressed=true]{background:#ffd34d;border-color:#ffd34d;color:#3a2c00}
-#fuse,#renew{background:rgba(255,176,32,.16);border-color:rgba(255,176,32,.5);color:#ffe2a8}
+#fuse{background:#123047;border-color:#123047;color:#fff}
+#renew{background:rgba(255,176,32,.16);border-color:rgba(255,176,32,.5);color:#ffe2a8}
 #probesOff,#probesOff2,#scOff,#clrSel{background:rgba(255,255,255,.05);border-style:dashed}
 .wsw{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--chip);cursor:pointer;font-weight:600;font-size:14px}
 .wsw i{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.7)}
@@ -449,7 +450,7 @@ body.lsorting{user-select:none;-webkit-user-select:none}
 .ogbar,.ogsh[hidden],.ogcard[hidden]{display:none}
 body.ders .ogbar{display:flex;align-items:center;gap:12px;position:sticky;top:var(--sat);z-index:42;background:var(--bg);padding:10px 14px;max-width:680px;margin:0 auto;box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
 body.ders .ogbar b{font-size:17px;line-height:1.25}
-body.ders #v-masa>header,body.ders #v-masa>footer,body.ders .boardwrap>.opts,body.ders .left>:not(.tools),body.ders .right>div:not(.inst),body.ders #foldScope,body.ders .psu .row,body.ders .psu .badges,body.ders #modeSeg,body.ders #dmmBtns,body.ders:not(.ogdmm) #foldDmm{display:none!important}
+body.ders #v-masa>header,body.ders #v-masa>footer,body.ders .boardwrap>.opts,body.ders .left>:not(.tools),body.ders .right>div:not(.inst),body.ders #foldScope,body.ders .psu .row,body.ders .psu .badges,body.ders #modeSeg,body.ders:not(.ogfuse) #dmmBtns,body.ders #probesOff2,body.ders:not(.ogdmm) #foldDmm{display:none!important}
 body.ders main{display:flex;flex-direction:column;align-items:stretch;max-width:680px;padding-top:6px;padding-bottom:calc(var(--ogh,220px) + 24px)}
 body.ders .boardwrap{width:min(100%,max(340px,64vh));margin:0 auto}
 body.ogdmm .right,body.ogdmm .inst{display:contents}body.ogdmm #foldDmm{order:1}body.ogdmm .left{order:2}body.ogdmm .psu{order:3}
@@ -464,6 +465,8 @@ body.ders #bb{touch-action:manipulation}body.ders .hhit{cursor:default}
 .ogact{display:flex;gap:10px;margin-top:12px}.ogact .btn{color:#123047;border-color:#b9c8d3;background:#f2f6f8}.ogact .btn.pri{flex:1;background:#123047;color:#fff;border-color:#123047}
 .oghl{animation:oghl 1s ease-in-out infinite alternate}@keyframes oghl{from{opacity:.25}to{opacity:1}}
 .ogpul{outline:3px solid #ffd34d;outline-offset:2px;animation:ogpul .9s ease-in-out infinite alternate}@keyframes ogpul{from{outline-color:#ffd34d}to{outline-color:rgba(255,211,77,.25)}}
+#foldDmm .ogpul{animation-name:ogpul2}@keyframes ogpul2{from{outline-color:#d8340f}to{outline-color:rgba(216,52,15,.2)}}
+body.ders .toast{bottom:calc(var(--ogh,220px) + 24px)}
 @media (prefers-reduced-motion:reduce){.oghl,.ogpul,.ogcard.sars{animation:none}}
 .ogl{display:grid;gap:10px}.ogl .hbtn{grid-template-columns:44px 1fr;align-items:center;column-gap:12px}.ogl .hbtn em{grid-row:1/3;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);font-style:normal;font-weight:800;font-size:17px}
 .ogl .hbtn.tam em{background:#1f9d57;color:#fff}.ogl .hbtn.pri em{background:#123047;color:#fff}
@@ -3879,7 +3882,7 @@ document.addEventListener('click',e=>{
   if(t.id==='rpCopy'){copyReport();return}
   if(t.id==='open3d'){t.disabled=true;import('./lib/view3d.js').then(m=>m.open(window.SDM)).catch(()=>toast(tx('3D görünüm bu cihazda açılamadı'))).finally(()=>{t.disabled=false});return}
   if(t.dataset.mm){S.meter.mode=t.dataset.mm;commit();return}
-  if(t.id==='fuse'){S.meter.fuse=true;commit();toast(tx('Sigorta değiştirildi'));return}
+  if(t.id==='fuse'){S.meter.fuse=true;commit();if(!OG.on)toast(tx('Sigorta değiştirildi'));return}
   if(t.id==='del'||t.id==='delSel'){deleteSel();return}
   if(t.id==='clrSel'){setSel([]);render();return}
   if(t.id==='multi'){if(ui.tool!=='select'){ui.tool='select';ui.multi=true;ui.pending=null;ui.strip=null}else ui.multi=!ui.multi;render();return}
@@ -5744,6 +5747,16 @@ const DERS=[
   hazir:[P('wire',[0,2],[2,2],{col:KIRMIZI}),P('res',[3,2],[3,7],{value:330}),P('led',[4,7],[4,11],{color:'red'}),P('wire',[2,11],[1,11],{col:SIYAH})],
   ad2:[oku(nx('Devre hazır. Direncin iki ucu arasındaki gerilimi multimetreyle ölçelim.'),[[2,2,TU],[2,7,MA]]),guc(nx('Önce gücü aç.')),{k:'mod',txt:nx('Multimetreyi V⎓ kademesine al. Bu, pil gibi düz gerilimi ölçer.')},
   tak('red',[6,2],null,nx('Kırmızı uç, direncin + tarafına gelecek.')),tak('black',[6,7],null,nx('Siyah uç, direncin öbür tarafına gelecek.'))]},
+ {id:'akim',ad:nx('Akımı ölç'),alt:nx('Multimetreyi bozmadan'),dmm:1,son:()=>tx`Devreden ${fmtI(Math.abs(ui.res.meter.i||0))} akım geçiyor. Kural: gerilim paralel, akım seri ölçülür. Akım için önce gücü kapat, yolu kes, multimetreyi araya koy. Gerçek multimetrede kırmızı kabloyu mA girişine tak, işin bitince V girişine geri al.`,
+  hazir:[P('wire',[0,1],[2,1],{col:KIRMIZI}),P('res',[3,1],[3,5],{value:330}),P('wire',[4,5],[4,8],{col:'#f2c230'}),P('led',[3,8],[3,12],{color:'red'}),P('wire',[2,12],[1,12],{col:SIYAH})],
+  ad2:[oku(nx('Önce en sık yapılan hatayı burada güvenle görelim. Multimetre akım (mA) kademesinde ve uçları iki raya, yani devreye paralel takılı. Bunu gerçekte yapma!'),[[0,0,KIRMIZI],[1,0,MA]],{once(){S.protect=false;S.meter={mode:'A',red:{r:0,c:7},black:{r:1,c:7},fuse:true}}}),
+  guc(nx('Gücü aç, ne olacağını gör.')),
+  oku(nx('Sigorta attı! Akım ölçen multimetrenin iç direnci neredeyse sıfırdır, düz bir kablo gibidir. İki rayı birleştirince kısa devre oldu. Gerçekte sigorta yanar, sigortasız girişte multimetre bozulabilir.'),null,{dmm:1}),
+  {k:'fuse',txt:nx('Gücü kapattım, uçları çıkardım. Sigortayı değiştir.'),once(){S.supply.on=false;S.meter={mode:'off',red:null,black:null,fuse:false}}},
+  {k:'cikar',col:'#f2c230',txt:nx('Şimdi doğrusu: akım multimetrenin içinden geçmeli. Bunun için yolu bir yerden keseriz. Güç kapalıyken sarı kabloya dokun ve çıkar.')},
+  {k:'mod',mm:'A',txt:nx('Yolda boşluk oluştu, multimetre bu boşluğa girecek. mA⎓ kademesini seç.')},
+  tak('red',[4,5],null,nx('Kırmızı uç, boşluğun direnç tarafına gelecek. Akım buradan girer.')),tak('black',[4,8],null,nx('Siyah uç, boşluğun LED tarafına gelecek. Akım buradan çıkar.')),
+  guc(nx('Multimetre artık yolun bir parçası, buna seri bağlama denir. Gücü aç.'))]},
 ];
 const ARAC={wire:nx('Kablo'),res:nx('Direnç'),led:'LED',btn:nx('Buton'),buz:nx('Buzzer'),mot:nx('Motor'),pot:nx('Potansiyometre'),ldr:nx('Işık sensörü (LDR)'),red:nx('Kırmızı uç'),black:nx('Siyah uç')};
 const yer=(r,c)=>r===0||r===12?tx('+ rayındaki'):r===1||r===13?tx('− rayındaki'):'abcdefghij'[r-2]+(c+1);
@@ -5760,7 +5773,7 @@ const ciz=(r,c,col)=>{const q=serit(r,c),ray=q.w>q.h;return `<rect x="${q.x}" y=
 const netsOf=s=>{if(!s)return [];if(s.nets==='hepsi'){const a=[[0,0,KIRMIZI],[1,0,MA],[12,0,KIRMIZI],[13,0,MA]];for(let c=0;c<COLS;c++)a.push([2,c,c%2?YE:TU],[7,c,c%2?YE:TU]);return a}
   if(s.k==='delik'){const a=[[...s.at,YE]];if(s.n===2)a.push([...s.a,TU]);return a}
   return s.nets||[]};
-const btnPart=()=>S.parts.find(p=>p.type==='btn');
+const btnPart=()=>S.parts.find(p=>p.type==='btn'),hedefP=s=>s.k==='cikar'?S.parts.find(p=>p.type==='wire'&&p.col===s.col):btnPart();
 // takılacak delik doluysa aynı şeritte boş bir delik göster
 const bos=(r,c)=>{if(!occupied(r,c))return [r,c];const n=netOf(r,c);for(let q=0;q<14;q++)for(let k=0;k<COLS;k++)if(netOf(q,k)===n&&!occupied(q,k)&&(q<7)===(r<7))return [q,k];return [r,c]};
 function gir(){
@@ -5797,13 +5810,14 @@ function delik(r,c){
   const n0=S.parts.length,t=bos(R,C);onHole(r,c);
   const oldu=PROBES[s.type]?!!getProbe(s.type):s.uc&&s.n===1?!!ui.pending:S.parts.length>n0;if(!oldu)return;
   iyi=r!==t[0]||c!==t[1]?tx('Bu delik de olur: aynı şeridin üstünde, yani yanan deliğe bağlı.'):'';ileri()}
-const SEC=s=>!s?null:s.k==='arac'?`#tools [data-tool="${s.type}"]`:s.k==='guc'?'#power':s.k==='mod'?'#dmmModes [data-mm="V"]':s.k==='kaydir'?'#potDock':null;
+const SEC=s=>!s?null:s.k==='arac'?`#tools [data-tool="${s.type}"]`:s.k==='guc'?'#power':s.k==='mod'?`#dmmModes [data-mm="${s.mm||'V'}"]`:s.k==='fuse'?'#fuse':s.k==='kaydir'?'#potDock':null;
 const svgR=q=>{const m=$('bb').getScreenCTM();return m?{x:m.e+q.x*m.a,y:m.f+q.y*m.d,w:q.w*m.a,h:q.h*m.d}:null};
 const kutu=e=>{const q=e&&e.getBoundingClientRect();return q&&q.width?{x:q.left,y:q.top,w:q.width,h:q.height}:null};
 const partR=p=>({x:Math.min(hx(p.a.c),hx(p.b.c))-10,y:hy(p.a.r)-20,w:Math.abs(hx(p.a.c)-hx(p.b.c))+20,h:44});
 function hedef(){const s=cur();if(!s)return [];const e=SEC(s);
-  if(e){const a=[kutu(document.querySelector(e))];if(s.k==='guc')a[0]=kutu(document.querySelector('.psu'));if(s.k==='mod')a[0]=kutu($('foldDmm'));if(s.k==='kaydir')a.push(kutu($('boardBox')));return a.filter(Boolean)}
-  if(s.k==='buton')return [svgR(partR(btnPart()))];
+  if(e){const a=[kutu(document.querySelector(e))];if(s.k==='guc')a[0]=kutu(document.querySelector('.psu'));if(s.k==='mod'||s.k==='fuse')a[0]=kutu($('foldDmm'));if(s.k==='kaydir')a.push(kutu($('boardBox')));return a.filter(Boolean)}
+  if(s.dmm)return [kutu($('foldDmm'))];
+  if(s.k==='buton'||s.k==='cikar')return [svgR(partR(hedefP(s)))];
   if(s.k==='delik')return netsOf(s).map(q=>svgR(serit(q[0],q[1]))).filter(Boolean);
   return [kutu($('boardBox'))].filter(Boolean)}
 function golge(){const sh=$('ogSh'),s=cur();sh.toggleAttribute('hidden',!s||!OG.on);if(!s||!OG.on)return;
@@ -5837,10 +5851,10 @@ Object.assign(OG,{
   ust(){const s=cur();if(!s)return '';let g='';const halka=(r,c,col)=>`<circle cx="${hx(c)}" cy="${hy(r)}" r="10" fill="${col}" fill-opacity=".45" stroke="${col}" stroke-width="3.4"/>`;
     if(s.k==='delik'){const [r,c]=bos(...s.at);g+=`<g class="oghl">${halka(r,c,'#ff8a00')}</g>`}
     if(s.k==='sor'&&s.mark)g+=halka(...s.mark,TU);
-    if(s.k==='buton'){const q=partR(btnPart());g+=`<rect class="oghl" x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}" rx="12" fill="none" stroke="#ff8a00" stroke-width="3.4"/>`}
+    if(s.k==='buton'||s.k==='cikar'){const q=partR(hedefP(s));g+=`<rect class="oghl" x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}" rx="12" fill="none" stroke="#ff8a00" stroke-width="3.4"/>`}
     return `<g style="pointer-events:none">${g}</g>`},
   draw(){
-    const s=cur(),c=$('ogCard'),n=D.ad2.length,m=bitti?n:s.m+1;let h=`<div class="ogtop"><span>${bitti?tx('Tamamlandı'):tx`Adım ${m} / ${n}`}</span><i style="--p:${Math.round((bitti?n:m-1)/n*100)}%"></i></div>`;
+    const s=cur(),c=$('ogCard');document.body.classList.toggle('ogfuse',!!s&&s.k==='fuse');const n=D.ad2.length,m=bitti?n:s.m+1;let h=`<div class="ogtop"><span>${bitti?tx('Tamamlandı'):tx`Adım ${m} / ${n}`}</span><i style="--p:${Math.round((bitti?n:m-1)/n*100)}%"></i></div>`;
     if(iyi)h+=`<p class="ogiy">${iyi}</p>`;
     if(bitti){const k=DERS[DERS.indexOf(D)+1];h+=`<h2>${tx('Aferin! Ne öğrendik?')}</h2><p>${typeof D.son==='function'?D.son():tx(D.son)}</p><div class="ogact"><button class="btn" data-back>${tx('Derslere dön')}</button>${k?`<button class="btn pri" data-ogson="${k.id}">${tx`Sıradaki: ${tx(k.ad)}`}</button>`:''}</div>`}
     else{h+=`<p>${metin(s)}</p>`;if(uy)h+=`<p class="oguy">${uy}</p>`;
@@ -5851,8 +5865,10 @@ Object.assign(OG,{
     golge()},
   // hedefi, üstteki başlık ile alttaki kart arasında görünür yere getir
   kay(){requestAnimationFrame(()=>{if(!OG.on)return;const q=hedef();let y0=1e9,y1=-1e9;if(bitti||!q.length){const k=kutu($('boardBox')),m=D.dmm&&kutu($('dmmDisp'));y0=k.y;y1=m?m.y+m.h:k.y+k.h}else q.forEach(a=>{y0=Math.min(y0,a.y);y1=Math.max(y1,a.y+a.h)});
-    const ust=$('ogBar').getBoundingClientRect().bottom+8,alt=$('ogCard').getBoundingClientRect().top-12;
-    let d=0;if(y1>alt)d=y1-alt;if(y0-d<ust&&!(bitti&&D.dmm))d=y0-ust;if(Math.abs(d)>2)window.scrollBy({top:d,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});golge()})},
+    const sv=cur();    const ust=$('ogBar').getBoundingClientRect().bottom+8,alt=$('ogCard').getBoundingClientRect().top-12;
+    // hedef breadboard'daysa ve sığıyorsa breadboard'un tamamı görünsün
+    if(sv&&!SEC(sv)&&!sv.dmm){const k=kutu($('boardBox'));if(k&&k.h<=alt-ust+8){y0=k.y;y1=k.y+k.h}}
+    let d=0;if(y1>alt||bitti&&D.dmm)d=y1-alt;if(y0-d<ust&&!(bitti&&D.dmm))d=y0-ust;if(Math.abs(d)>2)window.scrollBy({top:d,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});golge()})},
 });
 addEventListener('scroll',()=>{if(OG.on)golge()},{passive:true});addEventListener('resize',()=>{if(OG.on){OG.draw();OG.kay()}});
 if(window.ResizeObserver)new ResizeObserver(()=>{if(OG.on)golge()}).observe($('boardBox'));
@@ -5865,13 +5881,14 @@ addEventListener('click',e=>{
   if(t.closest('#bb')){e.stopImmediatePropagation();const q=svgPt(e),p=btnPart(),k=p&&partR(p);
     if((bitti||s.k==='buton')&&p){if(q.x>k.x&&q.x<k.x+k.w&&q.y>k.y&&q.y<k.y+k.h){SDM.toggle(p.id);if(!bitti&&p.on)setTimeout(()=>{if(OG.on&&cur()===s)ileri()},900)}else if(!bitti)yanlis(tx('Turuncu çerçevenin içindeki butona dokun.'));return}
     if(bitti)return;
+    if(s.k==='cikar'){const w=hedefP(s),k=partR(w);if(q.x>k.x&&q.x<k.x+k.w&&q.y>k.y&&q.y<k.y+k.h){S.parts=S.parts.filter(p=>p!==w);sfx('undo');ileri()}else yanlis(tx('Turuncu çerçevenin içindeki sarı kabloya dokun.'));return}
     if(s.k==='oku'){yanlis(tx('Okuduktan sonra “Devam” düğmesine dokun.'));return}
     const h=nearestHole(q);delik(h.r,h.c);return}
   const izin=bitti?'#power':SEC(s)||'#yok';
   if(!t.closest(izin)){if(t.closest('button,summary,input,select')){e.stopImmediatePropagation();e.preventDefault();if(!bitti)yanlis(s.k==='oku'?tx('Okuduktan sonra “Devam” düğmesine dokun.'):tx('Önce parlayan yere dokun.'))}return}
   if(bitti||s.k==='kaydir')return;
   setTimeout(()=>{if(!OG.on||cur()!==s)return;iyi='';
-    if(s.k==='arac'&&ui.tool===s.type||s.k==='mod'&&S.meter.mode==='V')ileri();
+    if(s.k==='arac'&&ui.tool===s.type||s.k==='mod'&&S.meter.mode===(s.mm||'V')||s.k==='fuse'&&S.meter.fuse)ileri();
     else if(s.k==='guc'&&S.supply.on){if(i===L.length-1)setTimeout(()=>{if(OG.on&&cur()===s)ileri()},500);else ileri()}},0);
 },true);
 document.addEventListener('change',e=>{const s=OG.on&&cur();if(!s||s.k!=='kaydir'||e.target.id!=='potpos')return;
