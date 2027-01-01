@@ -2133,7 +2133,7 @@ function schLabel(p,nm){
   return [n,''];
 }
 function schSvg(body,x0,y0,x1,y1){const P=24,W=Math.ceil(x1-x0+2*P),H=Math.ceil(y1-y0+2*P);
-  return {w:W,h:H,svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0-P} ${y0-P} ${W} ${H}" width="${W}" height="${H}" font-family="${SCH.font}"><rect x="${x0-P}" y="${y0-P}" width="${W}" height="${H}" fill="#fff"/>${body}</svg>`}}
+  return {w:W,h:H,svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0-P} ${y0-P} ${W} ${H}" width="${W}" height="${H}" direction="ltr" font-family="${SCH.font}"><rect x="${x0-P}" y="${y0-P}" width="${W}" height="${H}" fill="#fff"/>${body}</svg>`}}
 
 // ---- föy düzeninde şema ----
 // Devreyi ders kitabındaki gibi çizer: kaynak solda dik, + hattı üstte, toprak hattı altta.
@@ -3218,8 +3218,8 @@ const PRESETS2=[
     Object.assign(SW(11,3,false),{label:'A'}),Object.assign(SW(11,4,false),{label:'B'}),Object.assign(SW(11,7,false),{label:'C'}),
     P('wire',[8,3],[8,12],{col:'#1f6fd1'}),P('wire',[9,4],[9,13],{col:'#7a43c8'}),P('wire',[10,7],[10,16],{col:'#f0a400'}),
     P('wire',[8,5],[8,6],{col:'#1d9a5b'}),P('wire',[9,5],[9,15],{col:'#1d9a5b'}),P('wire',[8,14],[8,21],{col:'#e0452b'}),P('wire',[9,17],[9,22],{col:'#e0452b'}),
-    P('res',[10,8],[10,10],{value:1000}),P('led',[8,10],[8,11],{color:'red',label:'TOPLAM'}),P('wire',[11,11],[13,11],{col:'#2b2b2b'}),
-    P('res',[8,23],[8,28],{value:1000}),P('led',[9,28],[9,29],{color:'yellow',label:'ELDE'}),P('wire',[11,29],[13,29],{col:'#2b2b2b'})]})]
+    P('res',[10,8],[10,10],{value:1000}),P('led',[8,10],[8,11],{color:'red',label:tx('TOPLAM')}),P('wire',[11,11],[13,11],{col:'#2b2b2b'}),
+    P('res',[8,23],[8,28],{value:1000}),P('led',[9,28],[9,29],{color:'yellow',label:tx('ELDE')}),P('wire',[11,29],[13,29],{col:'#2b2b2b'})]})]
 ];
 PRESETS2.push(...DENEYLER);
 {const d4=PRESETS2.splice(4,1)[0];PRESETS2.splice(4+DENEY2.length+DENEY3.length,0,d4)}
@@ -3707,7 +3707,7 @@ function cleanShared(o){
   const COLS2=o.cols===60?60:30,int=(v,lo,hi)=>Number.isInteger(v)&&v>=lo&&v<=hi;
   const hole=q=>q&&typeof q==='object'&&int(q.r,0,13)&&int(q.c,0,COLS2-1)?{r:q.r,c:q.c}:null;
   const num=(v,lo,hi)=>typeof v==='number'&&isFinite(v)&&v>=lo&&v<=hi?v:null;
-  const lab=v=>typeof v==='string'?v.replace(/[^0-9A-Za-zÇĞİÖŞÜçğıöşü ′'+\-_.]/g,'').slice(0,12):undefined;
+  const lab=v=>typeof v==='string'?v.replace(/[^\p{L}\p{M}\p{N} ′'+\-_.]/gu,'').slice(0,12):undefined;
   const TYPES=['wire','res','led','diode','pot','bjt','cap','ind','vdc','sig','ic','seg','sw','btn'];
   const parts=[];let id=1;
   for(const p of Array.isArray(o.parts)?o.parts.slice(0,400):[]){
