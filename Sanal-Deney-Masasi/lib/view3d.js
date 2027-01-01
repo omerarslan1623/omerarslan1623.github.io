@@ -20,7 +20,7 @@ function init(B) {
   const PR = Math.min(window.devicePixelRatio || 1, 2); // tam çözünürlük; zorlanan telefonda hareket sırasında düşebilir (pace)
   renderer.setPixelRatio(PR);
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false; // gölge sadece bir şey yer değiştirince yeniden hesaplanır (shade)
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
@@ -211,9 +211,20 @@ function init(B) {
     const T = center();
     sun.position.set(T.x - W * 0.35, 900, T.z + 650);
     sun.target.position.copy(T);
-    const sc = sun.shadow.camera;
-    const ext = Math.max(W, H) * 0.75 + 520;
-    sc.left = -ext; sc.right = ext; sc.top = ext; sc.bottom = -ext; sc.near = 10; sc.far = 3600;
+    fitSun();
+  }
+  // Gölge haritası yalnızca masadaki eşyaların bulunduğu alanı kaplar: aynı harita küçük alana yayılınca gölge kenarları
+  // kare kare görünmez. Kutu ışığın bakış yönünde ölçülür, böylece bir gölge ile onu düşüren nesne hep birlikte içeride kalır.
+  function fitSun() {
+    const b = layout().box, sc = sun.shadow.camera, M = new THREE.Matrix4(), q = new THREE.Vector3(), pad = 40;
+    M.lookAt(sun.position, sun.target.position, new THREE.Vector3(0, 1, 0)).setPosition(sun.position).invert();
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    const add = (v) => { q.copy(v).applyMatrix4(M); x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y); };
+    for (const h of [MY, 90]) {
+      for (const u of [b.u0, b.u1]) for (const v of [b.v0, b.v1]) add(L(u, v, h));
+      for (const x of [0, B.BW()]) for (const z of [0, 348]) add(new THREE.Vector3(x, h, z));
+    }
+    sc.left = x0 - pad; sc.right = x1 + pad; sc.bottom = y0 - pad; sc.top = y1 + pad; sc.near = 10; sc.far = 3600;
     sc.updateProjectionMatrix();
   }
   const center = () => new THREE.Vector3(B.BW() / 2, 0, 174);
@@ -702,7 +713,7 @@ function init(B) {
   scene.add(trayG);
   st.tiles = {}; st.trayKey = '';
   function buildTrays() {
-    shade('trays');
+    shade('trays'); fitSun();
     trayG.traverse((o) => { if (o.geometry) o.geometry.dispose(); });
     trayG.clear(); st.tiles = {};
     const Lo = layout(), ry = ROTY(), { TW, TH } = tsz(), ks = TW / 80;
@@ -1372,7 +1383,7 @@ function init(B) {
   // Masada gölge düşebilecek kareler: gölge yapan her nesnenin kutusu güneş yönünde masaya izdüşürülür.
   const CELL = 40, FB = new THREE.Box3();
   function floorShadow() {
-    const d = sun.target.position.clone().sub(sun.position), Y = table.position.y, E = Math.ceil(sun.shadow.camera.right * 1.6 / CELL), T = center();
+    const d = sun.target.position.clone().sub(sun.position), Y = table.position.y, E = Math.ceil((B.BW() * 0.75 + 900) / CELL), T = center();
     const on = new Uint8Array(4 * E * E), ci = (x, t) => THREE.MathUtils.clamp(Math.floor((x - t) / CELL) + E, 0, 2 * E - 1);
     scene.updateMatrixWorld();
     [boardG, partsG, trayG].forEach((G) => G.traverse((o) => {
