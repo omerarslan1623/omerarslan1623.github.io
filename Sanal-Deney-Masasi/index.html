@@ -13,8 +13,8 @@
 <meta name="apple-mobile-web-app-title" content="Deney Masası">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>Sanal Deney Masası</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="preload" href="lib/font/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link href="lib/font/font.css" rel="stylesheet">
 <style>
 /* VOICE: sakin, öğretici bir laboratuvar masası; hata yapınca azarlamaz, nedenini söyler
    IDEA: antistatik mavi masa örtüsü üstünde breadboard, güç kaynağı ve sarı multimetre
@@ -35,6 +35,40 @@ header{padding:20px max(4vw,14px) 6px;max-width:1240px;margin:0 auto;display:fle
 .hdbtns svg{width:18px;height:18px;flex:none}
 .sh{display:none}
 @media(max-width:620px){header{flex-wrap:nowrap}.hdtext{flex:1 1 auto}.hdbtns{flex-direction:column;flex:none}.hdbtns .btn{padding:0 12px;min-height:42px}.lg{display:none}.sh{display:inline}}
+/* açılış animasyonu (yaklaşık 2,5 sn): akım bakır yoldan LED'e gelir, LED yanınca ışığı breadboard deliklerini ve uygulamanın
+   adını ortaya çıkarır, sonra ad ana menüdeki başlığın yerine oturur. Işık ve delikler ayrı katman: telefonda akıcı kalsın */
+#intro{position:fixed;inset:0;z-index:200;display:grid;place-content:center;justify-items:center;gap:4px;padding:24px;overflow:hidden;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+#intro .bg{position:absolute;inset:0;background:linear-gradient(180deg,var(--bg),var(--bg2))}
+#intro .art{position:relative;width:min(84vw,430px,72vh)}
+#intro svg{display:block;position:relative;width:100%;height:auto;overflow:visible}
+#intro .holes,#intro .glow{position:absolute;left:50%;top:35%;border-radius:50%;opacity:0;pointer-events:none}
+#intro .holes{width:300%;aspect-ratio:1;margin:-150% 0 0 -150%;background:radial-gradient(circle,rgba(255,190,170,.6) 0 2.2px,transparent 2.9px) 50% 50%/24px 24px;-webkit-mask-image:radial-gradient(circle,#000 6%,rgba(0,0,0,.45) 24%,transparent 56%);mask-image:radial-gradient(circle,#000 6%,rgba(0,0,0,.45) 24%,transparent 56%)}
+#intro .glow{width:150%;aspect-ratio:1;margin:-75% 0 0 -75%;background:radial-gradient(circle,rgba(255,112,92,.78) 0,rgba(255,62,48,.3) 20%,rgba(255,59,48,.09) 42%,rgba(255,59,48,0) 68%)}
+#intro b{position:relative;font-size:clamp(27px,7.8vw,44px);line-height:1.15;font-weight:800;text-align:center;max-width:14em;padding:32px;margin:-26px -32px -32px;text-shadow:0 0 22px rgba(255,96,78,.6);opacity:0;--m:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent) 50% 50%/200% 100% no-repeat;-webkit-mask:var(--m);mask:var(--m)}
+#intro .ln{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:6}
+#intro .dim{stroke:#e39a5b;opacity:.16}
+#intro .cu{stroke:#e39a5b;stroke-dasharray:1 1.2;stroke-dashoffset:1.02}
+#intro .sp{stroke:#fff1d8;stroke-width:6.5;stroke-dasharray:.07 2;stroke-dashoffset:.09;filter:drop-shadow(0 0 5px #ffc27a)}
+#intro .lon,#intro .pad2{opacity:0}
+#intro .scene{opacity:0}
+#intro.go .scene{animation:inOn .22s forwards}
+#intro.go .c1{animation:inDraw .72s .12s cubic-bezier(.5,.05,.55,.95) forwards}
+#intro.go .s1{animation:inSpark .72s .12s cubic-bezier(.5,.05,.55,.95) forwards}
+#intro.go .c2{animation:inDraw .5s .86s cubic-bezier(.3,.3,.4,1) forwards}
+#intro.go .s2{animation:inSpark .5s .86s cubic-bezier(.3,.3,.4,1) forwards}
+#intro.go .pad2{animation:inOn .14s 1.13s forwards}
+#intro.go .lon{animation:inLed .36s .82s forwards}
+#intro.go .glow{animation:inGlow .6s .84s cubic-bezier(.15,.85,.3,1) forwards,inBreath 1.1s 1.44s ease-in-out infinite alternate}
+#intro.go .holes{animation:inOn .7s .88s ease-out forwards}
+#intro.go b{animation:inName .62s 1s cubic-bezier(.2,.75,.25,1) forwards}
+#intro.out{opacity:0;transition:opacity .24s ease-out}
+@keyframes inDraw{to{stroke-dashoffset:0}}
+@keyframes inSpark{to{stroke-dashoffset:-1.02}}
+@keyframes inOn{to{opacity:1}}
+@keyframes inLed{0%{opacity:0}25%{opacity:1}42%{opacity:.72}62%,100%{opacity:1}}
+@keyframes inGlow{0%{opacity:0;transform:scale(.25)}14%{opacity:.9;transform:scale(.8)}24%{opacity:.6;transform:scale(.86)}50%{opacity:1;transform:scale(1.12)}100%{opacity:.92;transform:scale(1)}}
+@keyframes inBreath{from{transform:scale(1);opacity:.92}to{transform:scale(1.07);opacity:1}}
+@keyframes inName{0%{opacity:0;color:#ff9c8c;-webkit-mask-size:10% 100%;mask-size:10% 100%;transform:translateY(-8px)}35%{opacity:1}100%{opacity:1;color:#fff;-webkit-mask-size:200% 100%;mask-size:200% 100%;transform:none}}
 .modal{position:fixed;inset:0;z-index:55;background:rgba(5,15,24,.66);display:grid;place-items:center;padding:calc(16px + var(--sat)) calc(16px + var(--sar)) calc(16px + var(--sab)) calc(16px + var(--sal))}
 .modal[hidden]{display:none}
 .mbox{width:min(100%,440px);max-height:min(86vh,640px);display:flex;flex-direction:column;gap:12px;background:#163a55;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
@@ -286,6 +320,7 @@ h3{font-size:15px;margin:0 0 8px;color:var(--mute);font-weight:600}
 .v3d-top,.v3d-bar{position:absolute;left:0;right:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:max(12px,var(--sat)) calc(16px + var(--sar)) 12px calc(16px + var(--sal));pointer-events:none}
 .v3d-top{top:0;justify-content:space-between;background:linear-gradient(180deg,rgba(13,36,54,.9),rgba(13,36,54,0))}
 .v3d-top b{font-size:18px}
+.v3d-fps{position:absolute;left:50%;bottom:calc(84px + var(--sab));transform:translateX(-50%);padding:4px 10px;border-radius:8px;background:rgba(0,0,0,.6);color:#9fe0b5;font:600 14px 'Share Tech Mono',monospace;pointer-events:none;white-space:nowrap}
 .v3d-bar{bottom:0;padding:12px calc(16px + var(--sar)) max(14px,var(--sab)) calc(16px + var(--sal));background:linear-gradient(0deg,rgba(13,36,54,.92),rgba(13,36,54,0))}
 .v3d-top>*,.v3d-bar>*{pointer-events:auto}
 .v3d-bar{flex-wrap:nowrap;overflow-x:auto;pointer-events:auto;scrollbar-width:none}
@@ -427,6 +462,48 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px) 30px;color:var(--m
 </style>
 </head>
 <body>
+<script>
+// Açılış animasyonu. Sadece uygulama sıfırdan açılırken ve ana menüde çıkar; paylaşılan bağlantıda, sayfa yenilenince
+// ya da telefonda animasyonlar kapalıysa çıkmaz. Dokununca geçilir. Animasyon, uygulama hazır olunca başlar
+// (INTRO.go, sayfanın sonunda) ki açılıştaki hesaplar sırasında takılmasın. Uygulama bir hatayla dursa bile 4 sn sonra kalkar.
+window.INTRO=(()=>{
+  const no={go(){},end(){}};let seen=false;
+  try{seen=!!sessionStorage.getItem('sanal-deney-intro');sessionStorage.setItem('sanal-deney-intro','1')}catch(e){}
+  const q=location.search+location.hash;
+  if(seen||/[?&#][dl]=/.test(q)||!/^#?(menu)?$/.test(location.hash)||matchMedia('(prefers-reduced-motion:reduce)').matches)return no;
+  const el=document.createElement('div');el.id='intro';el.setAttribute('aria-hidden','true');el.setAttribute('data-noi18n','');
+  const yol='M30 150H92L122 120H148V92',don='M172 92V120H198L228 150H290',ln=(c,d)=>`<path class="ln ${c}" pathLength="1" d="${d}"/>`;
+  el.innerHTML=`<div class="bg"></div><div class="art"><div class="holes"></div><div class="glow"></div><svg viewBox="0 0 320 176" class="scene"><defs>
+<linearGradient id="inL" x1="0" x2="1"><stop offset="0" stop-color="#ff7a68"/><stop offset=".45" stop-color="#ff4133"/><stop offset="1" stop-color="#d92a20"/></linearGradient>
+<linearGradient id="inD" x1="0" x2="1"><stop offset="0" stop-color="#8a3a3b"/><stop offset=".5" stop-color="#6c292b"/><stop offset="1" stop-color="#4f1d20"/></linearGradient>
+<radialGradient id="inC"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffe3da"/><stop offset="1" stop-color="#ff8f7f" stop-opacity="0"/></radialGradient></defs>
+<path d="M148 98V80M172 98V80" stroke="#b9bec4" stroke-width="4" stroke-linecap="round"/>
+${ln('dim',yol)}${ln('dim',don)}${ln('cu c1',yol)}${ln('cu c2',don)}${ln('sp s1',yol)}${ln('sp s2',don)}
+<g fill="#10293c" stroke="#e39a5b" stroke-width="5"><circle cx="30" cy="150" r="9"/><circle cx="290" cy="150" r="9" stroke="#45443f"/><circle class="pad2" cx="290" cy="150" r="9"/></g>
+<path d="M136 76V54a24 24 0 0 1 48 0V76z" fill="url(#inD)"/><rect x="131" y="73" width="58" height="9" rx="3" fill="#5d2326"/>
+<g class="lon"><path d="M136 76V54a24 24 0 0 1 48 0V76z" fill="url(#inL)"/><rect x="131" y="73" width="58" height="9" rx="3" fill="#e0352a"/><ellipse cx="160" cy="58" rx="20" ry="22" fill="url(#inC)"/></g>
+<path d="M145 51a15 15 0 0 1 9-11" stroke="#fff" stroke-width="3.5" fill="none" opacity=".65" stroke-linecap="round"/></svg></div><b></b>`;
+  el.querySelector('b').textContent=window.tx?tx('Sanal Deney Masası'):'Sanal Deney Masası';
+  document.body.appendChild(el);
+  let done=false,t=setTimeout(()=>end(),4000);
+  function end(){if(done)return;done=true;clearTimeout(t);removeEventListener('keydown',end,true);el.classList.add('out');setTimeout(()=>el.remove(),280)}
+  // doğal bitiş: LED söner gibi çekilir, ad ana menüdeki başlığın üstüne oturur, zemin arkasından açılır
+  function fly(){
+    const b=el.querySelector('b'),h=document.querySelector('#v-menu h1'),R=h&&h.getBoundingClientRect();
+    if(done||!R||!R.width||!b.animate)return end();
+    done=true;clearTimeout(t);removeEventListener('keydown',end,true);el.style.pointerEvents='none';
+    h.style.opacity=0; // iki başlık üst üste görünmesin; introdaki yerine oturunca asıl başlık açılır
+    const B=b.getBoundingClientRect(),k=parseFloat(getComputedStyle(h).fontSize)/parseFloat(getComputedStyle(b).fontSize);
+    const o={duration:400,fill:'forwards',easing:'cubic-bezier(.5,0,.15,1)'};
+    b.animate([{transform:'none',textShadow:'0 0 22px rgba(255,96,78,.6)'},{transform:`translate(${R.left+R.width/2-B.left-B.width/2}px,${R.top+R.height/2-B.top-B.height/2}px) scale(${k})`,textShadow:'0 0 22px rgba(255,96,78,0)'}],o);
+    el.querySelector('.art').animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-14px) scale(.94)',offset:.3},{opacity:0,transform:'translateY(-14px) scale(.94)'}],o);
+    el.querySelector('.bg').animate([{opacity:1},{opacity:1,offset:.58},{opacity:0}],{...o,easing:'linear'});
+    setTimeout(()=>{h.style.opacity='';el.remove()},410);
+  }
+  el.addEventListener('pointerdown',end);addEventListener('keydown',end,true);
+  return {end,go(){if(done)return;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(done)return;el.classList.add('go');clearTimeout(t);t=setTimeout(fly,2100)}))}};
+})();
+</script>
 <section class="view home" id="v-menu" hidden>
   <button class="btn fbtop" id="fbHome" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Geri bildirim</button>
   <div class="homein">
@@ -3828,7 +3905,7 @@ const APP_PKG='tr.sanaldeneymasasi.uygulama';
 // Uygulamanın içinde: kamerayla okutulan bağlantı (https://…/Sanal-Deney-Masasi/?d=… ya da sanaldeney://ac?d=…) uygulamayı açar.
 // Uygulama kapalıyken açıldıysa bağlantı getLaunchUrl ile, açıkken appUrlOpen olayıyla gelir.
 {const AP=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;
-  if(AP){const seen=new Set(),go=u=>{if(!u||seen.has(u)||!/[?&#][dl]=/.test(u))return;seen.add(u);location.hash='masa';setTimeout(()=>openCode(u),300)};
+  if(AP){const seen=new Set(),go=u=>{if(!u||seen.has(u)||!/[?&#][dl]=/.test(u))return;seen.add(u);INTRO.end();location.hash='masa';setTimeout(()=>openCode(u),300)};
     try{AP.addListener('appUrlOpen',e=>go(e&&e.url))}catch(e){}
     try{AP.getLaunchUrl().then(r=>go(r&&r.url)).catch(()=>{})}catch(e){}}}
 // bağlantıyla açıldıysa (…?d=KOD) devreyi masaya kur
@@ -5325,6 +5402,7 @@ DIODES,BJTS,get S(){return S},get ui(){return ui},get flow(){return !!SET.flow},
 const restored=S.parts.length>0;
 commit();
 route();
+INTRO.go();
 ['pagehide','freeze'].forEach(ev=>addEventListener(ev,save));
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save()});
 if(restored&&!window.SDM_SHARED)setTimeout(()=>toast(tx('Son devren geri yüklendi, deney masasında seni bekliyor')),400);
@@ -5332,7 +5410,9 @@ if(restored&&!window.SDM_SHARED)setTimeout(()=>toast(tx('Son devren geri yüklen
 </script>
 <script>
 // Web sürümünde (iPhone, tarayıcı) çevrimdışı çalışmayı aç. Android uygulamasının içinde gerek yok.
-if('serviceWorker' in navigator&&!window.Capacitor&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+if('serviceWorker' in navigator&&!window.Capacitor&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{
+  // seçili dilin dosyası da telefona kaydedilsin (ilk ziyarette dosyalar kayıt başlamadan inmiş olur)
+  if(I18N.lang!=='tr')setTimeout(()=>fetch('lib/lang/'+I18N.lang+'.js').catch(()=>{}),1500)}).catch(()=>{})})}
 </script>
 </body>
 </html>

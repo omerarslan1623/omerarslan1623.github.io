@@ -1,7 +1,7 @@
 // Sanal Deney Masası: çevrimdışı çalışma
 // Uygulamanın dosyaları ilk açılışta telefona kaydedilir, sonra internet olmadan da açılır.
 // Her açılışta önce kayıtlı sürüm gösterilir, arka planda yenisi indirilir; güncelleme bir sonraki açılışta görünür.
-const CACHE = 'sdm-6e1fdf3b';
+const CACHE = 'sdm-20270101';
 const FILES = [
   './',
   './index.html',
@@ -10,6 +10,12 @@ const FILES = [
   './icon-192.png',
   './icon-512.png',
   './icon-maskable-512.png',
+  './lib/i18n.js',
+  './lib/lang/en.js',
+  './lib/font/font.css',
+  './lib/font/archivo-latin.woff2',
+  './lib/font/archivo-latin-ext.woff2',
+  './lib/font/share-tech-mono-latin.woff2',
   './lib/view3d.js',
   './lib/wirephys.js',
   './lib/qrcode.js',
@@ -19,7 +25,7 @@ const FILES = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -34,7 +40,7 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  // Google yazı tipleri: internet varsa kullanılır, yoksa sistem yazı tipine düşer
+  // başka adreslerden gelen dosyalar: kayıtlısı varsa o, yoksa internetten
   if (url.origin !== self.location.origin) {
     e.respondWith(
       caches.open(CACHE).then((c) =>

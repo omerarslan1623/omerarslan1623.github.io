@@ -17,9 +17,11 @@ function init(B) {
   const host = document.getElementById('v3d');
   const cv = host.querySelector('canvas');
   const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const PR = Math.min(window.devicePixelRatio || 1, 2); // tam çözünürlük; zorlanan telefonda hareket sırasında düşebilir (pace)
+  renderer.setPixelRatio(PR);
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.shadowMap.autoUpdate = false; // gölge sadece bir şey yer değiştirince yeniden hesaplanır (shade)
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
@@ -46,18 +48,30 @@ function init(B) {
   // masa örtüsü
   const table = new THREE.Mesh(
     new THREE.PlaneGeometry(9000, 9000),
-    new THREE.MeshStandardMaterial({ color: '#1a4562', roughness: 0.95 })
+    new THREE.MeshStandardMaterial({ color: '#1a4562', roughness: 0.95, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 })
   );
   table.rotation.x = -Math.PI / 2;
   table.position.y = -16;
-  table.receiveShadow = true;
-  scene.add(table);
+  // Gölge hesabı pahalı ve ekranın çoğu boş masa: örtü gölgesiz çizilir, gölge düşen yerlere aynı renkte gölgeli
+  // parçalar (floorSh, bkz. floorShadow) konur. Çizim sırası: önce parçalar, sonra tahta, en son masa;
+  // böylece üstü kapalı yerler boşuna boyanmaz.
+  table.renderOrder = 3;
+  const floorSh = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({ color: '#1a4562', roughness: 0.95 }));
+  floorSh.receiveShadow = true; floorSh.renderOrder = 2; floorSh.frustumCulled = false;
+  scene.add(table, floorSh);
 
   const boardG = new THREE.Group();
   const partsG = new THREE.Group();
   scene.add(boardG, partsG);
 
-  const st = { cols: -1, sig: '', dirty: true, last: 0, open: false, raf: 0, smoke: [], danger: [], tween: null, wires: [], obs: [], wireKey: '', wirePts: null };
+  const st = { cols: -1, sig: '', dirty: true, last: 0, open: false, raf: 0, smoke: [], danger: [], tween: null, wires: [], obs: [], wireKey: '', wirePts: null, frames: 0, hot: new Set(), floor: true };
+  // Sahne sadece görüntü değişebilecekken çizilir: durağan masada telefon ısınmasın, pil gitmesin.
+  // need(n): en az n kare daha çiz. shade(): gölgeyi de yenile (bir nesne eklendi, kalktı ya da yer değiştirdi).
+  // Sürekli hareketler (akış, duman, uyarı halkası, kamera, osiloskop) loop içinde ayrıca yakalanır.
+  const need = (n = 2) => { st.frames = Math.max(st.frames, n); };
+  // g: hangi grup değişti ('parts' ya da 'trays'); o grubun birleştirilmiş çizimi bozulur, ortalık durulunca yeniden birleştirilir
+  const shade = (g) => { renderer.shadowMap.needsUpdate = true; st.floor = true; if (g) loose(g); need(); };
+  ctl.addEventListener('change', () => need());
 
   // ---------- yardımcılar ----------
   const mats = new Map();
@@ -152,10 +166,14 @@ function init(B) {
 
   // ---------- breadboard ----------
   function buildBoard() {
+    shade('board');
     boardG.clear();
     const W = B.BW(), H = 348;
     const side = mat('#dcd7c8', { roughness: 0.8 });
-    const body = mesh(new THREE.BoxGeometry(W, 14, H), side);
+    // gövdenin üst yüzü çizilmez: delikli yüzeyin hemen altında kaldığı için uzaktan bakınca onun önüne geçebiliyordu
+    const bodyGeo = new THREE.BoxGeometry(W, 14, H);
+    bodyGeo.setIndex([...bodyGeo.index.array].filter((_, i) => i < 12 || i > 17)); bodyGeo.clearGroups();
+    const body = mesh(bodyGeo, side);
     body.position.set(W / 2, -7.05, H / 2);
     boardG.add(body);
     const k = 3;
@@ -180,7 +198,7 @@ function init(B) {
         g.fillStyle = '#2c2c2c'; g.fillRect(B.hx(c) - 3.5, B.hy(r) - 3.5, 7, 7);
       }
     }, 'board' + W);
-    const top = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.75 }));
+    const top = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.75, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 }));
     top.rotation.x = -Math.PI / 2;
     top.position.set(W / 2, 0.02, H / 2);
     top.receiveShadow = true;
@@ -684,6 +702,7 @@ function init(B) {
   scene.add(trayG);
   st.tiles = {}; st.trayKey = '';
   function buildTrays() {
+    shade('trays');
     trayG.traverse((o) => { if (o.geometry) o.geometry.dispose(); });
     trayG.clear(); st.tiles = {};
     const Lo = layout(), ry = ROTY(), { TW, TH } = tsz(), ks = TW / 80;
@@ -739,17 +758,17 @@ function init(B) {
       const t = st.tiles[k], sel = tool === k;
       // kamera modunda tuşlar soluk ve çalışmaz; seçileni kaldır sadece bir şey seçiliyken parlak
       const on = st.mode === 'move' && (k !== 'delsel' || (B.ui.ss && B.ui.ss.size > 0));
-      if (on !== t.on) { t.on = on; t.topM.color.set(on ? '#ffffff' : '#7f8c96'); }
+      if (on !== t.on) { t.on = on; t.topM.color.set(on ? '#ffffff' : '#7f8c96'); need(); }
       const tgt = t.down || now < t.until ? 1 : sel ? 0.45 : 0;
-      if (Math.abs(tgt - t.cur) > 0.002) { t.cur += (tgt - t.cur) * 0.35; pressTile(t, t.cur); }
-      t.hi.visible = sel;
+      if (Math.abs(tgt - t.cur) > 0.002) { t.cur += (tgt - t.cur) * 0.35; pressTile(t, t.cur); shade('trays'); }
+      if (t.hi.visible !== sel) { t.hi.visible = sel; need(); }
     }
   }
 
   // ---------- osiloskop ----------
   function scopeLocal(x, y, z) { const Lo = layout(); return instAt(Lo.su, Lo.v0 + SL / 2)(x, y, z); }
   const SCR_W = 400, SCR_H = 304;
-  const scr = { cv: document.createElement('canvas'), off: document.createElement('canvas'), tex: null, t: 0 };
+  const scr = { cv: document.createElement('canvas'), off: document.createElement('canvas'), tex: null, t: 0, dirty: true };
   scr.cv.width = SCR_W; scr.cv.height = SCR_H;
   scr.tex = new THREE.CanvasTexture(scr.cv); scr.tex.colorSpace = THREE.SRGBColorSpace; scr.tex.anisotropy = 4;
   function drawScr() {
@@ -1130,6 +1149,8 @@ function init(B) {
   }
   const Z = new THREE.Vector3(0, 0, 1), TQ = new THREE.Quaternion(), TS = new THREE.Vector3(), TD = new THREE.Vector3();
   function animateFlow(t) {
+    if (!st.flow.length && !flowOk.count && !flowBad.count && !flowTiny.count) return;
+    need(); // akış kapanınca da son bir kare: halkalar silinsin
     let a = 0, b = 0, c = 0;
     const M = new THREE.Matrix4(), P = new THREE.Vector3();
     for (const f of st.flow) {
@@ -1167,6 +1188,7 @@ function init(B) {
   }
 
   function rebuild() {
+    shade('parts'); st.hot.clear();
     partsG.traverse((o) => {
       if (o.geometry) o.geometry.dispose();
       if (o.userData.tex) o.userData.tex.dispose();
@@ -1228,6 +1250,7 @@ function init(B) {
 
   // Multimetrede sadece okunan değer değiştiyse yalnız aletin kendisini yenile.
   function refreshMeter() {
+    need();
     for (const o of partsG.children.filter((x) => x.userData.meter)) {
       o.geometry.dispose(); o.userData.tex.dispose();
       partsG.remove(o);
@@ -1238,8 +1261,11 @@ function init(B) {
 
   // Canlı durumu değişen parçaları yerinde yeniden çiz (kablolar akımla değişmez; akış halkaları buildFlow'da).
   function refreshParts(list) {
+    need(); // parçaların biçimi ve yeri aynı, gölge değişmez
     const ids = new Set(list.filter((p) => p.type !== 'wire').map((p) => p.id));
     if (ids.size) {
+      // kendi kendine değişen parçalar birleştirilmiş çizimin dışında kalır, yoksa her değişimde yeniden birleştirmek gerekir
+      if ([...ids].some((id) => !st.hot.has(id))) { ids.forEach((id) => st.hot.add(id)); loose('parts'); }
       const old = partsG.children.filter((o) => ids.has(o.userData.pid));
       for (const o of old) {
         o.traverse((c) => {
@@ -1267,6 +1293,156 @@ function init(B) {
       st.danger = st.danger.filter((o) => o.parent);
     }
     if (B.flow) buildFlow();
+  }
+
+  // ---------- hız ----------
+  // Birleştirme: aynı malzemeyi kullanan, kıpırdamayan parçalar tek seferde çizilir (yüzlerce çizim yerine birkaç on).
+  // Asıl nesneler sahnede kalır (dokunma ve taşıma onlarla çalışır), sadece 1. katmana alınıp çizimden çıkarılır.
+  const BAKE = { board: { src: boardG }, parts: { src: partsG }, trays: { src: trayG } };
+  for (const k in BAKE) { const b = BAKE[k]; b.out = new THREE.Group(); b.hid = []; b.at = 0; b.ok = false; scene.add(b.out); }
+  function loose(k) {
+    const b = BAKE[k];
+    b.at = performance.now() + 220;
+    if (!b.ok) return;
+    b.ok = false;
+    b.out.children.forEach((o) => o.geometry.dispose());
+    b.out.clear();
+    b.hid.forEach((o) => { o.layers.set(0); o.matrixAutoUpdate = true; }); b.hid = [];
+  }
+  function bake(now) {
+    if (st.drag) return;
+    for (const k in BAKE) {
+      const b = BAKE[k];
+      if (!b.ok && now > b.at) { b.ok = true; merge(b, k); need(1); return; } // karede en çok bir grup
+    }
+  }
+  function merge(b, k) {
+    const sets = new Map();
+    b.src.updateMatrixWorld(true);
+    b.src.traverse((o) => {
+      if (!o.isMesh || !o.visible || o.userData.meter || st.hot.has(o.userData.pid)) return;
+      const ms = Array.isArray(o.material) ? o.material : [o.material], g = o.geometry;
+      if (!g.index || ms.some((m) => !m.isMeshStandardMaterial || m.transparent)) return;
+      const gr = Array.isArray(o.material) ? g.groups : [{ start: 0, count: g.index.count, materialIndex: 0 }];
+      for (const q of gr) {
+        const m = ms[q.materialIndex], id = m.uuid + o.castShadow;
+        if (!sets.has(id)) sets.set(id, { m, cast: o.castShadow, list: [] });
+        sets.get(id).list.push([o, q]);
+      }
+      b.hid.push(o);
+    });
+    const N = new THREE.Matrix3();
+    for (const { m, cast, list } of sets.values()) {
+      // her parçanın kullandığı nokta aralığı [lo, hi) olduğu gibi kopyalanır (hız için düz dizilerle)
+      let nv = 0, ni = 0;
+      for (const e of list) {
+        const I = e[0].geometry.index.array, q = e[1];
+        let lo = 1e9, hi = -1;
+        for (let i = q.start; i < q.start + q.count; i++) { const a = I[i]; if (a < lo) lo = a; if (a > hi) hi = a; }
+        e.push(lo, hi + 1); nv += hi + 1 - lo; ni += q.count;
+      }
+      const pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), uv = new Float32Array(nv * 2), idx = new Uint32Array(ni);
+      let w = 0, t = 0;
+      for (const [o, q, lo, hi] of list) {
+        const A = o.geometry.attributes, P0 = A.position.array, N0 = A.normal.array, U0 = A.uv.array, I = o.geometry.index.array;
+        const M = o.matrixWorld.elements, K = N.getNormalMatrix(o.matrixWorld).elements;
+        for (let i = q.start; i < q.start + q.count; i++) idx[t++] = I[i] - lo + w;
+        for (let a = lo; a < hi; a++, w++) {
+          const x = P0[a * 3], y = P0[a * 3 + 1], z = P0[a * 3 + 2], e = N0[a * 3], f = N0[a * 3 + 1], h = N0[a * 3 + 2];
+          pos[w * 3] = M[0] * x + M[4] * y + M[8] * z + M[12];
+          pos[w * 3 + 1] = M[1] * x + M[5] * y + M[9] * z + M[13];
+          pos[w * 3 + 2] = M[2] * x + M[6] * y + M[10] * z + M[14];
+          const nx = K[0] * e + K[3] * f + K[6] * h, ny = K[1] * e + K[4] * f + K[7] * h, nz = K[2] * e + K[5] * f + K[8] * h, L = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
+          nor[w * 3] = nx / L; nor[w * 3 + 1] = ny / L; nor[w * 3 + 2] = nz / L;
+          uv[w * 2] = U0[a * 2]; uv[w * 2 + 1] = U0[a * 2 + 1];
+        }
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+      g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+      g.setIndex(new THREE.BufferAttribute(idx, 1));
+      const o = mesh(g, m, cast);
+      if (k === 'board') o.renderOrder = 1;
+      b.out.add(o);
+    }
+    b.hid.forEach((o) => { o.layers.set(1); o.matrixAutoUpdate = false; }); // yerleri değişmiyor: her karede yeniden hesaplanmasın
+  }
+
+  // Masada gölge düşebilecek kareler: gölge yapan her nesnenin kutusu güneş yönünde masaya izdüşürülür.
+  const CELL = 40, FB = new THREE.Box3();
+  function floorShadow() {
+    const d = sun.target.position.clone().sub(sun.position), Y = table.position.y, E = Math.ceil(sun.shadow.camera.right * 1.6 / CELL), T = center();
+    const on = new Uint8Array(4 * E * E), ci = (x, t) => THREE.MathUtils.clamp(Math.floor((x - t) / CELL) + E, 0, 2 * E - 1);
+    scene.updateMatrixWorld();
+    [boardG, partsG, trayG].forEach((G) => G.traverse((o) => {
+      if (!o.isMesh || !o.castShadow) return;
+      const g = o.geometry; if (!g.boundingBox) g.computeBoundingBox();
+      FB.copy(g.boundingBox).applyMatrix4(o.matrixWorld);
+      const t0 = (Math.max(Y, FB.min.y) - Y) / -d.y, t1 = (Math.max(Y, FB.max.y) - Y) / -d.y, pad = 8;
+      const x0 = ci(FB.min.x + Math.min(d.x * t0, d.x * t1) - pad, T.x), x1 = ci(FB.max.x + Math.max(d.x * t0, d.x * t1) + pad, T.x);
+      const z0 = ci(FB.min.z + Math.min(d.z * t0, d.z * t1) - pad, T.z), z1 = ci(FB.max.z + Math.max(d.z * t0, d.z * t1) + pad, T.z);
+      for (let z = z0; z <= z1; z++) on.fill(1, z * 2 * E + x0, z * 2 * E + x1 + 1);
+    }));
+    const pos = [], nor = [], idx = [];
+    for (let z = 0; z < 2 * E; z++) for (let x = 0; x < 2 * E; x++) {
+      if (!on[z * 2 * E + x]) continue;
+      let e = x; while (e < 2 * E && on[z * 2 * E + e]) e++;
+      const n = pos.length / 3, X0 = T.x + (x - E) * CELL, X1 = T.x + (e - E) * CELL, Z0 = T.z + (z - E) * CELL, Z1 = Z0 + CELL;
+      pos.push(X0, Y, Z0, X1, Y, Z0, X0, Y, Z1, X1, Y, Z1); nor.push(0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0);
+      idx.push(n, n + 2, n + 1, n + 2, n + 3, n + 1);
+      x = e;
+    }
+    floorSh.geometry.dispose();
+    const g = floorSh.geometry = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+    g.setIndex(idx);
+  }
+
+  // Akıllı çözünürlük: hareket sürerken kareler gerçekten yetişmiyorsa (art arda iki ölçümde 40 FPS altı) çözünürlük bir
+  // kademe düşer, hareket bitince hemen tam çözünürlükle bir kare çizilir. Düşürmek işe yaramıyorsa (ör. pil tasarrufu
+  // ekranı 30 FPS'e sınırlamış) geri alınır ve bir daha denenmez. Uzun süre rahat giderse bir kademe geri yükselir.
+  const SCALE = [1, 0.8, 0.65];
+  const pc = { lvl: 0, max: SCALE.length - 1, run: 0, idle: 0, last: 0, iv: [], slow: 0, good: 0, ups: 0, was: 0, fps: 0 };
+  function setPR(l) { const v = Math.max(Math.min(PR, 1), PR * SCALE[l]); if (Math.abs(renderer.getPixelRatio() - v) > 0.01) { renderer.setPixelRatio(v); return true; } return false; }
+  function pace(now, drew) {
+    if (!drew) {
+      pc.run = 0;
+      if (++pc.idle === 8 && setPR(0)) renderer.render(scene, cam);
+      if (fpsBox && pc.idle === 8) fpsBox.textContent = fpsText();
+      return;
+    }
+    const dt = now - pc.last;
+    pc.last = now; pc.idle = 0; pc.run++;
+    if (pc.run === 6) { if (setPR(pc.lvl)) renderer.render(scene, cam); return; }
+    if (pc.run < 9 || dt > 400) return;
+    pc.iv.push(dt);
+    if (pc.iv.length < 30) return;
+    const med = pc.iv.sort((a, b) => a - b)[15]; pc.iv = [];
+    pc.fps = 1000 / med;
+    if (fpsBox) fpsBox.textContent = fpsText();
+    const go = (l) => { pc.lvl = l; pc.slow = pc.good = 0; pc.run = 5; }; // bir sonraki karede uygulanır
+    if (pc.was) { const w = pc.was; pc.was = 0; if (med > w * 0.92) { pc.max = pc.lvl - 1; go(pc.max); return; } }
+    if (med > 25) { pc.good = 0; if (++pc.slow >= 2 && pc.lvl < pc.max) { pc.was = med; go(pc.lvl + 1); } } else {
+      pc.slow = 0;
+      if (pc.lvl && med < 17.5 && pc.ups < 2 && ++pc.good >= 6) { pc.ups++; go(pc.lvl - 1); }
+    }
+  }
+  // Gizli gösterge: "?" düğmesine 1,5 saniye basılı tutunca açılır/kapanır. FPS · çözünürlük · bir karedeki çizim sayısı
+  let fpsBox = null;
+  const fpsText = () => `${pc.fps ? Math.round(pc.fps) : '–'} FPS · ${Math.round(SCALE[pc.lvl] * 100)}% · ${renderer.info.render.calls}`;
+  {
+    const hb = host.querySelector('#v3dHelpB'); let tm = 0, held = false;
+    const off = () => clearTimeout(tm);
+    hb.addEventListener('pointerdown', () => { held = false; off(); tm = setTimeout(() => {
+      held = true;
+      if (fpsBox) { fpsBox.remove(); fpsBox = null; return; }
+      fpsBox = document.createElement('div'); fpsBox.className = 'v3d-fps'; fpsBox.dir = 'ltr'; fpsBox.textContent = fpsText(); host.appendChild(fpsBox);
+    }, 1500); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach((k) => hb.addEventListener(k, off));
+    hb.addEventListener('contextmenu', (e) => e.preventDefault());
+    hb.addEventListener('click', (e) => { if (held) { held = false; e.stopPropagation(); } });
   }
 
   // ---------- kamera ----------
@@ -1334,9 +1510,13 @@ function init(B) {
     if (v) { ctl.autoRotate = false; spinBtn.setAttribute('aria-pressed', false); view(v); }
   });
   window.addEventListener('popstate', () => { if (st.open) hide(); });
-  window.addEventListener('sdm-render', () => { st.dirty = true; });
+  window.addEventListener('sdm-render', () => { st.dirty = true; scr.dirty = true; need(); });
+  // dokunuşlardan sonra yarım saniye boyunca her kare çizilir
+  ['pointerdown', 'pointerup', 'pointercancel', 'click', 'keydown'].forEach((k) => host.addEventListener(k, () => need(30), true));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) shade(); });
+  cv.addEventListener('webglcontextrestored', () => shade());
   // dil değişince yazılar yeniden çizilsin
-  document.addEventListener('sdm-lang', () => { st.dirty = true; if (st.open) { syncOpts(); syncUndo(); const fb = host.querySelector('#v3dFlow'); if (fb) fb.textContent = B.flow ? tx('Akışı gizle') : tx('Akışı göster'); } });
+  document.addEventListener('sdm-lang', () => { st.dirty = true; scr.dirty = true; need(); if (st.open) { syncOpts(); syncUndo(); const fb = host.querySelector('#v3dFlow'); if (fb) fb.textContent = B.flow ? tx('Akışı gizle') : tx('Akışı göster'); } });
 
   // iki mod: kamera (tek parmak döndürür) ve taşıma (tek parmak parçayı sürükler). İki parmak her iki modda yakınlaştırır/kaydırır.
   const modeBtns = host.querySelectorAll('[data-mode]');
@@ -1352,7 +1532,8 @@ function init(B) {
   setMode('cam');
 
   // anahtarlara dokununca 0/1 değişsin; taşıma modunda parçayı sürükleyince taşınır
-  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  const ray = new THREE.Raycaster(); ray.layers.enable(1); // 1: birleştirildiği için tek başına çizilmeyen ama dokunulabilen parçalar
+  const ndc = new THREE.Vector2();
   const boardPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
   let down = null, hold = null, nPtr = 0;
   function rayAt(e) {
@@ -1380,6 +1561,7 @@ function init(B) {
   scene.add(pend);
 
   function startDrag() {
+    shade('parts');
     const h = hold; hold = null;
     if (!h) return;
     if (h.probe) {
@@ -1402,6 +1584,7 @@ function init(B) {
     showDrag();
   }
   function showDrag() {
+    shade('parts');
     const D = st.drag;
     if (D.probe) {
       probe(D.probe, D.to, st.jacks, D.to ? null : D.at);
@@ -1416,6 +1599,7 @@ function init(B) {
     marker.visible = true;
   }
   function endDrag(drop) {
+    shade('parts');
     const D = st.drag; st.drag = null;
     marker.visible = false; ctl.enabled = true;
     if (!D) return;
@@ -1553,6 +1737,7 @@ function init(B) {
     renderer.setSize(w, h, false);
     cam.aspect = w / h;
     cam.updateProjectionMatrix();
+    need();
   }
   new ResizeObserver(resize).observe(host);
 
@@ -1569,6 +1754,7 @@ function init(B) {
         if (s.dmm !== st.dmm) { st.dmm = s.dmm; refreshMeter(); }
       }
     }
+    if (st.tween || st.smoke.length || st.danger.length) need();
     if (st.tween) {
       const tw = st.tween, k = Math.min(1, (now - tw.t0) / 650), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
       cam.position.lerpVectors(tw.fromP, tw.toP, e);
@@ -1587,11 +1773,16 @@ function init(B) {
     animTiles(now);
     // ilk deliği seçilmiş parça: o delik sarı halkayla işaretli kalır
     const pd = B.ui.pending;
-    pend.visible = !!pd && !st.drag && B.ui.tool !== 'select';
-    if (pend.visible) { pend.position.set(B.hx(pd.c), 0.7, B.hy(pd.r)); const k = 1 + 0.12 * Math.sin(t * 6); pend.scale.set(k, k, k); }
-    if (now - scr.t > 140 && (B.S.scope.ch1 || B.S.scope.ch2)) { scr.t = now; drawScr(); }
+    const pv = !!pd && !st.drag && B.ui.tool !== 'select';
+    if (pv || pend.visible) need();
+    pend.visible = pv;
+    if (pv) { pend.position.set(B.hx(pd.c), 0.7, B.hy(pd.r)); const k = 1 + 0.12 * Math.sin(t * 6); pend.scale.set(k, k, k); }
+    // ekrandaki çizgi yalnızca zamanla değişen devrelerde akar; diğerlerinde devre değişince bir kez çizilir
+    if (now - scr.t > 140 && (B.S.scope.ch1 || B.S.scope.ch2) && (scr.dirty || B.isDynamic())) { scr.t = now; scr.dirty = false; drawScr(); need(); }
     ctl.update();
-    renderer.render(scene, cam);
+    bake(now);
+    if (st.frames > 0) { st.frames--; if (st.floor) { st.floor = false; floorShadow(); } renderer.render(scene, cam); pace(now, true); }
+    else pace(now, false);
   }
 
   function show() {
@@ -1599,6 +1790,7 @@ function init(B) {
     document.documentElement.classList.add('v3d-open');
     if (!(history.state && history.state.v3d)) history.pushState({ v3d: 1 }, '');
     st.open = true; st.dirty = true; st.sig = '';
+    shade();
     resize();
     if (B.cols() !== st.cols) { st.cols = B.cols(); buildBoard(); }
     // telefonda da bilgisayardaki gibi önden açılır: breadboard yatay, karolar sağda, solda ve üstte
