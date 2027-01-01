@@ -1209,14 +1209,64 @@ function init(B) {
     updatePowerBtn();
   }
 
+  // Görünümün imzası: base değişirse sahne baştan kurulur. Sadece bir parçanın canlı durumu (akım, LED parlaklığı,
+  // entegre çıkışları) değiştiyse o parça yerinde yenilenir. 555 gibi kendi kendine salınan devrelerde bu durum
+  // saniyede birkaç kez değişir; her seferinde bütün sahneyi kurmak telefonda 3D'yi kilitliyordu.
+  // Parçaların iç durumu (p.st: 555 ve flip-flop hafızası, p.vc: kondansatör gerilimi) imzaya girmez, görünen etkisi liveOf'ta.
+  function liveOf(p) {
+    const res = B.ui.res, d = res && res.parts && res.parts[p.id];
+    if (!d) return '0';
+    const out = p.type === 'ic' && d.powered ? B.outLevels(p, B.ICS[p.chip]).map((o) => (o.level ? 1 : 0)).join('') : '';
+    return JSON.stringify([Math.round((d.i || 0) * 2e4), d.p > B.PMAX ? 1 : 0, d.powered ? 1 : 0, d.seg ? Object.values(d.seg).map((x) => Math.round(x * 2e4)).join() : '', out]);
+  }
   function signature() {
-    const S = B.S, res = B.ui.res;
-    const live = S.parts.map((p) => {
-      const d = res && res.parts && res.parts[p.id];
-      if (!d) return 0;
-      return [Math.round((d.i || 0) * 2e4), d.p > B.PMAX ? 1 : 0, d.powered ? 1 : 0, d.seg ? Object.values(d.seg).map((x) => Math.round(x * 2e4)).join() : ''];
-    });
-    return JSON.stringify([B.cols(), S.parts, live, S.meter.red, S.meter.black, S.meter.mode, B.dmmRead(), S.scope.ch1, S.scope.ch2, B.ui.danger, S.supply.on, B.flow, !!B.ui.short, (B.ui.msgs || []).map((m) => m.sev + m.title), st.face, [...(B.ui.ss || [])]]);
+    const S = B.S;
+    const parts = S.parts.map(({ st: _s, vc: _v, ...p }) => p); // vc: kondansatörün anlık gerilimi, zamanla değişir
+    const base = JSON.stringify([B.cols(), parts, S.meter.red, S.meter.black, S.meter.mode, S.scope.ch1, S.scope.ch2, B.ui.danger, S.supply.on, B.flow, !!B.ui.short, (B.ui.msgs || []).map((m) => m.sev + m.title), st.face, [...(B.ui.ss || [])]]);
+    return { base, live: S.parts.map(liveOf), dmm: JSON.stringify(B.dmmRead()) };
+  }
+
+  // Multimetrede sadece okunan değer değiştiyse yalnız aletin kendisini yenile.
+  function refreshMeter() {
+    for (const o of partsG.children.filter((x) => x.userData.meter)) {
+      o.geometry.dispose(); o.userData.tex.dispose();
+      partsG.remove(o);
+    }
+    meterModel();
+    if (B.flow) buildFlow(); // akış, voltmetrenin okuduğu değere de bağlı
+  }
+
+  // Canlı durumu değişen parçaları yerinde yeniden çiz (kablolar akımla değişmez; akış halkaları buildFlow'da).
+  function refreshParts(list) {
+    const ids = new Set(list.filter((p) => p.type !== 'wire').map((p) => p.id));
+    if (ids.size) {
+      const old = partsG.children.filter((o) => ids.has(o.userData.pid));
+      for (const o of old) {
+        o.traverse((c) => {
+          if (c.geometry) c.geometry.dispose();
+          if (c.userData.tex) c.userData.tex.dispose();
+          // malzemeler bilerek dispose edilmiyor: LED sönünce gölgelendirici silinir, yanınca yeniden derlenir ve takılırdı
+        });
+        partsG.remove(o);
+      }
+      const res = B.ui.res, nObs = st.obs.length;
+      for (const p of B.S.parts) {
+        if (!ids.has(p.id)) continue;
+        const d = (res && res.parts && res.parts[p.id]) || { i: 0, v: 0, p: 0 };
+        const n0 = partsG.children.length;
+        if (p.type === 'ic') icPart(p, d);
+        else if (p.type === 'seg') segPart(p, d);
+        else if (p.type === 'sw') swPart(p);
+        else if (p.type === 'pot') potPart(p, d);
+        else if (p.type === 'bjt') bjtPart(p, d);
+        else twoLead(p, d);
+        for (let i = n0; i < partsG.children.length; i++) partsG.children[i].userData.pid = p.id;
+      }
+      st.obs.length = nObs; // engeller aynı; kablo fiziği bu yenilemede tekrar çözülmüyor
+      st.smoke = st.smoke.filter((o) => o.parent);
+      st.danger = st.danger.filter((o) => o.parent);
+    }
+    if (B.flow) buildFlow();
   }
 
   // ---------- kamera ----------
@@ -1510,8 +1560,14 @@ function init(B) {
     st.raf = requestAnimationFrame(loop);
     if (st.dirty && !st.drag && now - st.last > 90) {
       st.dirty = false; st.last = now;
-      const s = signature();
-      if (s + I18N.lang !== st.sig) { st.sig = s + I18N.lang; rebuild(); }
+      const s = signature(), key = s.base + I18N.lang;
+      if (key !== st.sig) { st.sig = key; st.live = s.live; st.dmm = s.dmm; rebuild(); }
+      else {
+        const ch = B.S.parts.filter((p, i) => s.live[i] !== (st.live && st.live[i]));
+        st.live = s.live;
+        if (ch.length) refreshParts(ch);
+        if (s.dmm !== st.dmm) { st.dmm = s.dmm; refreshMeter(); }
+      }
     }
     if (st.tween) {
       const tw = st.tween, k = Math.min(1, (now - tw.t0) / 650), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
